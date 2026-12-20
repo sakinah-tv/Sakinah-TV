@@ -476,6 +476,9 @@ final class Text {
      */
     String[][] news() {
         if (ar) return new String[][] {
+            {"1.0.1",
+                "شاشة الأذان تُغلق وحدها بعد انتهاء الأذان افتراضيًا",
+                "رابط دعم المشروع على الرئيسية وفي الإعدادات وصفحة التثبيت"},
             {"1.0",
                 "شكل جديد كليًا: قبة واحدة في كل الشاشات بألوان السماء في كل ساعة",
                 "نافذة الصلاة القادمة تريك كل يوم بلدًا مسلمًا، من 14 بلدًا",
@@ -485,6 +488,9 @@ final class Text {
                 "تنبيه حين يصدر تحديث، وتثبيته بضغطة واحدة"},
         };
         return new String[][] {
+            {"1.0.1",
+                "The call screen now closes when the adhan ends by default",
+                "A link to support the project on Home, in Settings and on the install page"},
             {"1.0",
                 "A new look throughout: one dome on every screen, in the colours of the hour's sky",
                 "The next prayer's window shows a Muslim country each day, from a set of 14",

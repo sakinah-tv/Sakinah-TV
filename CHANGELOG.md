@@ -5,9 +5,11 @@ Afnon's, which Sakinah TV is built on.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-20
+
 ### Added
 - The Arabic and English install pages show the Android version required and list TVs tested with Sakinah TV and Afnon separately.
-- "Buy me a coffee" donation link (`ko-fi.com/gedoosman`) on Home, in Settings → Support the project, and on the install page.
+- "Buy me a coffee" donation link (`ko-fi.com/gedoosman`) on Home, in Settings → Support the project, and in a support card below the installation cards on the install pages.
 
 ### Changed
 - The call screen now closes when the adhan ends by default (Settings → Adhan & sound → Close the call screen).
@@ -437,7 +439,8 @@ First public release.
 - Screensaver, on-TV settings and remote button mapping.
 - Arabic (RTL) first, with English.
 
-[Unreleased]: https://github.com/sakinah-tv/Sakinah-TV/compare/v1.0...HEAD
+[Unreleased]: https://github.com/sakinah-tv/Sakinah-TV/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/sakinah-tv/Sakinah-TV/compare/v1.0...v1.0.1
 [1.0]: https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.0
 [0.10]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.9...v0.10
 [0.9]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.2...v0.9
