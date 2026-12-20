@@ -1,7 +1,8 @@
 # Afnon (أفنون): notes for Claude
 
-Afnon is an Android TV home screen (HOME launcher) built around the prayer day: next-prayer countdown in a mihrab
-arch, offline prayer times, Qibla, the adhan at prayer time, reminders, Friday/Ramadan modes and Quran Radio Cairo.
+Afnon is an Android TV home screen (HOME launcher) built around the prayer day: a bento grid with the next prayer and
+its countdown in an arched window on the sky, weather, the apps used most, offline prayer times, Qibla, the adhan at prayer time,
+reminders, Friday/Ramadan modes and Quran Radio Cairo.
 Package `tv.afnon.home`. Public repo: github.com/egyjs/afnon-android-tv-launcher (MIT).
 
 Read `README.md` (features, install, TCL notes) and `CONTRIBUTING.md` (the rules below in full) before larger work.
@@ -19,8 +20,9 @@ real TV over ADB, never just in the build.
 - No blur, video or shadows; animate transform/opacity only. No new timers or background services: prayer checks
   share one 15 s timer in the accessibility service.
 - No network access except the chosen radio station's stream (hosts listed in `Radio.STATIONS` and the README's
-  Privacy section) and Settings → Device → Afnon updates (`Updates`), which contacts GitHub only when OK is pressed
-  on it, never on its own. No analytics, ads or feeds.
+  Privacy section), the weather card (`Weather`: Open-Meteo over HTTPS, only the chosen city's coordinates, at most
+  hourly and only while Home is in front, nothing when it is off) and Settings → Device → Afnon updates (`Updates`),
+  which contacts GitHub only when OK is pressed on it, never on its own. No analytics, ads or feeds.
 - Colours/sizes/timings from `afnon-mihrab/tokens.json` (generated into `Tokens.java`, `colors.xml` and the site's
   `tokens.css` by `cd site && npm run tokens`; never edit those by hand). Night mode's colours are
   `tokens.night.json`; colours are read when a view is built, so never copy one into a `static final`. Every string in Arabic and English in
@@ -36,7 +38,7 @@ real TV over ADB, never just in the build.
 export TV=<ip>:5555                 # the tools refuse to run without it
 bash tools/install.sh               # fetch adhans (first time), assembleDebug, install, set HOME, grants, a11y service
 bash tools/shot.sh home             # screenshot -> state/shots/home.png (look at it)
-adb -s $TV shell am start -n tv.afnon.home/.MainActivity --es test friday   # ramadan|now|reminder|call|banner|announce|radio
+adb -s $TV shell am start -n tv.afnon.home/.MainActivity --es test friday   # ramadan|lastten|fitr|adha|newyear|mawlid|arafah|ashura|greeting|now|reminder|call|banner|announce|radio
 ```
 
 `tools/env.sh` finds adb itself (PATH, then `local.properties` sdk.dir, ANDROID_HOME, default SDK folders);
@@ -51,7 +53,16 @@ a button sends and who handled it.
 
 - `MainActivity` Home · `PrayerDayActivity` today's prayers + Qibla · `AllAppsActivity` · `SettingsActivity` ·
   `NowActivity` the call · `AfnonDream` screensaver · `ScreenOffActivity` radio with the panel off (TCL Audio Only).
-- `PrayerDay`, `Prefs` (cities and methods), `Reminders`, `Adhans`, `Radio`/`RadioBars`, `Apps` (launching).
+- `PrayerDay`, `Prefs` (cities and methods), `Reminders`, `Adhans`, `Radio`/`RadioBars`, `Apps` (launching and order),
+  `Usage` (opens per app, half-life 14 days, counted from `RemoteKeys`' window events and `Apps.launch`), `Weather`.
+- Home is a bento grid (`tokens.json` `layout.bento`; layout and focus map in HANDOFF.md). The apps re-sort only when
+  Home comes back to the front (`updateApps`), never while it is being looked at. Favourites (pref `favourites`, set by
+  the phone installer) only give the starting order.
+- The background is one bitmap: `Backdrop` draws the page, the `Dome` and Home's card grounds on a worker thread (a plain
+  half-size one shows first), keyed by what it shows. `Sky` holds the colours of the hour and the occasion, `Occasion`
+  the Hijri dates, `WindowView` Home's window (`Scenes` has its shapes), `Greeting` the full-screen wish, shown once per
+  occasion (pref `greeted`). Pref `occasions`: `all`/`no_mawlid`/`off`. On these screens take surfaces and secondary text
+  from `sky` (`card()`, `raised()`, `quiet()`, `hint()`), not `Tokens.LAPIS_*`.
 - `RemoteKeys` is the accessibility service. It is always on, so it also hosts `PrayerWatch` (reminders, banner,
   the call). Turning it off stops the call to prayer.
 - Android removes a force-stopped app's accessibility service from `enabled_accessibility_services` (TV cleaners
@@ -118,7 +129,8 @@ non-TCL, non-CVTE firmware), Audio Only, the remote's buttons. Live TV/HDMI is `
 
 Astro site on GitHub Pages (`.github/workflows/site.yml`), one page per screen and mode in Arabic (root) and English
 (`/en/`). `scripts/extract.mjs` reads `Text.java`, `Prefs`, `Radio.STATIONS`, the fonts and `docs/screenshots` into
-gitignored files; strings with logic are ported by hand in `src/lib/text.ts`. Each screen is `src/screens/<X>.astro`
+gitignored files; strings with logic are ported by hand in `src/lib/text.ts`, the colours in `src/lib/sky.ts` and the dome,
+window and greeting in `src/lib/scene.ts` (canvas). Each screen is `src/screens/<X>.astro`
 plus a model (`(ctx) => {html, attr}`) that renders at build time and every second in the browser. When a screen's
 layout changes in the app, update its component. `npm run dev` / `npm run build` in `site/`.
 

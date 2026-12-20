@@ -4,6 +4,35 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Added
+- Home: a **weather** card with the chosen city's temperature, conditions and today's high and low, from Open-Meteo.
+  At most one request an hour, only while Home is on screen, with only the city's coordinates in it. Settings →
+  Display → **Weather on Home** turns it off or switches to °F (README, Privacy).
+- Home: the **radio** is a card. OK plays and stops it, holding OK opens Station and Screen off.
+- Home's colours follow the hour, from Fajr to the night, under one Andalusian dome of stars behind every card. The
+  next prayer is in a window on the sky: the sun crosses it from sunrise to Maghrib, and the moon is the Hijri date's.
+- **Occasions** on Home: Ramadan and its last ten nights, the two Eids, the Hijri new year and the Mawlid, each with its
+  own colours and view. Ramadan and the Eids open with a full-screen greeting, once. Arafah and Ashura get one line about
+  the fast. Settings → Display → **Islamic occasions** turns them all off, or only the Mawlid.
+
+### Changed
+- Home is a grid of cards: the next prayer and its countdown in a window, the clock, the weather, the radio,
+  the six times and two rows of apps. The verse is in the arch on Prayer day.
+- Apps are in order of use, on Home and in All apps. Opens are counted on the TV and fade, by half every 14 days. The
+  favourites chosen before, or in the phone installer, are only the starting order, so arranging them in All apps is gone;
+  holding OK there offers Uninstall, for apps you installed.
+- Wi-Fi is a round button; the network's name shows in the key hints while it is focused.
+
+### Fixed
+- A spoken reminder talked over Afnon's radio at full volume; the radio is now lowered for it.
+- Home button: an open radio panel, station list or Inputs panel stayed open over Home.
+- Home and All apps could keep an old list after one app was swapped for another, or installed from elsewhere.
+- Prayer day: Sunrise had a bell that could be turned on but never called. It has none now.
+- Settings: an adhan voice's preview played on top of the radio.
+- After an adhan on a muted TV the mute came back even if the volume had been changed meanwhile.
+- A banner could close early on the timer of the one before it.
+- Android 8: Home and Prayer day crashed on a text call that only exists from Android 9.
+
 ## [0.10] - 2026-12-11
 
 ### Added

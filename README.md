@@ -18,10 +18,10 @@ Arabic first (RTL) and English · Offline prayer times for 245 cities · 16 adha
 >
 > *Indeed, prayer has been decreed upon the believers at fixed times.* (An-Nisa 4:103)
 
-Afnon replaces the stock launcher on an Android TV with one quiet screen. The next prayer and a live
-countdown sit inside a mihrab arch. The day's six times run across the top, your favourite apps sit
-below, and the call to prayer comes to the TV by itself. Built and tested on a **TCL 55P7K (Google
-TV, Android 12)**, driven only by the remote's D-pad, and also run on a Super General (CVTE) and a Xiaomi
+Afnon replaces the stock launcher on an Android TV with one quiet screen, a grid of cards. The next prayer
+and its live countdown are in an arched window on the sky, whose colours follow the hour. The clock, the weather
+and the radio have a card each, then come the day's six times and the apps you use most, and the call to prayer
+comes to the TV by itself. Built and tested on a **TCL 55P7K (Google TV, Android 12)**, driven only by the remote's D-pad, and also run on a Super General (CVTE) and a Xiaomi
 Mi TV (see the notes below, and [Tested TVs](docs/tested-tvs.md) for every TV so far).
 
 ### How it started
@@ -42,15 +42,15 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 | | |
 |---|---|
 | ![Home in English](docs/screenshots/home-en.png) | ![Today's prayers and Qibla](docs/screenshots/prayer-day.png) |
-| **Home (English).** The clock follows the TV's 12/24-hour setting. Gregorian and Hijri dates, six prayer times with the next one marked, favourites and more apps. | **Today's prayers.** Every time with its countdown, an adhan on/off bell per prayer, and the Qibla bearing from your city. |
+| **Home (English).** The clock follows the TV's 12/24-hour setting. Hijri and Gregorian dates, the weather, the radio, six prayer times with the next one marked, and your most used apps. | **Today's prayers.** Every time with its countdown, an adhan on/off bell per prayer, and the Qibla bearing from your city. |
 | ![Quran Radio card](docs/screenshots/radio.png) | ![Call to prayer](docs/screenshots/call.png) |
-| **Quran Radio.** A header pill opens the station card. The bars follow the live recitation. | **The call.** At prayer time the screen comes up over whatever is playing and the adhan plays by itself. |
+| **Quran Radio.** OK on its card plays it; holding OK opens the station and screen-off panel. The bars follow the live recitation. | **The call.** At prayer time the screen comes up over whatever is playing and the adhan plays by itself. |
 | ![Reminder before the prayer](docs/screenshots/reminder.png) | ![Screensaver](docs/screenshots/screensaver.png) |
 | **Reminder.** A card a few minutes before the prayer (a banner when another app is open). | **Screensaver.** A dim, drifting arch with the clock and the next prayer, plus the radio when it plays. |
 | ![Friday](docs/screenshots/friday.png) | ![Ramadan](docs/screenshots/ramadan.png) |
 | **Friday.** Jumu'ah replaces Dhuhr, with a Surat al-Kahf reminder. | **Ramadan.** Iftar and suhoor take over the countdown. |
 | ![All apps](docs/screenshots/all-apps.png) | ![Settings, radio section](docs/screenshots/settings-radio.png) |
-| **All apps.** Every launchable app. Hold OK to put one in favourites or uninstall it. | **Settings on the TV.** Prayer times, reminders and adhan, radio, display and language. |
+| **All apps.** Every launchable app, the most used first. Hold OK on one you installed to uninstall it. | **Settings on the TV.** Prayer times, reminders and adhan, radio, display and language. |
 
 ## Features
 
@@ -73,8 +73,18 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
   also say «اقترب موعد صلاة …», and when a prayer's adhan is off, «حان الآن موعد صلاة …» as its time begins
   (both lower whatever is playing for a moment instead of pausing it; see `tools/fetch-announce.sh` below).
 - **Friday and Ramadan.** Both modes switch themselves on from the date.
-- **Quran Radio.** إذاعة القرآن الكريم from Cairo (98.2 FM) by default, streamed live. Station, on Home's
-  radio card or in Settings → Radio, picks another:
+- **The sky of the hour.** Home's colours go from Fajr through the day to the night, under one Andalusian dome. The sun
+  crosses the window from sunrise to Maghrib, and the moon is the one of the Hijri date.
+- **Occasions.** Ramadan and its last ten nights, the two Eids, the Hijri new year and the Mawlid change Home's colours
+  and the view. Ramadan and the Eids open with a greeting, once. Arafah and Ashura bring one line about the fast.
+  Settings → Display → Islamic occasions turns them all off, or only the Mawlid. They follow your Hijri offset.
+- **Apps by use.** Home shows the 11 apps you open most and All apps lists them all in the same order. Each open
+  counts (from Home or the remote's app buttons), older ones count for less, half as much after two weeks, and the
+  count never leaves the TV. The favourites chosen in the phone installer come first until there is something to count.
+- **Weather.** Home's card shows the chosen city's weather now and today's high and low, from
+  [Open-Meteo](https://open-meteo.com). Settings → Display → Weather on Home turns it off or switches to °F.
+- **Quran Radio.** إذاعة القرآن الكريم from Cairo (98.2 FM) by default, streamed live. OK on Home's radio card
+  plays and stops it. Station (hold OK on the card, or Settings → Radio) picks another:
   - Quran radios: Nablus, Shabab FM Quran (Nablus), Qatar 1 and 2, Oman, Jordan, and from the Saudi Broadcasting
     Authority (Saudi Radio+) its Holy Quran Radio and Nida Al-Islam Radio.
   - Ten reciters' 24/7 channels from mp3quran.net (Alafasy, Abdul Basit, Al-Minshawi, Al-Husary, Al-Muaiqly,
@@ -87,7 +97,7 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
   Input and All apps buttons, to Afnon. The stock home's background service can then be disabled.
   The same service brings the call to prayer, so if a TV cleaner force-stops Afnon (which switches the
   service off), Home switches it back on. Turning it off in Settings → Accessibility is respected.
-- **Inputs.** A round button on Home, beside the night-mode button, opens the TV's input menu, as the Source button
+- **Inputs.** A round button on Home's clock card, beside the night-mode button, opens the TV's input menu, as the Source button
   does, for remotes without one. Where the TV has no menu of its own, Afnon lists the sources itself:
   TV channels (the built-in receiver) first, then the HDMI ports.
 - **Arabic and English.** RTL and LTR layouts. Language follows the TV or is set in Afnon. Digits
@@ -99,28 +109,37 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 
 ## Privacy
 
-Afnon has **no accounts, no analytics and no ads**. The radio is the only feature that uses the
-internet, and it connects only to the chosen station's stream, one at a time: `stream.radiojar.com` (Cairo),
+Afnon has **no accounts, no analytics and no ads**. It uses the internet for three things only.
+
+**The radio** connects to the chosen station's stream, one at a time: `stream.radiojar.com` (Cairo),
 `quran-radio.org` (Nablus), `streaming.zaytonatube.com` (Shabab FM), `live.kwikmotion.com` (Qatar and the Saudi
 Quran stations), `jrtv-live.ercdn.net` (Jordan), `partwota.cdn.mgmlcdn.com` (Oman) or `backup.qurango.net` (the
-reciters). The list is in `Radio.STATIONS`. The only other connection is **Settings → Device → Afnon updates**:
-when you press OK there, Afnon asks `github.com` for the latest release and, if you then choose to update,
+reciters). The list is in `Radio.STATIONS`.
+
+**The weather card** asks `api.open-meteo.com` over HTTPS for the chosen city's weather, at most once an hour (once
+more if you change the city) and only while Home is on screen. The request holds the city's coordinates from Afnon's own list, rounded to two decimals, and
+nothing about you or the TV (like any website, Open-Meteo sees the internet address it comes from). It is on by
+default; with Settings → Display → Weather on Home set to Off, nothing is asked.
+
+**Settings → Device → Afnon updates**: when you press OK there, Afnon asks `github.com` for the latest release and, if you then choose to update,
 downloads its `afnon.apk` from GitHub (`github.com`, which hands the file over from `*.githubusercontent.com`). It
-never checks on its own and sends nothing about you or the TV. Afnon makes no other network requests, and its
+never checks on its own and sends nothing about you or the TV.
+
+Afnon makes no other network requests, and its
 [network security config](app/src/main/res/xml/network_security.xml) allows plain HTTP for the Cairo stream only.
-Your city and settings stay on the TV.
+Your settings and how often you open each app stay on the TV.
 
 The [web preview](https://egyjs.github.io/afnon-android-tv-launcher/) is a separate static site, not the app. It loads
-nothing from other sites except the station's stream when you press Play, and keeps your settings in your browser.
+nothing from other sites except the station's stream when you press Play, and keeps your settings in your browser. Its weather figures are an example.
 
 | Permission | Why |
 |---|---|
-| `INTERNET`, `WAKE_LOCK` | The radio stream, kept playing with the screen off |
+| `INTERNET`, `WAKE_LOCK` | The radio stream, kept playing with the screen off, the weather card and the update check |
 | `RECORD_AUDIO` | Required by Android's Visualizer, to read Afnon's **own** player for the level bars. It does not use the microphone. |
 | `WRITE_SECURE_SETTINGS` | Turns the TV's sleep timer off while the radio plays, and puts it back after. Turns Afnon's own remote buttons service back on after a force-stop. On TCL, also writes the remote button mappings (see TCL notes) |
 | `REQUEST_DELETE_PACKAGES` | All apps → hold OK → Uninstall opens Android's uninstall dialog; nothing is removed without confirming there |
 | `REQUEST_INSTALL_PACKAGES`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION` | Settings → Device → Afnon updates installs the new release you asked for (on Android 12+ without a confirm dialog). Allowed at setup (`appops`); Android only accepts an update signed with the same key |
-| `ACCESS_FINE_LOCATION` | Android 9+ hides the Wi-Fi name without it; Home shows the name. Afnon never reads the TV's location |
+| `ACCESS_FINE_LOCATION` | Android 9+ hides the Wi-Fi name without it; Home shows the name in its key hints while the Wi-Fi button is focused. Afnon never reads the TV's location |
 | Accessibility service | Remote button mapping (see `RemoteKeys.java`) |
 
 ## Install
@@ -199,11 +218,14 @@ in Developer options, revoke the USB debugging authorisations, reboot, and check
 
 | I want to… | Do this |
 |---|---|
-| Change favourites | All apps → hold **OK** on an app → *Put in favourites instead of…* |
+| Change the order of the apps | Nothing to do: the apps you open most move to the front |
+| Turn the weather off, or use °F | Settings → Display → **Weather on Home** |
+| Turn the occasions off, or only the Mawlid | Settings → Display → **Islamic occasions** |
+| Change the radio station | Hold **OK** on Home's radio card → *Station* |
 | Uninstall an app | All apps → hold **OK** on it → *Uninstall*, then confirm (apps you installed only) |
 | Change city, method, adhan voice, radio options | The remote's **Settings** button, or the gear on Home |
 | Point a remote button at another app | Edit the table at the top of `RemoteKeys.java`, then `bash tools/install.sh` |
-| Change colours or the star pattern | `afnon-mihrab/tokens.json` (and `tokens.night.json` for night mode), then `npm run tokens` in `site/`; `Ui.starLattice` |
+| Change colours or the star pattern | `afnon-mihrab/tokens.json` (and `tokens.night.json` for night mode), then `npm run tokens` in `site/`; the pattern is `Dome.java` |
 | Disable a stock app | `bash tools/disable.sh <package>` (reversible; logged to `state/disabled.log`) |
 | Re-enable an app | `bash tools/enable.sh <package>`, or on the TV: Settings → Apps → See all apps → Show system apps → the app → Enable |
 | Go back to stock | `bash tools/restore.sh`, then reboot. Re-enables everything in the log, restores home, screensaver and sleep timer, and uninstalls Afnon. |
@@ -212,6 +234,8 @@ in Developer options, revoke the USB debugging authorisations, reboot, and check
 
 ```bash
 adb shell am start -n tv.afnon.home/.MainActivity --es test friday    # or ramadan, now (back to today)
+adb shell am start -n tv.afnon.home/.MainActivity --es test fitr      # or lastten, adha, newyear, mawlid, arafah, ashura
+adb shell am start -n tv.afnon.home/.MainActivity --es test greeting  # the greeting, for Ramadan or an Eid
 adb shell am start -n tv.afnon.home/.MainActivity --es test reminder  # Home's reminder card, spoken
 adb shell am start -n tv.afnon.home/.MainActivity --es test call      # the call screen, 8 s later
 adb shell am start -n tv.afnon.home/.MainActivity --es test banner    # the banner and its voice, 8 s later (open another app)
@@ -252,7 +276,7 @@ detects them by their hotkey service and each piece is skipped elsewhere:
 ## Other brands (Xiaomi)
 
 Tested on one Xiaomi Mi TV (MiTV-MOOQ0, Android TV 10, 1.8 GB RAM, MediaTek), after a debloat with
-[cleanyourtv](https://github.com/Gathin23/cleanyourtv)'s list for that model. Home, the app list, favourites,
+[cleanyourtv](https://github.com/Gathin23/cleanyourtv)'s list for that model. Home, the app list,
 the screensaver and the remote buttons service run (its buttons are not checked with the remote yet), and `install.sh` makes Afnon Home there (it turns the stock
 launcher off behind its safety switch). Notes:
 
@@ -270,10 +294,15 @@ launcher off behind its safety switch). Notes:
 
 ```
 app/src/main/java/tv/afnon/home/
-  MainActivity        Home: clock, prayer row, favourites, radio pill and card, Inputs panel, focus map
+  MainActivity        Home: the grid of cards, the radio and Inputs panels, the reminder card, focus map
+  Weather             The weather card's data (Open-Meteo)
+  Backdrop, Dome, Sky The background: the dome in the colours of the hour
+  WindowView, Scenes  The window on the sky, and the shapes seen through it
+  Occasion, Greeting  The days Home celebrates, and the full-screen wish
+  Usage               How often each app is opened, for their order
   Inputs              The TV's sources for the Inputs panel, and its own inputs screen
   PrayerDayActivity   Today's prayers, Qibla dial, room direction
-  AllAppsActivity     Every app; hold OK to arrange favourites or uninstall
+  AllAppsActivity     Every app, the most used first; hold OK to uninstall
   SettingsActivity    On-TV settings (prayer, reminders, radio, display, network, device)
   NowActivity         The call to prayer
   AfnonDream          Screensaver
@@ -297,8 +326,8 @@ docs/screenshots/     the images above, all from the real TV
 
 ## بالعربية
 
-**أفنون** شاشة رئيسية لتلفاز أندرويد، تبدأ من يوم الصلاة. الصلاة القادمة والعدّ التنازلي في قلب
-محراب، ومواقيت اليوم الستة في الأعلى، وتطبيقاتك المفضلة تحتها. ويأتي الأذان إلى التلفاز وحده في وقته.
+**أفنون** شاشة رئيسية لتلفاز أندرويد، تبدأ من يوم الصلاة. الصلاة القادمة وعدّها التنازلي
+في نافذة على السماء تتبع ألوانها ساعات اليوم، والساعة والطقس والإذاعة في بطاقاتها، ومواقيت اليوم الستة، ثم أكثر تطبيقاتك استخدامًا. ويأتي الأذان إلى التلفاز وحده في وقته.
 
 - **مواقيت بلا إنترنت**: تُحسب على التلفاز نفسه، مع ٢٤٥ مدينة في ٤٥ دولة تُختار بالمنطقة ثم الدولة ثم المدينة، وعدة طرق حساب، والمذهب الشافعي أو الحنفي في
   العصر، وتعديل التاريخ الهجري. التاريخ الهجري ووضع رمضان يعتمدان دائمًا على تقويم أم القرى، فإن اختلفت رؤية الهلال
@@ -308,14 +337,18 @@ docs/screenshots/     the images above, all from the real TV
 - **الأذان**: ١٦ صوتًا وأذان خاص للفجر. إن كان الصوت مكتومًا يرتفع للأذان ثم يعود كما كان.
 - **التنبيهات**: بطاقة على الرئيسية، أو شريط فوق التطبيقات الأخرى، قبل كل صلاة.
 - **الجمعة ورمضان**: تتغير الشاشة وحدها؛ الجمعة مكان الظهر مع تذكير بسورة الكهف، والإفطار والسحور في رمضان.
+- **المناسبات**: ألوان ومنظر خاص لرمضان ولياليه العشر الأخيرة والعيدين ورأس السنة الهجرية والمولد، وتهنئة مرة واحدة
+  مع رمضان والعيدين، وسطر واحد عن صيام عرفة وعاشوراء. يمكن إيقافها كلها أو المولد وحده من الإعدادات ← العرض واللغة.
 - **إذاعة القرآن الكريم**: من القاهرة (٩٨٫٢ إف إم) افتراضيًا، بث مباشر، وأعمدة تتحرك مع صوت التلاوة نفسه. تتوقف
   للأذان ثم تُستأنف، ويمكن إطفاء الشاشة أثناء الاستماع لتوفير الكهرباء. ومن الإعدادات ← الإذاعة ← المحطة:
   إذاعات القرآن الكريم من نابلس وشباب إف إم وقطر وعُمان والأردن والسعودية، أو قناة أحد القرّاء العشرة على مدار الساعة.
+- **التطبيقات حسب الاستخدام**: أكثر ما تفتحه يأتي أولًا وحده، والعدّ يبقى على التلفاز.
+- **الطقس**: حالة الطقس في مدينتك المختارة على الرئيسية من Open-Meteo.com، ويمكن إيقافها من الإعدادات ← العرض واللغة.
 - **أزرار الريموت**: أزرار التطبيقات والإعدادات والمدخلات تعمل مع أفنون. والخدمة نفسها تأتي بالأذان، فإن
   أوقف أحد تطبيقات التنظيف أفنون أعادت الشاشة الرئيسية تشغيلها.
 - **مصادر الإدخال**: زر في الرئيسية بجانب زر الوضع الليلي يفتح قائمة المصادر في التلفاز كما يفعل زر المصدر، لأجهزة التحكم التي ليس فيها هذا الزر. وإن لم تكن للتلفاز قائمة خاصة، يعرض أفنون المصادر بنفسه: قنوات التلفاز (الريسيفر المدمج) أولًا ثم منافذ HDMI.
 - **العربية أولًا**: من اليمين إلى اليسار، مع الإنجليزية، والأرقام عربية أو لاتينية.
-- **بلا حسابات ولا إعلانات ولا تتبّع**. الإذاعة وحدها تستخدم الإنترنت.
+- **بلا حسابات ولا إعلانات ولا تتبّع**. يستخدم الإنترنت للإذاعة، وللطقس إن تركته مفعّلًا (يُرسَل موقع المدينة المختارة فقط)، وللتحديث حين تطلبه.
 
 للتثبيت حمّل ملف [`afnon.apk`](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk) من صفحة الإصدارات، أو ابنِه من المصدر كما في قسم **Install** أعلاه. وللعودة إلى الشاشة الأصلية شغّل `tools/restore.sh` ثم أعد تشغيل
 التلفاز. وبعد الانتهاء أغلق «تصحيح الأخطاء عبر الشبكة» في خيارات المطوّرين.
@@ -334,6 +367,8 @@ docs/screenshots/     the images above, all from the real TV
   the Saudi Broadcasting Authority's Holy Quran Radio and Nida Al-Islam Radio; and
   [mp3quran.net](https://mp3quran.net)'s reciter channels, each via its own public stream. Afnon is not
   affiliated with any of them.
+- Weather: [Open-Meteo.com](https://open-meteo.com), under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Afnon shows it rounded and is not affiliated with it.
 - Fonts: [Amiri](https://github.com/aliftype/amiri), [Alexandria](https://fonts.google.com/specimen/Alexandria)
   and [Marcellus](https://fonts.google.com/specimen/Marcellus), all under the SIL Open Font Licence.
   See [THIRD_PARTY.md](THIRD_PARTY.md).

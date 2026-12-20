@@ -14,6 +14,7 @@ The MIT licence in `LICENSE` covers Afnon's own code. These parts belong to othe
 | Quran radio stations: إذاعة القرآن الكريم in Cairo, Nablus, Qatar (two channels) and Jordan, and Shabab FM Quran (Nablus) | Played from each station's public stream, never stored | Belongs to each station. Afnon is not affiliated with any of them. |
 | The Saudi Broadcasting Authority's radios as [Saudi Radio+](https://radioplus.sba.sa) streams them: إذاعة القرآن الكريم and إذاعة نداء الإسلام | Played from the public stream, never stored | Belongs to the Saudi Broadcasting Authority. Afnon is not affiliated with it. |
 | Reciter channels from [mp3quran.net](https://mp3quran.net) (`backup.qurango.net`) | Played from the public stream, never stored | Belongs to mp3quran.net and the reciters. Afnon is not affiliated with it. |
+| Weather data from [Open-Meteo.com](https://open-meteo.com) | Asked for at most once an hour while Home is on screen; the last answer is kept on the TV. Temperatures are rounded and the conditions grouped | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the free service is for non-commercial use. Afnon is not affiliated with it. |
 
 The stream addresses are in `Radio.STATIONS`. A station or reciter is removed on request from its rights holder.
 

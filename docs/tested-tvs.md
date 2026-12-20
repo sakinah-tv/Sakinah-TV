@@ -22,8 +22,8 @@ Not tested yet: Android 14, and Google TV's `launcherx` path on any TV but the 5
 **55P7K** (Google TV, Android 12, 1920×1080, about 1.8 GB RAM). Every screen, the call to prayer, reminders,
 the radio and the remote are checked here, over ADB and with the real remote.
 
-- Home sticks only with `launcherx` and `setupwraith` disabled; `tools/set-home.sh` does that behind an on-TV
-  safety switch.
+- Home sticks only with `launcherx` and `setupwraith` disabled; `tools/setup-steps.txt` (run by `install.sh` and the phone
+  installer) does that behind an on-TV safety switch.
 - The remote buttons go through TCL's own remapping (`TclKeys.java`), so the accessibility service doesn't
   filter keys and holding Volume keeps changing it.
 - Source and TV are left to the firmware: TCL opens its own input bar (`com.tcl.suspension`), and a second start
