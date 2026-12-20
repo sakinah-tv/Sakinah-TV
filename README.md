@@ -8,6 +8,8 @@
 
 **[Install it on your TV](#install)** · **[التثبيت على التلفاز](#quick-start-ar)**
 
+Sakinah TV is free. [Support development on Ko-fi](https://ko-fi.com/gedoosman) if you like. · سكينة تي في مجاني. [ادعم التطوير إن أحببت](https://ko-fi.com/gedoosman)
+
 ![Sakinah TV's home screen in Arabic at sunset](docs/screenshots/home-ar.webp)
 
 </div>
