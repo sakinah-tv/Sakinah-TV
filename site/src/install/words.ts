@@ -50,6 +50,10 @@ export const WORDS = {
       note: 'بعض أجهزة Google TV تُبقي شاشتها الرئيسية مهما اخترت. تطبيق الهاتف يغيّرها، وكذلك اسم الواي فاي ومؤقت النوم وأزرار بعض أجهزة التحكم.',
       button: 'ملف التلفاز (APK)',
     },
+    support: {
+      title: 'دعم المشروع',
+      text: 'سكينة تي في مجاني وبلا إعلانات. إن نفع أهل بيتك، يمكنك شكر من يطوّره ودعم استمراره.',
+    },
     seeTitle: 'ما الذي ستراه',
     shots: [
       { file: 'prayer-day', title: 'مواقيت اليوم والقبلة', text: 'ست مواقيت تُحسب على التلفاز دون إنترنت، وصوت لكل صلاة على حدة، والقبلة من مكان جلوسك.' },
@@ -102,6 +106,10 @@ export const WORDS = {
         'Allow it to install apps when the TV asks, then install, open Sakinah TV and follow the three welcome steps.'],
       note: 'Some Google TVs keep their own home screen whatever you choose. The phone app can change that, along with the Wi-Fi name, the sleep timer and some remotes’ buttons.',
       button: 'TV file (APK)',
+    },
+    support: {
+      title: 'Support the project',
+      text: 'Sakinah TV is free, with no ads. If it is useful to your family, you can thank the person who makes it.',
     },
     seeTitle: 'What you get',
     shots: [
