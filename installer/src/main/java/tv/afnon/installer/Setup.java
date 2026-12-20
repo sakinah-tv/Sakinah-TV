@@ -22,7 +22,7 @@ final class Setup {
     private Setup() {}
 
     static final String PACKAGE = "tv.sakinah.home";
-    private static final String REPO = "engao2011-coder/islamic--clear-tv-launcher";
+    private static final String REPO = "engao2011-coder/Sakinah-TV";
     private static final String LATEST = "https://github.com/" + REPO + "/releases/latest";
     private static final String APK = LATEST + "/download/sakinah-tv.apk";
     private static final String RAW = "https://raw.githubusercontent.com/" + REPO + "/";

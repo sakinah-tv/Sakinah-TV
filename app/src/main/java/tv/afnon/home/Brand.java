@@ -6,7 +6,7 @@ final class Brand {
 
     static final String NAME = "Sakinah TV", NAME_AR = "سكينة تي في";
     /** Where releases are published: the updates and the phone app look here. */
-    static final String REPO = "engao2011-coder/islamic--clear-tv-launcher";
+    static final String REPO = "engao2011-coder/Sakinah-TV";
     /**
      * The page to share: what it is, and how to install it. Empty hides the row in Settings, until the page is published
      * (the site's address is in site/astro.config.mjs; check that it opens on a phone before filling this in).

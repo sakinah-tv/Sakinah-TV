@@ -1,6 +1,6 @@
 # Releasing Sakinah TV
 
-How to version, build and publish a release on GitHub (`engao2011-coder/islamic--clear-tv-launcher`). Run everything from
+How to version, build and publish a release on GitHub (`engao2011-coder/Sakinah-TV`). Run everything from
 the repo root, with `TV` set to the test TV's address.
 
 TVs and phones find a release by these exact names, so a release without them breaks installing and updating:
@@ -58,7 +58,7 @@ to uninstall and lose their settings.
    a restart. `adb logcat -b crash -d` shows nothing new, above all nothing `IN SYSTEM PROCESS`.
 7. **Commit and push** `main`, then publish:
    ```bash
-   gh release create vX.Y sakinah-tv.apk sakinah-tv-phone.apk --repo engao2011-coder/islamic--clear-tv-launcher \
+   gh release create vX.Y sakinah-tv.apk sakinah-tv-phone.apk --repo engao2011-coder/Sakinah-TV \
      --target main --title "Sakinah TV X.Y · سكينة تي في" --notes-file notes.md
    ```
    `notes.md`: the CHANGELOG section with a line in Arabic, how to install (a link to the page), the two SHA-256 sums, and the

@@ -423,7 +423,7 @@ First public release.
 - Screensaver, on-TV settings and remote button mapping.
 - Arabic (RTL) first, with English.
 
-[Unreleased]: https://github.com/engao2011-coder/islamic--clear-tv-launcher/commits/main
+[Unreleased]: https://github.com/engao2011-coder/Sakinah-TV/commits/main
 [0.10]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.9...v0.10
 [0.9]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.2...v0.9
 [0.8.2]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.1...v0.8.2

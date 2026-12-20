@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://engao2011-coder.github.io',
-  base: '/islamic--clear-tv-launcher',
+  base: '/Sakinah-TV',
   trailingSlash: 'always',
   integrations: [sitemap({ i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } } })],
 });

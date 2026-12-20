@@ -52,7 +52,7 @@ You need an Android TV or Google TV with Android 8 or later. Samsung and LG TVs 
 An Android phone on the same Wi-Fi does everything: it finds the TV, installs Sakinah TV, makes it the home screen,
 turns on the adhan, and lets you pick your city and favourite apps.
 
-1. On the phone, open [the phone app's download](https://github.com/engao2011-coder/islamic--clear-tv-launcher/releases/latest/download/sakinah-tv-phone.apk)
+1. On the phone, open [the phone app's download](https://github.com/engao2011-coder/Sakinah-TV/releases/latest/download/sakinah-tv-phone.apk)
    and install it. Android asks whether to allow installs from your browser: allow it.
 2. Follow its four steps on the TV with the remote (they turn on debugging), then pick your TV.
 3. At the end, turn debugging off again on the TV. The app reminds you how.
@@ -63,7 +63,7 @@ In Brazil, Indonesia, Singapore and Thailand, Android may refuse apps from devel
 ### On the TV itself
 
 1. Install **Downloader** (by AFTVnews) from the TV's app store, and type this address in it:
-   `github.com/engao2011-coder/islamic--clear-tv-launcher/releases/latest/download/sakinah-tv.apk`.
+   `github.com/engao2011-coder/Sakinah-TV/releases/latest/download/sakinah-tv.apk`.
    Or copy the APK to a USB drive and open it with the TV's file manager.
 2. Choose **Install**. If Android asks, allow that app to install others. You can turn this off again afterwards.
 3. Open **Sakinah TV**. It offers three things, and you can skip any of them:
@@ -86,8 +86,8 @@ both write the same remote buttons. The phone app offers to turn Afnon off first
 With **adb**, **JDK 17** and the Android SDK (platform 34), and **Developer options → USB / Network debugging** on the TV:
 
 ```bash
-git clone https://github.com/engao2011-coder/islamic--clear-tv-launcher.git
-cd islamic--clear-tv-launcher
+git clone https://github.com/engao2011-coder/Sakinah-TV.git
+cd Sakinah-TV
 export TV=192.168.1.50:5555          # your TV's address
 adb connect $TV                      # accept the prompt on the TV
 bash tools/install.sh                # fetches the adhans, builds, installs, sets it as home
@@ -271,7 +271,7 @@ tools/setup-steps.txt what the app needs after installing: one list for install.
 
 تحتاج هاتف أندرويد على شبكة الواي فاي نفسها، وتلفاز أندرويد أو Google TV بإصدار أندرويد 8 أو أحدث.
 
-1. نزّل [تطبيق الهاتف](https://github.com/engao2011-coder/islamic--clear-tv-launcher/releases/latest/download/sakinah-tv-phone.apk)
+1. نزّل [تطبيق الهاتف](https://github.com/engao2011-coder/Sakinah-TV/releases/latest/download/sakinah-tv-phone.apk)
    وثبّته. سيسألك أندرويد عن السماح بالتثبيت من المتصفح، فاسمح به.
 2. اتبع خطواته الأربع على التلفاز بجهاز التحكم، ثم اختر تلفازك. يثبّت التطبيق سكينة تي في ويجعله الشاشة الرئيسية ويشغّل
    الأذان، ثم تختار مدينتك وتطبيقاتك.

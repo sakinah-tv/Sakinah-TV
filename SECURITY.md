@@ -31,7 +31,7 @@ stations' own servers.
 ## Reporting
 
 Please don't open a public issue. Report privately through GitHub:
-[**Report a vulnerability**](https://github.com/engao2011-coder/islamic--clear-tv-launcher/security/advisories/new).
+[**Report a vulnerability**](https://github.com/engao2011-coder/Sakinah-TV/security/advisories/new).
 
 Include the TV model and Android version, the Sakinah TV version, steps to reproduce and what an attacker gains.
 Leave out your Wi-Fi name, IP addresses and serial numbers.
