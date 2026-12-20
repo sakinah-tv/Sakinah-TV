@@ -7,6 +7,11 @@ Afnon's, which Sakinah TV is built on.
 
 ### Added
 - The Arabic and English install pages show the Android version required and list TVs tested with Sakinah TV and Afnon separately.
+- "Buy me a coffee" donation link (`ko-fi.com/gedoosman`) on Home, in Settings → Support the project, and on the install page.
+
+### Changed
+- The call screen now closes when the adhan ends by default (Settings → Adhan & sound → Close the call screen).
+- Settings → Support the project no longer lists the "Where it comes from" row.
 
 ## [1.0] - 2026-12-20
 

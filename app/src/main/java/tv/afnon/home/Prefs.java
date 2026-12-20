@@ -482,8 +482,8 @@ final class Prefs {
     }
 
     /**
-     * When the call screen closes by itself: 1, 5 or 10 minutes after it opens ({@link Tokens#MOTION_CALL_AUTO_DISMISS_MS}
-     * by default), or 0 when the adhan ends.
+     * When the call screen closes by itself: 0 when the adhan ends ({@link Tokens#MOTION_CALL_AUTO_DISMISS_MS}
+     * by default), or 1, 5 or 10 minutes after it opens.
      */
     static int callCloseMinutes(Context c) {
         return of(c).getInt("call_close", (int) (Tokens.MOTION_CALL_AUTO_DISMISS_MS / 60_000));

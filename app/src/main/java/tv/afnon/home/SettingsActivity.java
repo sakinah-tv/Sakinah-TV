@@ -319,7 +319,6 @@ public class SettingsActivity extends Screen {
                 List<Row> list = new ArrayList<>();
                 if (!Brand.SITE.isEmpty()) list.add(qrRow(Icon.SHARE, t.shareRow(), t.shareHelp(), t.shareBody(), Brand.SITE));
                 if (!Brand.COFFEE.isEmpty()) list.add(qrRow(Icon.COFFEE, t.coffeeRow(), t.coffeeHelp(), t.coffeeBody(), Brand.COFFEE));
-                list.add(qrRow(Icon.HEART, t.creditRow(), t.creditHelp(), t.creditHelp(), Brand.ORIGIN));
                 return list;
             }
             case ADJUST: {
@@ -466,7 +465,7 @@ public class SettingsActivity extends Screen {
                     int selected() {
                         int m = Prefs.callCloseMinutes(c);
                         for (int i = 0; i < minutes.length; i++) if (minutes[i] == m) return i;
-                        return minutes.length - 1;
+                        return 0;
                     }
                     void select(int i) { Prefs.setCallCloseMinutes(c, minutes[i]); }
                 },

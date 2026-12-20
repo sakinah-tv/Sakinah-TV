@@ -735,7 +735,5 @@ final class Text {
     String coffeeHelp() { return ar ? "لمن أراد أن يشكر من يطوّره" : "If you would like to thank the person who makes it"; }
     String coffeeBody() { return ar ? "هذا التطبيق مجاني وبلا إعلانات. إن نفع أهل بيتك، فيمكنك أن تشكر من يطوّره." : "This app is free, with no ads. If it is useful to your family, you can thank the person who makes it."; }
     String scanPhone() { return ar ? "امسح الرمز بكاميرا هاتفك" : "Scan with your phone"; }
-    String creditRow() { return ar ? "أصل المشروع" : "Where it comes from"; }
-    String creditHelp() { return ar ? "بُني على مشروع أفنون المفتوح المصدر، برخصة MIT" : "Built on Afnon, an open-source project, under the MIT licence"; }
     String hintClosePage() { return ar ? "رجوع  إغلاق" : "Back  Close"; }
 }

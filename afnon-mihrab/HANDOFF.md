@@ -88,7 +88,7 @@ a reminder or the call comes before it. `sky.placed()` says that the occasion br
 - **Today's prayers**: the arch (600 × 900) with the verse 4:103 and the countdown, six rows with what will be heard for each,
   and the Qibla. OK on a row chooses its sound: full adhan, spoken time, silent.
 - **Adhkar**: one to a page, the Arabic in Amiri, then the meaning in English, the source, and one large button that counts.
-- **The call**: a round window over whatever is playing, with Stop adhan and Close. It closes after ten minutes, or when Settings
+- **The call**: a round window over whatever is playing, with Stop adhan and Close. It closes when the adhan ends, or when Settings
   says. If nothing is heard, it says why.
 - **Settings**: nine sections at the start side, rows at the end side. A row says what it does under its name.
 - **Choosers** (cities, reciters, sounds): full-width rows, one level at a time; Back goes up a level. Nothing is saved before

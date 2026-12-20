@@ -23,8 +23,8 @@ import java.util.Date;
 /**
  * The call to prayer, over whatever was on: the dome round an opening on the day's view, حي على الصلاة, the prayer and
  * its time, and the adhan, which starts by itself (Settings → Adhan). The focused button stops or plays it
- * again; Back or Dismiss closes, and so does leaving the screen. It closes by itself 1, 5 or 10 minutes after it
- * opens, or when the adhan ends (Settings → Reminders → Close the call screen; 10 minutes by default). It runs in
+ * again; Back or Dismiss closes, and so does leaving the screen. It closes by itself when the adhan ends, or 1, 5 or
+ * 10 minutes after it opens (Settings → Adhan & sound → Close the call screen; after the adhan by default). It runs in
  * its own task, so closing returns to the app that was playing.
  */
 public class NowActivity extends Screen {

@@ -12,8 +12,8 @@ final class Brand {
      * repo (sakinah-tv.github.io) that forwards to the page, site/, at /Sakinah-TV/.
      */
     static final String SITE = "https://sakinah-tv.github.io";
-    /** The Buy Me a Coffee page. Empty hides the cup on Home and its row in Settings. */
-    static final String COFFEE = "";
-    /** The project it grew from (MIT), credited in Settings. */
+    /** The Ko-fi / Buy Me a Coffee page. Empty hides the cup on Home and its row in Settings. */
+    static final String COFFEE = "https://ko-fi.com/gedoosman";
+    /** The project it grew from (MIT). */
     static final String ORIGIN = "https://github.com/egyjs/afnon-android-tv-launcher";
 }
