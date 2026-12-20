@@ -5,8 +5,10 @@ Afnon's, which Sakinah TV is built on.
 
 ## [Unreleased]
 
+## [1.0] - 2026-12-20
+
 Sakinah TV · سكينة تي في: the first version under its own name, built on Afnon 0.10. It installs beside Afnon (as
-`tv.sakinah.home`), so Afnon's settings don't carry over, and only one of the two should be on. To be released as 1.0.
+`tv.sakinah.home`), so Afnon's settings don't carry over, and only one of the two should be on.
 
 ### Added
 - **The Quran surah by surah**, by twelve reciters. It goes on to the next surah, keeps its place, and waits for the adhan.
@@ -427,7 +429,8 @@ First public release.
 - Screensaver, on-TV settings and remote button mapping.
 - Arabic (RTL) first, with English.
 
-[Unreleased]: https://github.com/sakinah-tv/Sakinah-TV/commits/main
+[Unreleased]: https://github.com/sakinah-tv/Sakinah-TV/compare/v1.0...HEAD
+[1.0]: https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.0
 [0.10]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.9...v0.10
 [0.9]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.2...v0.9
 [0.8.2]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.1...v0.8.2

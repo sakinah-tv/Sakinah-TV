@@ -20,8 +20,8 @@ Sakinah TV takes the place of the TV's own home screen. The next prayer and its 
 the sky, whose colours follow the hour and whose view is a different Muslim country each day. Around it are the clock,
 the weather, Quran and radio, the day's six times and the apps you use most. The adhan comes to the TV by itself.
 
-Arabic first (right to left) and English. Free, with no ads and no account. Built and tested on a **TCL 55P7K (Google
-TV, Android 12)** with only the remote; see [Tested TVs](docs/tested-tvs.md) for the others.
+Arabic first (right to left) and English. Free, with no ads and no account. Tested on a **TCL Google TV (Android 12)**
+with only the remote; see [Tested TVs](docs/tested-tvs.md) for the others.
 
 It is built on [Afnon](https://github.com/egyjs/afnon-android-tv-launcher) by egyjs and its contributors (MIT), and keeps
 taking its improvements ([how](docs/from-afnon.md)).
@@ -79,7 +79,7 @@ Come back to these through **Settings → This TV → Quick setup**. If Android 
 ### If Afnon is already on the TV
 
 Sakinah TV installs beside it, under its own name. Keep only one of them on: with both, each adhan is called twice and
-both write the same remote buttons. The phone app offers to turn Afnon off first.
+both write the same remote buttons. The phone app offers to turn Afnon off.
 
 ### From a computer
 
