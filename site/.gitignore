@@ -6,3 +6,5 @@ src/data/*.json
 src/styles/tokens.css
 src/assets/fonts/
 public/screenshots/
+public/robots.txt
+public/llms.txt

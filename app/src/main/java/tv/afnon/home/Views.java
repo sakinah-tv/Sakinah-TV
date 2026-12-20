@@ -29,7 +29,7 @@ final class Views {
     /** How much of a real colour is left at each hour, Fajr to Isha; the rest is the skyline's. */
     private static final float[] LEFT = {0.34f, 0.8f, 0.5f, 0.4f, 0.26f};
 
-    /** id, then landmark, city, country and fact in English and again in Arabic; in the order they come round. */
+    /** id, then landmark, city, country and fact in English, Arabic, Spanish and French; in the order they come round. */
     private static final Map<String, String[]> words = new LinkedHashMap<>();
     /** "id far" and "id near", as their lines. */
     private static final Map<String, List<String>> text = new HashMap<>();
@@ -80,7 +80,7 @@ final class Views {
 
     private static String word(Context c, Text t, String id, int i) {
         load(c);
-        return words.get(id)[t.ar ? i + 4 : i];
+        return words.get(id)[i + (t.ar ? 4 : t.es ? 8 : t.fr ? 12 : 0)];
     }
 
     // ---------------------------------------------------------------- drawing

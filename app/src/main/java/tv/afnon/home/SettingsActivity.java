@@ -253,8 +253,8 @@ public class SettingsActivity extends Screen {
     }
 
     /**
-     * What's new: the latest releases, newest first, each its version and a few short lines (Text.news), in Arabic
-     * or English. Read-only, under the rows of Updates, built only while that is open. ▼ past the last row goes into it;
+     * What's new: the latest releases, newest first, each its version and a few short lines (Text.news), in the chosen
+     * language. Read-only, under the rows of Updates, built only while that is open. ▼ past the last row goes into it;
      * there ▲▼ scroll, ▲ at its top goes back to the rows, toward the start or Back to the sections.
      */
     private ScrollView newsPage() {
@@ -307,7 +307,11 @@ public class SettingsActivity extends Screen {
                     String label() { return t.updateRow(); }
                     String help() { return t.updateHelp(Updates.state(), Updates.failure(), Updates.current(c), Updates.latest()); }
                     String value() { return t.updateValue(Updates.state(), Updates.percent(), Updates.latest()); }
-                    void open() { Updates.press(c); checkInstallAccess(); refresh(); }
+                    void open() {
+                        if (Updates.canInstall()) confirmUpdate();
+                        else Updates.check(c);
+                        refresh();
+                    }
                 },
                 new Row(TOGGLE) {
                     String label() { return t.updateWeekly(); }
@@ -341,7 +345,7 @@ public class SettingsActivity extends Screen {
                 new Row(VALUE) {
                     String label() { return t.location(); }
                     String help() { if (!Prefs.cityConfirmed(c)) return t.cityUnsure(); Prefs.City city = Prefs.city(c); return t.locationHelp(city.lat, city.lng); }
-                    String value() { Prefs.City city = Prefs.city(c); return t.ar ? t.place(city.ar, city.countryAr) : t.place(city.en, city.countryEn); }
+                    String value() { Prefs.City city = Prefs.city(c); return t.place(t.cityName(city), t.countryName(city)); }
                     void open() { chooseCity(SettingsActivity.this::showSaved); }
                 },
                 new Row(VALUE) {
@@ -507,7 +511,7 @@ public class SettingsActivity extends Screen {
                 });
             case DISPLAY: return Arrays.asList(
                 new Row(SEG) {
-                    final String[] values = {"system", "ar", "en"};
+                    final String[] values = Text.LOCALES;
                     String label() { return t.language(); }
                     String help() { return t.languageHelp(); }
                     String[] segs() { return t.languages(); }
@@ -682,6 +686,15 @@ public class SettingsActivity extends Screen {
         Radio.refreshVisualizer();
     }
 
+    private void confirmUpdate() {
+        String version = Updates.latest();
+        prompt(t.newsVersion(version), t.updateConfirm(), t.updateInstall(), () -> {
+            if (!version.equals(Updates.latest())) return;
+            Updates.installConfirmed(this);
+            checkInstallAccess();
+        });
+    }
+
     /** Only offer install access after an explicit Install action, never on a background check. */
     private void checkInstallAccess() {
         if (Updates.state() != Updates.NOT_ALLOWED || chooser != null) return;
@@ -803,11 +816,11 @@ public class SettingsActivity extends Screen {
         if (awaitingInstall) {
             awaitingInstall = false;
             if (Updates.state() == Updates.NOT_ALLOWED && getPackageManager().canRequestPackageInstalls())
-                Updates.press(this);
+                Updates.installConfirmed(this);
         }
         if (offerInstall) {
             offerInstall = false;
-            checkInstallAccess();
+            if (Updates.offerFound(this)) confirmUpdate();
         }
         if (section == NEWS && day != null) refresh();
     }
@@ -937,7 +950,8 @@ public class SettingsActivity extends Screen {
                     // Editing: the tick stays on the saved choice, the arrows are on the one OK would save.
                     s.setText((kept ? "✓ " : "") + (edit && chosen ? t.between(segs[i]) : segs[i]));
                     s.setGravity(Gravity.CENTER);
-                    s.setPadding(Ui.ipx(24), 0, Ui.ipx(24), 0);
+                    int inset = Ui.ipx(segs.length > 4 ? 12 : 24);
+                    s.setPadding(inset, 0, inset, 0);
                     if (chosen) {
                         GradientDrawable bg = round(focused ? Tokens.FOCUS_TEXT : Tokens.CARD_FILL, 26);
                         s.setBackground(bg);

@@ -18,7 +18,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -123,7 +122,7 @@ final class Apps {
         Map<String, Double> scores = Usage.scores(c);
         List<String> first = favourites(c);
         first.addAll(Arrays.asList(MORE_FIRST));
-        Collator col = Collator.getInstance(t.ar ? new Locale("ar") : Locale.ENGLISH);
+        Collator col = Collator.getInstance(t.locale);
         out.sort((a, b) -> {
             int by = Double.compare(scores.getOrDefault(b, 0d), scores.getOrDefault(a, 0d));
             if (by != 0) return by;

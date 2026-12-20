@@ -79,11 +79,18 @@ to uninstall and lose their settings.
 
 ## Android's developer verification
 
-Since 30 September 2026, certified Android devices in Brazil, Indonesia, Singapore and Thailand refuse apps from developers
-Google has not verified; the rest of the world follows in 2027 ([Google](https://developer.android.com/developer-verification/guides)).
-Installing over ADB still works, and that is how the phone app puts Sakinah TV on the TV. The phone app itself, the
-Downloader route and the TV's own updates are affected. Verifying means registering both package names with the signing
-key above, so do it before 2027.
+Since 30 September 2026, Android checks that apps from certain stores in Brazil, Indonesia, Singapore and Thailand are
+registered by a verified developer. Direct downloads like these are not checked yet; they will be worldwide during 2027
+([Google](https://developer.android.com/developer-verification/guides/faq)). Installing over ADB stays free of it, and that is how
+the phone app puts Sakinah TV on the TV. The phone app itself, the Downloader route and the TV's own updates will be checked.
+
+Both package names were registered with the signing key above on 2026-12-20, in a **limited distribution** account: once the
+check applies, only devices authorised in the
+[console](https://support.google.com/android-developer-console/answer/17131204) (50 at most) can install or update. Sharing with
+anyone needs a **full distribution** account. One, named Sakinah TV, is verified (2026-12-20); the console's own transfer is
+"coming soon", so moving both names and their key to it was asked of Google's support. Until that is done, keep both accounts and
+change nothing in either. Afterwards, check that both names show Registered there with the key above. A new package name or
+signing key has to be registered as well.
 
 ## If a release goes wrong
 

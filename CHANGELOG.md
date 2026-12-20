@@ -5,6 +5,11 @@ Afnon's, which Sakinah TV is built on.
 
 ## [Unreleased]
 
+### Added
+- Spanish and French in the TV launcher and Android phone installer. The launcher can follow the TV language or use the language chosen in Settings.
+- Before a launcher update downloads, a reminder explains how to approve the TV’s confirmation window. The Android installer also shows a reminder when updating an existing copy.
+- The Arabic and English install pages now show the latest release version and its release notes automatically, include structured comparison/specification details and `SoftwareApplication` + `FAQPage` JSON-LD for search engines, and publish `robots.txt` and `llms.txt` for AI search crawlers.
+
 ## [1.0.1] - 2026-12-20
 
 ### Added

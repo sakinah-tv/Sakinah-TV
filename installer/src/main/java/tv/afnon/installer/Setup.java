@@ -38,7 +38,6 @@ final class Setup {
             this.ar = ar;
             this.command = command;
         }
-        String label(boolean arabic) { return arabic ? ar : en; }
     }
 
     /** tools/setup-steps.txt as of this installer, for when GitHub can't be reached or a release predates it. */

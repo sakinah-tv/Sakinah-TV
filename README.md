@@ -20,7 +20,7 @@ Sakinah TV takes the place of the TV's own home screen. The next prayer and its 
 the sky, whose colours follow the hour and whose view is a different Muslim country each day. Around it are the clock,
 the weather, Quran and radio, the day's six times and the apps you use most. The adhan comes to the TV by itself.
 
-Arabic first (right to left) and English. Free, with no ads and no account. Tested on a **TCL Google TV (Android 12)**
+Available in Arabic (right to left), English, Spanish and French. Free, with no ads and no account. Tested on a **TCL Google TV (Android 12)**
 with only the remote; see [Tested TVs](docs/tested-tvs.md) for the others.
 
 It is built on [Afnon](https://github.com/egyjs/afnon-android-tv-launcher) by egyjs and its contributors (MIT), and keeps
@@ -57,8 +57,9 @@ turns on the adhan, and lets you pick your city and favourite apps.
 2. Follow its four steps on the TV with the remote (they turn on debugging), then pick your TV.
 3. At the end, turn debugging off again on the TV. The app reminds you how.
 
-In Brazil, Indonesia, Singapore and Thailand, Android may refuse apps from developers Google has not verified
-([why](https://developer.android.com/developer-verification/guides)). Use another phone, or [a computer](#from-a-computer).
+If the phone still refuses the app, use another phone, or [a computer](#from-a-computer). During 2027 Android starts checking
+that apps from outside its stores are registered with Google too
+([what changes](https://developer.android.com/developer-verification/guides)).
 
 ### On the TV itself
 
@@ -141,8 +142,10 @@ can get a shell through it.
 | Silence everything, or change the voice | Settings → **Adhan & sound** |
 | Change what one prayer does | Today's prayers → OK on it |
 | Hear a surah, or change the station | Hold **OK** on **Quran** or **Radio** |
+| Change the language or follow the TV’s language | Settings → **Look & language** → **Language** |
 | Turn off the weather or the occasions, keep one country | Settings → **Look & language** |
 | Uninstall an app | All apps → hold **OK** on it (only apps you installed) |
+| Install an update | Open the update notice on Home or go to Settings → **Updates**. Choose **Install the update**. If the TV asks for confirmation, use the remote to approve the Sakinah TV update. |
 | Turn off the weekly update check | Settings → **Updates** |
 | Go back to the old home screen | In the phone app's clean-up step, **Turn them back on**; or `bash tools/restore.sh`, then restart the TV |
 
@@ -266,6 +269,9 @@ tools/setup-steps.txt what the app needs after installing: one list for install.
 **سكينة تي في** شاشة رئيسية مجانية لتلفاز أندرويد، يدور يومها حول الصلاة. الصلاة القادمة وعدّها التنازلي في نافذة على
 السماء تتبع ألوانها ساعات اليوم، وخلفها كل يوم بلد مسلم. وحولها الساعة والطقس والقرآن والإذاعة ومواقيت اليوم الستة وأكثر
 تطبيقاتك استخدامًا. ويأتي الأذان إلى التلفاز وحده في وقته. بلا إعلانات ولا حساب.
+
+اختر العربية أو الإنجليزية أو الإسبانية أو الفرنسية من الإعدادات ← الشكل واللغة ← اللغة، أو اتّبع لغة التلفاز.
+عند تحديث سكينة تي في، إذا ظهرت نافذة تأكيد على التلفاز، وافق على التحديث بجهاز التحكّم ليكتمل التثبيت.
 
 ### التثبيت من الهاتف (الأسهل)
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- English, the fallback for every other language. Arabic is in values-ar/strings.xml; keep the two in step.
+<!-- English, the fallback for every other language. Keep values-ar, values-es and values-fr in step.
      (Arabic is not the unqualified default: Android would then pick values-en for an Arabic phone with English
      as a second language, since an exact match on a later language beats the default.) -->
 <resources>
-    <string name="lang" translatable="false">en</string>
+    <string name="lang">en</string>
     <string name="app_name">Sakinah TV Setup</string>
 
     <string name="stage_prepare">Prepare</string>
@@ -60,6 +60,7 @@
     <string name="install_title">Installing Sakinah TV</string>
     <string name="install_lead_version">Sakinah TV %1$s on your %2$s. Keep this screen open for a minute or two.</string>
     <string name="install_lead">Keep this screen open. It takes a minute or two.</string>
+    <string name="update_notice">If your TV asks you to confirm the Sakinah TV update, use the remote to select Allow, Update or Install to finish.</string>
     <string name="t_download">Download from GitHub</string>
     <string name="t_send">Send to the TV</string>
     <string name="mb_of">%1$s of %2$s MB</string>
@@ -116,6 +117,8 @@
     <string name="lang_label">Language on the TV</string>
     <string name="lang_ar">العربية</string>
     <string name="lang_en">English</string>
+    <string name="lang_es" translatable="false">Español</string>
+    <string name="lang_fr" translatable="false">Français</string>
     <string name="lang_tv">Like the TV</string>
     <string name="adhan_label">Adhan at prayer time</string>
     <string name="remind_label">Spoken reminder before each prayer</string>
@@ -164,4 +167,11 @@
 
     <string name="guide_both">TV menus are shown in Arabic and English</string>
     <string name="g3_wireless">If you also see this, turn it on too:</string>
+    <string name="step_home">Sakinah TV is the home screen</string>
+    <string name="step_audio">Quran and radio level bars and sleep timer</string>
+    <string name="step_remote">Remote buttons and the call to prayer</string>
+    <string name="step_saver">Sakinah TV screensaver</string>
+    <string name="step_start">Starts by itself after a restart</string>
+    <string name="step_wifi">Wi-Fi name in Settings</string>
+    <string name="step_updates">Sakinah TV can install its updates</string>
 </resources>

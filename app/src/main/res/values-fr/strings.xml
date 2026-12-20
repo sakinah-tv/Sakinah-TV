@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sakinah TV</string>
+    <string name="remote_keys">Rappels et télécommande de Sakinah TV</string>
+    <string name="remote_keys_description">Affiche les rappels de prière et l’adhan, gère les raccourcis de la télécommande et détecte les applications ouvertes pour arrêter le son et les trier sur ce téléviseur.</string>
+</resources>

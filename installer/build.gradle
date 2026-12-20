@@ -24,6 +24,13 @@ android {
     // The TV app's views of the Muslim world (Window.java), without the recordings beside them.
     sourceSets.main.assets.srcDir layout.buildDirectory.dir('views')
 
+    // The setup guide also shows TV menu labels in a second language, even offline.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     packaging {
         resources {
             excludes += ['META-INF/versions/9/OSGI-INF/MANIFEST.MF']

@@ -169,7 +169,7 @@ public final class SetupActivity extends Screen {
 
     private void refresh() {
         Prefs.City city = Prefs.city(this);
-        String name = t.ar ? city.ar : city.en;
+        String name = t.cityName(city);
         values[CITY].setText(Prefs.cityConfirmed(this) ? "✓ " + name : t.cityChoose());
         values[HOME].setText(isHome(this) ? t.homeCurrent() : t.setDefault());
         values[ALERTS].setText(alertStatus(this, t));

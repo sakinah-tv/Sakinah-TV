@@ -113,8 +113,11 @@ final class Personalise {
 
         LinearLayout lang = Ui.card(a);
         lang.addView(Ui.label(a, a.getString(R.string.lang_label)));
-        lang.addView(segmented(new String[] {"ar", "en", "system"},
-                new int[] {R.string.lang_ar, R.string.lang_en, R.string.lang_tv}, locale, v -> locale = v), Ui.wide(a, 12));
+        boolean extended = info.optInt("api", 1) >= 2;
+        String[] codes = extended ? new String[] {"ar", "en", "es", "fr", "system"} : new String[] {"ar", "en", "system"};
+        int[] labels = extended ? new int[] {R.string.lang_ar, R.string.lang_en, R.string.lang_es, R.string.lang_fr, R.string.lang_tv}
+                : new int[] {R.string.lang_ar, R.string.lang_en, R.string.lang_tv};
+        lang.addView(segmented(codes, labels, locale, v -> locale = v), Ui.wide(a, 12));
         a.add(lang, 10);
 
         LinearLayout toggles = Ui.card(a);
@@ -161,7 +164,7 @@ final class Personalise {
             JSONObject c = cities.optJSONObject(i);
             if (c == null) continue;
             String hay = (c.optString("ar") + " " + c.optString("en") + " " + c.optString("countryAr") + " "
-                    + c.optString("countryEn")).toLowerCase(Locale.ROOT);
+                    + c.optString("countryEn") + " " + name(c) + " " + country(c)).toLowerCase(Locale.ROOT);
             if (!q.isEmpty() && !hay.contains(q)) continue;
             String country = country(c);
             if (!country.equals(lastCountry)) {
@@ -590,7 +593,7 @@ final class Personalise {
 
     void demo(String screen) {
         try {
-            info = new JSONObject().put("version", "0.6").put("city", "cairo");
+            info = new JSONObject().put("api", 2).put("version", "0.6").put("city", "cairo");
             cities = new JSONArray();
             String[][] c = {{"cairo", "القاهرة", "Cairo", "مصر", "Egypt"}, {"giza", "الجيزة", "Giza", "مصر", "Egypt"},
                     {"alexandria", "الإسكندرية", "Alexandria", "مصر", "Egypt"},
@@ -692,8 +695,14 @@ final class Personalise {
         return null;
     }
 
-    private String name(JSONObject c) { return ar ? c.optString("ar") : c.optString("en"); }
-    private String country(JSONObject c) { return ar ? c.optString("countryAr") : c.optString("countryEn"); }
+    private String name(JSONObject c) {
+        return c.optString(a.getString(R.string.lang), c.optString("en"));
+    }
+    private String country(JSONObject c) {
+        String lang = a.getString(R.string.lang);
+        String key = "country" + Character.toUpperCase(lang.charAt(0)) + lang.substring(1);
+        return c.optString(key, c.optString("countryEn"));
+    }
 
     private String appName(String pkg) {
         if (apps != null) {
@@ -713,9 +722,11 @@ final class Personalise {
     private interface Flip { void on(boolean value); }
 
     private View segmented(String[] values, int[] labels, String current, Choice choice) {
+        LinearLayout group = Ui.column(a);
         LinearLayout row = Ui.row(a);
-        row.setBackground(Ui.round(Ui.LAPIS_900, 14, a));
-        row.setPadding(Ui.dp(a, 4), Ui.dp(a, 4), Ui.dp(a, 4), Ui.dp(a, 4));
+        group.addView(row, Ui.wide(a, 0));
+        group.setBackground(Ui.round(Ui.LAPIS_900, 14, a));
+        group.setPadding(Ui.dp(a, 4), Ui.dp(a, 4), Ui.dp(a, 4), Ui.dp(a, 4));
         List<TextView> parts = new ArrayList<>();
         String[] now = {current};
         Runnable paint = () -> {
@@ -726,6 +737,10 @@ final class Personalise {
             }
         };
         for (int i = 0; i < values.length; i++) {
+            if (values.length > 3 && i > 0 && i % 2 == 0) {
+                row = Ui.row(a);
+                group.addView(row, Ui.wide(a, 4));
+            }
             TextView t = Ui.text(a, a.getString(labels[i]), Ui.PLASTER, 14, Ui.medium());
             t.setGravity(Gravity.CENTER);
             t.setPadding(0, Ui.dp(a, 10), 0, Ui.dp(a, 10));
@@ -739,7 +754,7 @@ final class Personalise {
             row.addView(t, Ui.fill(a));
         }
         paint.run();
-        return row;
+        return group;
     }
 
     private View toggle(int label, boolean on, Flip flip) {

@@ -111,9 +111,9 @@ abstract class Screen extends Activity {
     public void onConfigurationChanged(Configuration c) {
         super.onConfigurationChanged(c);
         Apps.forget();   // apps name themselves in the TV's language
-        boolean wasAr = t.ar;
+        Locale previous = t.locale;
         loadSettings(null);
-        if (t.ar != wasAr) build();
+        if (!t.locale.equals(previous)) build();
     }
 
     @Override
@@ -140,9 +140,8 @@ abstract class Screen extends Activity {
     // ---------------------------------------------------------------- settings
 
     /**
-     * Language and digits. "locale" is "system" (default: Arabic only when the TV's language is Arabic), "ar" or
-     * "en"; "digits" is empty (Eastern in Arabic, Western in English), "eastern" or "western". Set in Afnon
-     * Settings, or for testing: `adb shell am start -n tv.afnon.home/.MainActivity --es locale ar|en|system`.
+     * "locale" follows the TV by default, or overrides it with ar, en, es or fr.
+     * "digits" defaults to Eastern in Arabic and Western elsewhere, and can be set independently.
      *
      * @return whether a setting changed since the screen was built: by the intent, or while it was away (Afnon
      *     Settings, or the phone installer through SetupProvider) and Home brought it back through onNewIntent
@@ -179,14 +178,11 @@ abstract class Screen extends Activity {
     static Text loadText(Context c) {
         SharedPreferences p = c.getSharedPreferences("afnon", MODE_PRIVATE);
         String locale = p.getString("locale", "system");
-        boolean ar = "system".equals(locale)
-            ? "ar".equals(c.getResources().getConfiguration().getLocales().get(0).getLanguage())
-            : "ar".equals(locale);
+        if ("system".equals(locale)) locale = c.getResources().getConfiguration().getLocales().get(0).getLanguage();
         String digits = p.getString("digits", "");
-        boolean eastern = digits.isEmpty() ? ar : "eastern".equals(digits);
-        Text t = new Text(ar, eastern);
-        Prefs.City city = Prefs.city(c);
-        t.cityName = ar ? city.ar : city.en;
+        boolean eastern = digits.isEmpty() ? "ar".equals(locale) : "eastern".equals(digits);
+        Text t = new Text(locale, eastern);
+        t.cityName = t.cityName(Prefs.city(c));
         return t;
     }
 
@@ -336,7 +332,7 @@ abstract class Screen extends Activity {
 
     /** "21 October 2026" in the screen's language and digits; the weekday goes with the Hijri date. */
     String gregorian(Date now) {
-        return t.d(new SimpleDateFormat("d MMMM yyyy", dateLocale(t)).format(now));
+        return t.d(new SimpleDateFormat(t.es ? "d 'de' MMMM 'de' yyyy" : "d MMMM yyyy", dateLocale(t)).format(now));
     }
 
     /** "Saturday 10 Jumada al-Ula 1448 AH": the weekday turns at Maghrib with the Hijri date. */
@@ -352,7 +348,7 @@ abstract class Screen extends Activity {
     }
 
     private static Locale dateLocale(Text t) {
-        return t.ar ? Locale.forLanguageTag("ar-EG-u-nu-latn") : Locale.UK;
+        return t.ar ? Locale.forLanguageTag("ar-EG-u-nu-latn") : t.locale;
     }
 
     /**
@@ -954,13 +950,13 @@ abstract class Screen extends Activity {
         List<String> countries = new ArrayList<>();
         for (String en : Prefs.REGIONS[region]) {
             for (Prefs.City city : Prefs.CITIES) {
-                if (city.countryEn.equals(en)) { countries.add(t.ar ? city.countryAr : city.countryEn); break; }
+                if (city.countryEn.equals(en)) { countries.add(t.countryName(city)); break; }
             }
         }
-        java.text.Collator order = java.text.Collator.getInstance(t.ar ? new Locale("ar") : Locale.ENGLISH);
+        java.text.Collator order = java.text.Collator.getInstance(t.locale);
         Collections.sort(countries, (a, b) -> order.compare(a.replaceFirst("^ال", ""), b.replaceFirst("^ال", "")));
         Prefs.City now = Prefs.city(this);
-        int sel = Prefs.cityConfirmed(this) ? countries.indexOf(t.ar ? now.countryAr : now.countryEn) : -1;
+        int sel = Prefs.cityConfirmed(this) ? countries.indexOf(t.countryName(now)) : -1;
         Runnable self = () -> openCountries(region, back, picked);
         openChooser(t.regions()[region], countries.toArray(new String[0]), sel,
             i -> root.post(() -> openCities(countries.get(i), self, picked)));
@@ -972,7 +968,7 @@ abstract class Screen extends Activity {
         List<Integer> found = new ArrayList<>();
         for (int i = 0; i < Prefs.CITIES.length; i++) {
             Prefs.City city = Prefs.CITIES[i];
-            if ((t.ar ? city.countryAr : city.countryEn).equals(country)) found.add(i);
+            if (t.countryName(city).equals(country)) found.add(i);
         }
         if (found.size() == 1) {
             confirmCity(found.get(0), back, picked);
@@ -984,7 +980,7 @@ abstract class Screen extends Activity {
         int sel = -1;
         for (int k = 0; k < names.length; k++) {
             Prefs.City city = Prefs.CITIES[found.get(k)];
-            names[k] = t.ar ? city.ar : city.en;
+            names[k] = t.cityName(city);
             if (found.get(k) == current) sel = k;
         }
         Runnable self = () -> openCities(country, back, picked);
@@ -998,7 +994,7 @@ abstract class Screen extends Activity {
      */
     void confirmCity(int index, Runnable back, Runnable picked) {
         Prefs.City city = Prefs.CITIES[index];
-        String name = t.ar ? city.ar : city.en;
+        String name = t.cityName(city);
         Method mine = Prefs.method(this);
         com.batoulapps.adhan.Madhab school = Prefs.madhab(this);
         boolean same = Prefs.cityConfirmed(this) && Prefs.cityIndex(this) == index;
@@ -1011,7 +1007,7 @@ abstract class Screen extends Activity {
         items.add(t.cityOther());
         boolean shifted = false;
         for (int n : Prefs.adjustments(this)) shifted |= n != 0;
-        openChooser(t.place(name, t.ar ? city.countryAr : city.countryEn), shifted ? t.cityCheckShifted() : t.cityCheck(),
+        openChooser(t.place(name, t.countryName(city)), shifted ? t.cityCheckShifted() : t.cityCheck(),
             items.toArray(new String[0]), same ? 0 : -1, i -> {
                 if (i == items.size() - 1) {
                     root.post(back);

@@ -36,7 +36,7 @@ public class AdhkarActivity extends Screen {
     private View[] steps;
     private FocusTile button;
     private Icon tick;
-    private TextView position, arabic, english, source, count;
+    private TextView position, arabic, translation, source, count;
     private LinearLayout words, hints;
 
     @Override
@@ -97,13 +97,13 @@ public class AdhkarActivity extends Screen {
         arabic.setGravity(Gravity.CENTER);
         arabic.setTextDirection(View.TEXT_DIRECTION_RTL);
         arabic.setLineSpacing(0, 1.14f);   // the marks over one line clear the letters under the last
-        english = text(ui400, 28, sky.quiet());
-        english.setGravity(Gravity.CENTER);
+        translation = text(ui400, 28, sky.quiet());
+        translation.setGravity(Gravity.CENTER);
         source = text(ui400, 22, Tokens.GOLD_400);
         words.addView(arabic, new LinearLayout.LayoutParams(-1, -2));
         LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(-1, -2);
         elp.topMargin = Ui.ipx(22);
-        words.addView(english, elp);
+        words.addView(translation, elp);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
         slp.topMargin = Ui.ipx(26);
         words.addView(source, slp);
@@ -176,9 +176,9 @@ public class AdhkarActivity extends Screen {
             steps[i].setBackground(g);
         }
         arabic.setText(end ? t.adhkarClosing() : d.arabic);
-        english.setText(end ? t.adhkarDone(which) : d.english);
-        english.setVisibility(end || !t.ar ? View.VISIBLE : View.GONE);
-        source.setText(end ? "" : t.d(t.ar ? d.sourceAr : d.sourceEn));
+        translation.setText(end ? t.adhkarDone(which) : t.latin(d.english, d.spanish, d.french));
+        translation.setVisibility(end || !t.ar ? View.VISIBLE : View.GONE);
+        source.setText(end ? "" : t.d(t.adhkarSource(d)));
         source.setVisibility(end ? View.GONE : View.VISIBLE);
         fit();
         count.setText(end ? t.dismiss() : d.times == 1 ? t.adhkarNext() : t.adhkarTime(said + 1, d.times));
@@ -196,7 +196,7 @@ public class AdhkarActivity extends Screen {
         int most = Ui.ipx(CARD_H - 2 * PAD_Y);
         for (float size = 76; size >= 34; size -= 2) {
             arabic.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.px(size));
-            english.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.px(Math.max(24, Math.min(30, size / 2))));
+            translation.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.px(Math.max(24, Math.min(30, size / 2))));
             words.measure(width, View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
             if (words.getMeasuredHeight() <= most) return;
         }

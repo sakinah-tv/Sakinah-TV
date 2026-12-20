@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV menu labels shown alongside a second language by Ui.tvText. -->
+<resources>
+    <string name="tv_about">الإعدادات › النظام › حول</string>
+    <string name="tv_build">إصدار نظام التشغيل Android TV</string>
+    <string name="tv_dev">الإعدادات › النظام › خيارات المطوّرين</string>
+    <string name="tv_usb">تصحيح أخطاء USB</string>
+    <string name="tv_wireless">تصحيح الأخطاء اللاسلكي</string>
+    <string name="tv_wireless_path">خيارات المطوّرين › تصحيح الأخطاء اللاسلكي</string>
+    <string name="tv_pair">إقران الجهاز باستخدام رمز إقران</string>
+    <string name="tv_allow_q">هل تريد السماح بتصحيح أخطاء USB؟</string>
+    <string name="tv_always">السماح دائمًا من هذا الكمبيوتر</string>
+    <string name="tv_allow">سماح</string>
+</resources>

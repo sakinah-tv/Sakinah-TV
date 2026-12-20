@@ -3,7 +3,7 @@
 import QRCode from 'qrcode-svg';
 import '../styles/fonts.css';
 import '../styles/tokens.css';
-import { CODE, LINKS, WORDS, type Lang } from './words';
+import { CODE, LATEST_NEWS, LINKS, VERSION, WORDS, type Lang } from './words';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,7 +18,59 @@ const hours = ['dawn', 'noon', 'home', 'night'];
 const tvAddress = LINKS.tv.replace('https://', '');
 const [open, code, address, finish] = w.tv.steps;
 const tvSteps = [open, CODE ? code : address, finish];
-const modules = new QRCode({ content: abs(pathOf(lang)), padding: 0, ecl: 'M' }).qrcode.modules as boolean[][];
+const latestGroup = LATEST_NEWS[lang]?.[0] ?? [VERSION];
+const latestVer = latestGroup[0] ?? VERSION;
+const latestItems = latestGroup.slice(1);
+const canonical = abs(pathOf(lang));
+const shareImg = abs(`${base}screenshots/share-${lang}.jpg`);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${abs(pathOf('en'))}#app`,
+      name: 'Sakinah TV · سكينة تي في',
+      alternateName: ['Sakinah TV', 'سكينة تي في', 'Sakinah Android TV Launcher', 'Islamic Android TV Launcher'],
+      applicationCategory: 'LifestyleApplication',
+      applicationSubCategory: 'Android TV Launcher, Prayer Times, Adhan & Quran',
+      operatingSystem: 'Android TV 8.0+, Google TV',
+      softwareVersion: VERSION,
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      license: 'https://opensource.org/licenses/MIT',
+      inLanguage: ['ar', 'en', 'es', 'fr'],
+      description: w.description,
+      keywords: w.keywords,
+      url: canonical,
+      downloadUrl: [LINKS.phone, LINKS.tv],
+      installUrl: `${canonical}#install`,
+      releaseNotes: LINKS.release,
+      codeRepository: LINKS.repo,
+      isBasedOn: LINKS.origin,
+      featureList: [...w.featureList],
+      image: shareImg,
+      screenshot: ['home', ...w.shots.map((s) => s.file)].map((f) => abs(pic(f))),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      inLanguage: lang,
+      mainEntity: w.asks.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${abs(base)}#website`,
+      url: abs(base),
+      name: 'Sakinah TV · سكينة تي في',
+      inLanguage: ['ar', 'en'],
+    },
+  ],
+};
+const modules = new QRCode({ content: canonical, padding: 0, ecl: 'M' }).qrcode.modules as boolean[][];
 const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h-1z` : ''))).join('');
 ---
 <!doctype html>
@@ -28,18 +80,30 @@ const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{w.title}</title>
     <meta name="description" content={w.description} />
+    <meta name="keywords" content={w.keywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#0e0e24" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <link rel="canonical" href={abs(pathOf(lang))} />
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <link rel="alternate" type="text/plain" title="LLM Summary (llms.txt)" href={`${base}llms.txt`} />
+    <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="ar" href={abs(pathOf('ar'))} />
     <link rel="alternate" hreflang="en" href={abs(pathOf('en'))} />
     <link rel="alternate" hreflang="x-default" href={abs(pathOf('ar'))} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={w.name} />
+    <meta property="og:locale" content={ar ? 'ar_AR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={ar ? 'en_US' : 'ar_AR'} />
     <meta property="og:title" content={w.title} />
     <meta property="og:description" content={w.description} />
-    <meta property="og:url" content={abs(pathOf(lang))} />
-    <meta property="og:image" content={abs(`${base}screenshots/share-${lang}.jpg`)} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImg} />
+    <meta property="og:image:alt" content={w.title} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={w.title} />
+    <meta name="twitter:description" content={w.description} />
+    <meta name="twitter:image" content={shareImg} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <header class="bar">
@@ -49,6 +113,11 @@ const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h
 
     <main>
       <section class="hero">
+        <a class="release-pill" href={LINKS.release}>
+          <span class="release-dot" aria-hidden="true"></span>
+          <span>{w.release.badge}</span>
+          <b dir="ltr">v{VERSION}</b>
+        </a>
         <h1>{w.name}</h1>
         <p class="lead">{w.lead}</p>
         <div class="go">
@@ -86,7 +155,21 @@ const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h
       </section>
 
       <section id="install">
-        <h2>{w.installTitle}</h2>
+        <div class="install-head">
+          <h2>{w.installTitle}</h2>
+          <a class="ver-link" href={LINKS.release}><b dir="ltr">v{VERSION}</b> · {w.release.notes}</a>
+        </div>
+        {latestItems.length > 0 && (
+          <details class="whats-new">
+            <summary>
+              <span>{w.release.whatsNew} <b dir="ltr">v{latestVer}</b></span>
+              <span class="tested">{w.release.notes}</span>
+            </summary>
+            <ul>
+              {latestItems.map((item) => <li>{item}</li>)}
+            </ul>
+          </details>
+        )}
         <div class="ways">
           <article class="way first">
             <p class="tag">{w.phone.tag}</p>
@@ -145,6 +228,24 @@ const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h
         <p class="demo">{w.demo}</p>
       </section>
 
+      <section class="why" id="features">
+        <h2>{w.compareTitle}</h2>
+        <p class="why-lead">{w.compareLead}</p>
+        <div class="why-grid">
+          {w.compareCards.map((c) => (
+            <article class="why-card">
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </article>
+          ))}
+        </div>
+        <dl class="specs">
+          {w.specs.map(([label, val]) => (
+            <div><dt>{label}</dt><dd>{val}</dd></div>
+          ))}
+        </dl>
+      </section>
+
       <section class="asks">
         <h2>{w.askTitle}</h2>
         <div>{w.asks.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
@@ -152,9 +253,11 @@ const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h
     </main>
 
     <footer>
-      <span>{w.foot}</span>
+      <span>{w.name} <bdi dir="ltr">v{VERSION}</bdi> · {w.foot}</span>
+      <a href={LINKS.release}>{w.release.notes} (<bdi dir="ltr">v{VERSION}</bdi>)</a>
       <a href={LINKS.origin}>{w.origin}</a>
       <a href={LINKS.repo}>{w.code}</a>
+      <a href={`${base}llms.txt`}>llms.txt</a>
     </footer>
 
     <script>
@@ -195,7 +298,15 @@ const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h
   .brand img { border-radius: 10px; }
   .lang { font-family: Alexandria, sans-serif; padding: 8px 4px; }
 
-  .hero { text-align: center; padding-top: 40px; }
+  .hero { text-align: center; padding-top: 32px; }
+  .release-pill {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 7px 18px; border-radius: 999px;
+    background: rgba(143, 227, 214, 0.1); box-shadow: inset 0 0 0 1px var(--color-gold-400-60);
+    color: var(--color-plaster-100); font-size: 14px; text-decoration: none;
+  }
+  .release-pill:hover { background: rgba(143, 227, 214, 0.18); }
+  .release-pill b { color: var(--color-gold-200); font-weight: 600; }
+  .release-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-gold-400); flex: none; }
   h1 { font-size: clamp(48px, 9vw, 96px); }
   .lead { max-width: 42ch; margin: 12px auto 0; font-size: clamp(18px, 2.4vw, 22px); color: var(--color-plaster-100); text-wrap: balance; }
   .go { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
@@ -217,9 +328,9 @@ const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h
   .platforms svg { flex: none; color: var(--color-gold-400); }
   .platforms bdi { color: var(--color-plaster-100); font-weight: 600; white-space: nowrap; }
   .tested { color: var(--color-gold-200); font-weight: 500; }
-  .compatibility summary:hover .tested { text-decoration: underline; text-underline-offset: 4px; }
+  :is(.compatibility, .whats-new) summary:hover .tested { text-decoration: underline; text-underline-offset: 4px; }
   .tested::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-  .compatibility[open] .tested::after { transform: translateY(2px) rotate(225deg); }
+  :is(.compatibility, .whats-new)[open] .tested::after { transform: translateY(2px) rotate(225deg); }
   .compatibility dl { margin: 6px 0 0; padding: 4px 20px; text-align: start; font-size: 15px; border-radius: 18px; background: var(--color-lapis-900); }
   .compatibility dl div { display: grid; grid-template-columns: 1fr 2fr; gap: 2px 20px; padding: 12px 0; }
   .compatibility dl div + div { border-top: 1px solid var(--color-line-soft); }
@@ -241,15 +352,28 @@ const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h
   main > section + section { margin-top: clamp(72px, 10vw, 120px); }
   h2 { font-size: clamp(34px, 5vw, 48px); margin-bottom: 28px; }
   h3 { font-size: 30px; }
+  .install-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 20px; }
+  .install-head h2 { margin-bottom: 0; }
+  .ver-link { font-size: 16px; color: var(--color-gold-200); text-decoration: none; }
+  .ver-link:hover { text-decoration: underline; }
+  .whats-new {
+    margin-bottom: 24px; padding: 0 24px; border-radius: 20px;
+    background: rgba(18, 19, 43, 0.62); box-shadow: inset 0 0 0 1px var(--color-line-soft); border-bottom: 0;
+  }
+  .whats-new summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; font-size: 16px; }
+  .whats-new summary::-webkit-details-marker { display: none; }
+  .whats-new b { color: var(--color-gold-200); }
+  .whats-new ul { margin: 0; padding: 0 0 18px 20px; color: var(--color-mist-400); font-size: 15px; display: grid; gap: 6px; }
+  :lang(ar) .whats-new ul { padding: 0 20px 18px 0; }
   .ways { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: start; }
   .way { padding: 32px; border-radius: 28px; background: rgba(18, 19, 43, 0.62); box-shadow: inset 0 0 0 1px var(--color-line-soft); }
   .way.first { box-shadow: inset 0 0 0 1.5px var(--color-gold-400-60); }
   .tag { color: var(--color-gold-400); font-weight: 500; font-size: 15px; }
   .need, .note, .demo { color: var(--color-mist-400); }
   .note { font-size: 15px; margin-bottom: 24px; }
-  ol { list-style: none; counter-reset: n; display: grid; gap: 16px; margin: 24px 0 28px; }
-  li { counter-increment: n; position: relative; padding-inline-start: 46px; }
-  li::before { content: counter(n); position: absolute; inset-inline-start: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--color-lapis-700); color: var(--color-gold-200); font-weight: 600; font-size: 15px; }
+  .way ol { list-style: none; counter-reset: n; display: grid; gap: 16px; margin: 24px 0 28px; }
+  .way li { counter-increment: n; position: relative; padding-inline-start: 46px; }
+  .way li::before { content: counter(n); position: absolute; inset-inline-start: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--color-lapis-700); color: var(--color-gold-200); font-weight: 600; font-size: 15px; }
   .code { display: block; width: fit-content; margin-top: 8px; font-weight: 600; font-size: 40px; line-height: 1.2; letter-spacing: 0.08em; color: var(--color-gold-200); }
   .address { display: block; margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: var(--color-lapis-700); color: var(--color-gold-200); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; text-align: left; }
   .scan { display: flex; align-items: center; gap: 18px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--color-line-soft); color: var(--color-mist-400); }
@@ -278,17 +402,34 @@ const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h
   figcaption b { display: block; font-weight: 600; font-size: 19px; color: var(--color-plaster-100); }
   .demo { margin-top: 36px; font-size: 15px; }
 
+  .why-lead { max-width: 64ch; margin: -12px 0 32px; font-size: 19px; color: var(--color-mist-400); }
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .why-card {
+    padding: 28px 30px; border-radius: 26px;
+    background: rgba(18, 19, 43, 0.62); box-shadow: inset 0 0 0 1px var(--color-line-soft);
+  }
+  .why-card h3 { font-size: 24px; color: var(--color-gold-200); margin-bottom: 10px; }
+  .why-card p { color: var(--color-mist-400); font-size: 16px; }
+  .specs {
+    margin: 24px 0 0; padding: 24px 30px; border-radius: 26px;
+    background: rgba(14, 14, 36, 0.68); box-shadow: inset 0 0 0 1px var(--color-line-soft);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 28px;
+  }
+  .specs dt { font-size: 14px; font-weight: 500; color: var(--color-gold-400); }
+  .specs dd { margin: 4px 0 0; font-size: 15px; color: var(--color-plaster-100); }
+
   .asks { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
-  details { border-bottom: 1px solid var(--color-line-soft); }
-  summary { padding: 18px 0; cursor: pointer; font-weight: 500; font-size: 18px; }
-  summary:hover { color: var(--color-gold-200); }
-  details p { padding: 0 0 22px; color: var(--color-mist-400); max-width: 62ch; }
+  summary { cursor: pointer; }
+  .asks details { border-bottom: 1px solid var(--color-line-soft); }
+  .asks summary { padding: 18px 0; font-weight: 500; font-size: 18px; }
+  .asks summary:hover { color: var(--color-gold-200); }
+  .asks details p { padding: 0 0 22px; color: var(--color-mist-400); max-width: 62ch; }
   footer { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 110px; padding: 28px 0 44px; border-top: 1px solid var(--color-line-soft); color: var(--color-mist-400); font-size: 15px; }
 
   @media (max-width: 820px) {
     .platforms { width: 100%; justify-content: center; }
     .compatibility dl div { grid-template-columns: 1fr; }
-    .ways, .shots, .asks { grid-template-columns: 1fr; }
+    .ways, .shots, .why-grid, .specs, .asks { grid-template-columns: 1fr; }
     .scan { display: none; }
     .way { padding: 24px; }
     .support { flex-direction: column; align-items: stretch; gap: 18px; padding: 24px; }

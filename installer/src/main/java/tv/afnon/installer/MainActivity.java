@@ -126,12 +126,12 @@ public final class MainActivity extends Activity {
         bp.gravity = Gravity.CENTER_HORIZONTAL;
         bp.topMargin = dp(12);
         content.addView(both, bp);
-        add(step(1, R.string.g1_title, 0, Ui.tvText(this, R.string.tv_about_en, R.string.tv_about_ar)), 18);
-        add(step(2, R.string.g2_title, R.string.g2_body, Ui.tvText(this, R.string.tv_build_en, R.string.tv_build_ar)), 10);
-        add(step(3, R.string.g3_title, R.string.g3_body, Ui.tvText(this, R.string.tv_dev_en, R.string.tv_dev_ar),
-                Ui.tvText(this, R.string.tv_usb_en, R.string.tv_usb_ar),
+        add(step(1, R.string.g1_title, 0, Ui.tvText(this, R.string.tv_about)), 18);
+        add(step(2, R.string.g2_title, R.string.g2_body, Ui.tvText(this, R.string.tv_build)), 10);
+        add(step(3, R.string.g3_title, R.string.g3_body, Ui.tvText(this, R.string.tv_dev),
+                Ui.tvText(this, R.string.tv_usb),
                 Ui.small(this, getString(R.string.g3_wireless)),
-                Ui.tvText(this, R.string.tv_wireless_en, R.string.tv_wireless_ar)), 10);
+                Ui.tvText(this, R.string.tv_wireless)), 10);
         add(step(4, R.string.g4_title, R.string.g4_body), 10);
         foot(Ui.primary(this, getString(R.string.guide_ready), v -> go(this::showFind)));
         back = this::finish;
@@ -407,10 +407,10 @@ public final class MainActivity extends Activity {
     /** Classic network debugging: the TV asks to allow this phone. */
     private void showAllow() {
         frame(CONNECT, Hero.Mode.ALLOW, getString(R.string.allow_title), getString(R.string.allow_lead));
-        add(Ui.tvText(this, R.string.tv_allow_q_en, R.string.tv_allow_q_ar), 14);
+        add(Ui.tvText(this, R.string.tv_allow_q), 14);
         LinearLayout card = Ui.card(this);
-        card.addView(numbered(1, getString(R.string.allow_1), Ui.tvText(this, R.string.tv_always_en, R.string.tv_always_ar)));
-        card.addView(numbered(2, getString(R.string.allow_2), Ui.tvText(this, R.string.tv_allow_en, R.string.tv_allow_ar)),
+        card.addView(numbered(1, getString(R.string.allow_1), Ui.tvText(this, R.string.tv_always)));
+        card.addView(numbered(2, getString(R.string.allow_2), Ui.tvText(this, R.string.tv_allow)),
                 Ui.wide(this, 14));
         add(card, 14);
         add(waiting(getString(R.string.waiting)), 18);
@@ -425,8 +425,8 @@ public final class MainActivity extends Activity {
         frame(CONNECT, Hero.Mode.PAIR, getString(R.string.pair_title), getString(R.string.pair_lead));
         LinearLayout card = Ui.card(this);
         card.addView(numbered(1, getString(R.string.pair_1),
-                Ui.tvText(this, R.string.tv_wireless_path_en, R.string.tv_wireless_path_ar)));
-        card.addView(numbered(2, getString(R.string.pair_2), Ui.tvText(this, R.string.tv_pair_en, R.string.tv_pair_ar)),
+                Ui.tvText(this, R.string.tv_wireless_path)));
+        card.addView(numbered(2, getString(R.string.pair_2), Ui.tvText(this, R.string.tv_pair)),
                 Ui.wide(this, 14));
         card.addView(numbered(3, getString(R.string.pair_3), null), Ui.wide(this, 14));
         add(card, 20);
@@ -596,6 +596,7 @@ public final class MainActivity extends Activity {
         boolean current = onTv != null && onTv.equals(version);
         post(g, () -> {
             if (!version.isEmpty()) leadView.setText(getString(R.string.install_lead_version, version, tvName));
+            if (onTv != null && !current) add(Ui.label(this, getString(R.string.update_notice)), 16);
             timeline = timeline();
             add(timeline, 20);
             add(Timeline.legend(this), 12);
@@ -619,13 +620,26 @@ public final class MainActivity extends Activity {
         send(g, a, apk, false);
     }
 
+    /** Setup steps arrive with English and Arabic labels. Keep unknown future steps readable. */
+    private String stepLabel(Setup.Step step) {
+        switch (step.en) {
+            case "Sakinah TV is the home screen": return getString(R.string.step_home);
+            case "Quran and radio level bars and sleep timer": return getString(R.string.step_audio);
+            case "Remote buttons and the call to prayer": return getString(R.string.step_remote);
+            case "Sakinah TV screensaver": return getString(R.string.step_saver);
+            case "Starts by itself after a restart": return getString(R.string.step_start);
+            case "Wi-Fi name in Settings": return getString(R.string.step_wifi);
+            case "Sakinah TV can install its updates": return getString(R.string.step_updates);
+            default: return Ui.arabic(this) ? step.ar : step.en;
+        }
+    }
+
     private Timeline timeline() {
         if (steps == null) steps = Setup.steps(null);
         List<String> labels = new ArrayList<>();
         labels.add(getString(R.string.t_download));
         labels.add(getString(R.string.t_send));
-        boolean ar = Ui.arabic(this);
-        for (Setup.Step s : steps) labels.add(s.label(ar));
+        for (Setup.Step s : steps) labels.add(stepLabel(s));
         return new Timeline(this, labels.toArray(new String[0]));
     }
 
@@ -684,7 +698,7 @@ public final class MainActivity extends Activity {
             }
             if (end == Timeline.State.FAILED) {
                 allRequired = false;
-                unfinished.add(s.label(Ui.arabic(this)));
+                unfinished.add(stepLabel(s));
             }
             Timeline.State shown = end;
             post(g, () -> {

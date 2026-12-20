@@ -612,7 +612,6 @@ public class MainActivity extends Screen {
             refreshNote();
             nodes[QURAN].requestFocus();   // where it plays, and where it is stopped
         } else if (note == NEW_VERSION) {
-            Updates.installFound(this);
             startSafely(new Intent(this, SettingsActivity.class).putExtra(SettingsActivity.EXTRA_UPDATES, true));
         }
     }

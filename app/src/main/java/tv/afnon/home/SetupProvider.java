@@ -31,20 +31,20 @@ import java.util.List;
  *
  * <pre>
  * content query --uri content://tv.afnon.home.setup/info     {"version","api","city","locale","adhan",...}
- * content query --uri content://tv.afnon.home.setup/cities   [{"id","ar","en","countryAr","countryEn","region"}]
- * content query --uri content://tv.afnon.home.setup/regions  [{"ar","en"}]
+ * content query --uri content://tv.afnon.home.setup/cities   [{"id","ar","en","es","fr","countryAr","countryEn","countryEs","countryFr","region"}]
+ * content query --uri content://tv.afnon.home.setup/regions  [{"ar","en","es","fr"}]
  * content query --uri content://tv.afnon.home.setup/apps     [{"p","ar","en","fav"}]   fav: slot 0-3, or -1
  * content query --uri content://tv.afnon.home.setup/keys     [{"key","p"}]
  * content read  --uri content://tv.afnon.home.setup/icon/&lt;package&gt;   a 96 px PNG
  * content insert --uri content://tv.afnon.home.setup/settings --bind name:s:&lt;name&gt; --bind value:s:&lt;value&gt;
- *     city (an id from cities) · locale (ar|en|system) · favourites (packages, comma-separated, at most 4; the apps' starting order) ·
+ *     city (an id from cities) · locale (ar|en|es|fr|system) · favourites (packages, comma-separated, at most 4; the apps' starting order) ·
  *     keys (KEY=package pairs, comma-separated; KEY is a keycode name or number) · adhan · remind_voice ·
  *     announce (on|off)
  * </pre>
  * Each query is one row with one column, "json". Bump {@link #API} when the contract changes; never break it.
  */
 public final class SetupProvider extends ContentProvider {
-    static final int API = 1;
+    static final int API = 2;
     private static final int ICON_PX = 96;
 
     @Override
@@ -93,22 +93,27 @@ public final class SetupProvider extends ContentProvider {
 
     private static JSONArray cities() throws JSONException {
         JSONArray a = new JSONArray();
+        Text es = new Text("es", false), fr = new Text("fr", false);
         for (Prefs.City city : Prefs.CITIES) {
             a.put(new JSONObject().put("id", city.id).put("ar", city.ar).put("en", city.en)
+                .put("es", es.cityName(city)).put("fr", fr.cityName(city))
+                .put("countryEs", es.countryName(city)).put("countryFr", fr.countryName(city))
                 .put("countryAr", city.countryAr).put("countryEn", city.countryEn).put("region", Prefs.region(city)));
         }
         return a;
     }
 
     private static JSONArray regions() throws JSONException {
-        String[] ar = new Text(true, false).regions(), en = new Text(false, false).regions();
+        String[] ar = new Text("ar", false).regions(), en = new Text("en", false).regions();
         JSONArray a = new JSONArray();
-        for (int i = 0; i < ar.length; i++) a.put(new JSONObject().put("ar", ar[i]).put("en", en[i]));
+        String[] es = new Text("es", false).regions(), fr = new Text("fr", false).regions();
+        for (int i = 0; i < ar.length; i++)
+            a.put(new JSONObject().put("ar", ar[i]).put("en", en[i]).put("es", es[i]).put("fr", fr[i]));
         return a;
     }
 
     private static JSONArray apps(Context c) throws JSONException {
-        Text ar = new Text(true, false), en = new Text(false, false);
+        Text ar = new Text("ar", false), en = new Text("en", false);
         List<String> favs = Apps.slots(c, en);
         JSONArray a = new JSONArray();
         for (String p : Apps.installed(c)) {
@@ -136,7 +141,7 @@ public final class SetupProvider extends ContentProvider {
                 for (int i = 0; i < Prefs.CITIES.length; i++) if (Prefs.CITIES[i].id.equals(value)) Prefs.setCity(c, i);
                 break;
             case "locale":
-                if (Arrays.asList("ar", "en", "system").contains(value)) Prefs.of(c).edit().putString("locale", value).apply();
+                if (Arrays.asList(Text.LOCALES).contains(value)) Prefs.of(c).edit().putString("locale", value).apply();
                 break;
             case "favourites": {
                 List<String> favs = new ArrayList<>();

@@ -21,15 +21,17 @@ final class Adhkar {
     static final int NONE = -1, MORNING = 0, EVENING = 1;
 
     static final class Dhikr {
-        final String arabic, english, sourceAr, sourceEn;
+        final String arabic, english, spanish, french, sourceAr, sourceEn;
         final int times;
 
-        private Dhikr(String[] head, String arabic, String english) {
+        private Dhikr(String[] head, String arabic, String english, String spanish, String french) {
             times = Integer.parseInt(head[0].substring(head[0].lastIndexOf(' ') + 1));
             sourceAr = head[1];
             sourceEn = head[2];
             this.arabic = arabic.replace("\\n", "\n");
             this.english = english;
+            this.spanish = spanish;
+            this.french = french;
         }
     }
 
@@ -39,8 +41,8 @@ final class Adhkar {
         try (BufferedReader in = new BufferedReader(new InputStreamReader(c.getAssets().open("adhkar.txt"), StandardCharsets.UTF_8))) {
             for (String line; (line = in.readLine()) != null; ) {
                 if (!line.startsWith("@ ")) continue;
-                String arabic = in.readLine(), english = in.readLine();
-                if (!line.startsWith(other)) list.add(new Dhikr(line.split("\\|"), arabic, english));
+                String arabic = in.readLine(), english = in.readLine(), spanish = in.readLine(), french = in.readLine();
+                if (!line.startsWith(other)) list.add(new Dhikr(line.split("\\|"), arabic, english, spanish, french));
             }
         } catch (IOException e) {
             throw new IllegalStateException("adhkar.txt", e);   // it is inside the app

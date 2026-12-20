@@ -18,8 +18,8 @@ import java.net.URL;
 
 /**
  * Settings → Updates, and the weekly look for a new version ({@link #weekly}, which can be turned off there). A check
- * reads the latest release's tag (where releases/latest redirects, as the phone app does); only OK on the row downloads
- * that release's sakinah-tv.apk, straight into an Android install session. On Android 12+ the update installs with no
+ * reads the latest release's tag (where releases/latest redirects, as the phone app does); only confirming the update downloads
+ * that release's sakinah-tv.apk, straight into an Android install session. On Android 12+ the update may install with no
  * dialog (UPDATE_PACKAGES_WITHOUT_USER_ACTION, as the app updates itself); older TVs show Android's confirm. Both need
  * the install appop (a setup step). Android itself refuses an APK with another signature or a lower versionCode.
  *
@@ -104,23 +104,27 @@ final class Updates {
         return v != null && newer(v, current(c)) ? v : null;
     }
 
-    /** One press on Home's note: straight to the install of the version it names. */
-    static void installFound(Context c) {
+    /** Opening Home’s note offers the weekly result without starting a download. */
+    static boolean offerFound(Context c) {
         String v = found(c);
-        if (v == null || state == CHECKING || state == DOWNLOADING || state == INSTALLING) return;
+        if (v == null || busy()) return false;
         latest = v;
-        install(c.getApplicationContext());
+        state = AVAILABLE;
+        return true;
     }
 
-    /** OK on the row: what it does depends on where the last step left off. */
-    static void press(Context c) {
-        Context app = c.getApplicationContext();
-        if (state == CHECKING || state == DOWNLOADING || state == INSTALLING) return;
-        if (state == AVAILABLE || (state == NOT_ALLOWED && latest != null) || (state == FAILED && failure != OFFLINE && failure != NO_RELEASE && latest != null)) install(app);
-        else check(app);
+    private static boolean busy() {
+        return state == CHECKING || state == DOWNLOADING || state == INSTALLING;
     }
 
-    private static void check(Context c) {
+    static boolean canInstall() {
+        return latest != null && (state == AVAILABLE || state == NOT_ALLOWED
+            || (state == FAILED && failure != OFFLINE && failure != NO_RELEASE));
+    }
+
+    static void check(Context context) {
+        if (busy()) return;
+        Context c = context.getApplicationContext();
         state = CHECKING;
         new Thread(() -> {
             String tag = latestTag();
@@ -171,7 +175,10 @@ final class Updates {
         }
     }
 
-    private static void install(Context c) {
+    /** Only after the user confirmed this version, including a return from install permissions. */
+    static void installConfirmed(Context context) {
+        if (!canInstall()) return;
+        Context c = context.getApplicationContext();
         // Without the install appop, Android would open a "not allowed" screen most TVs can't get past.
         if (!c.getPackageManager().canRequestPackageInstalls()) {
             state = NOT_ALLOWED;

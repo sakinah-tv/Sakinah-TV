@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sakinah TV</string>
+    <string name="remote_keys">Avisos y botones del mando de Sakinah TV</string>
+    <string name="remote_keys_description">Muestra los avisos de oración y el adhan, gestiona los atajos del mando y detecta qué aplicaciones abres para detener el audio y ordenarlas en este televisor.</string>
+</resources>

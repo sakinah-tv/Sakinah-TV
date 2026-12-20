@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Arabic, for phones set to Arabic. English, the fallback, is in values/strings.xml; keep the two in step. -->
 <resources>
-    <string name="lang" translatable="false">ar</string>
+    <string name="lang">ar</string>
     <string name="app_name">إعداد سكينة تي في</string>
 
     <string name="stage_prepare">التجهيز</string>
@@ -58,6 +58,7 @@
     <string name="install_title">تثبيت سكينة تي في</string>
     <string name="install_lead_version">سكينة تي في %1$s على %2$s. أبقِ هذه الشاشة مفتوحة دقيقة أو اثنتين.</string>
     <string name="install_lead">أبقِ هذه الشاشة مفتوحة. يستغرق ذلك دقيقة أو اثنتين.</string>
+    <string name="update_notice">إذا طلب التلفاز تأكيد تحديث سكينة تي في، اختر «سماح» أو «تحديث» أو «تثبيت» بجهاز التحكّم لإكمال التحديث.</string>
     <string name="t_download">التنزيل من GitHub</string>
     <string name="t_send">الإرسال إلى التلفاز</string>
     <string name="mb_of">%1$s من %2$s ميغابايت</string>
@@ -161,4 +162,11 @@
 
     <string name="guide_both">قوائم التلفاز معروضة بالعربية والإنجليزية</string>
     <string name="g3_wireless">وإن وجدت هذا أيضًا ففعّله:</string>
+    <string name="step_home">سكينة تي في هو الشاشة الرئيسية</string>
+    <string name="step_audio">مؤشر صوت القرآن والإذاعة ومؤقت النوم</string>
+    <string name="step_remote">أزرار جهاز التحكم والأذان</string>
+    <string name="step_saver">شاشة توقف سكينة تي في</string>
+    <string name="step_start">يعمل وحده بعد إعادة التشغيل</string>
+    <string name="step_wifi">اسم الواي فاي في الإعدادات</string>
+    <string name="step_updates">سكينة تي في يثبّت تحديثاته</string>
 </resources>

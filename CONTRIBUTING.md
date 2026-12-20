@@ -49,9 +49,8 @@ Kotlin, no Compose. It has to stay smooth on a TV with under 2 GB of RAM, so:
 - **Design tokens.** Colours, sizes and timings live in `afnon-mihrab/tokens.json`, and night mode's colours
   in `tokens.night.json` (a colour added to one may need a night value in the other). `Tokens.java`,
   `colors.xml` and the site's CSS are generated from it: edit the JSON, then run `npm run tokens`
-  in `site/` (Node 24). Never edit the generated files; CI checks they match. Text comes from `Text.java`,
-  in both languages.
-- **Arabic and English together.** Every string has both. Check the layout in RTL and in LTR.
+  in `site/` (Node 24). Never edit the generated files; CI checks they match. Text comes from `Text.java`.
+- **Arabic, English, Spanish and French.** Keep translations together in that order. Check the layout in RTL and in LTR.
   Arabic gets no letter-spacing. Quranic text uses Amiri.
 - **D-pad focus is explicit.** Each screen has a focus map, with Left and Right swapped in RTL. Test
   Up, Down, Left and Right from every edge, and Back from every screen.
@@ -61,7 +60,7 @@ Kotlin, no Compose. It has to stay smooth on a TV with under 2 GB of RAM, so:
   `tools/shot.sh`. Put screenshots in the PR, one in Arabic and one in English if layout changed.
 
 **The country views** are drawn in `views/scenes-*.mjs` and written to the app by `node views/build.mjs`. The TV app and the
-phone app read the same file. A new view needs its name, its place and one fact you can give a source for (`views/words.mjs`).
+phone app read the same file. A new view needs its name, its place and one sourced fact in English, Arabic, Spanish and French (`views/words.mjs`).
 
 **The page to share** (`site/`) is one Astro page in two languages: its words are in `site/src/install/words.ts`, its names and
 links come from `Brand.java`, its pictures from `docs/screenshots/`. `cd site && npm install && npm run dev`. The other code
