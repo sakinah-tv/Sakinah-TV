@@ -7,7 +7,8 @@ import android.graphics.Path;
 import android.view.View;
 
 /** The mihrab: a 600×900 pointed arch. Symmetric, so it needs no mirroring in Arabic. */
-final class ArchView extends View {
+final class ArchView extends View implements Screen.Arch {
+
     static final int REST = 0, FOCUSED = 1, APPROACHING = 2;
 
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -26,7 +27,14 @@ final class ArchView extends View {
         inner.setStrokeWidth(Ui.px(1.5f));
     }
 
-    void setState(int s) {
+    /** The colour inside it, lapis-900 unless the screen has the hour's. */
+    void setGround(int color) {
+        fill.setColor(color);
+        invalidate();
+    }
+
+    @Override
+    public void setState(int s) {
         if (s == state) return;
         state = s;
         invalidate();

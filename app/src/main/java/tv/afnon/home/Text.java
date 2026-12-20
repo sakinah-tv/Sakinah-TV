@@ -38,8 +38,6 @@ final class Text {
     /** The saved city in this language; set by {@link Screen#loadText}. */
     String cityName = "";
     String city() { return cityName; }
-    String fav() { return ar ? "المفضلة" : "FAVOURITES"; }
-    String more() { return ar ? "المزيد" : "MORE"; }
     /** Home's tile: the label over the count. */
     String all(int n) { return d((ar ? "كل التطبيقات" : "All apps") + "\n" + n); }
     String ampm(boolean am) { return ar ? (am ? "ص" : "م") : (am ? "AM" : "PM"); }
@@ -57,11 +55,71 @@ final class Text {
     String comingSoon() { return ar ? "هذه الشاشة قادمة في التحديث التالي" : "This screen comes in the next update"; }
 
     String hintOk(String what) { return "OK  " + what; }
-    String hintApps() { return ar ? "◀  التطبيقات" : "▶  Apps"; }
-    String hintMore() { return ar ? "▼  المزيد" : "▼  More"; }
-    String hintFavs() { return ar ? "▲  المفضلة" : "▲  Favourites"; }
+    String hintApps() { return ar ? "▼  التطبيقات" : "▼  Apps"; }
+    String hintRadioMore() { return ar ? "اضغط مطولًا  المحطة وإطفاء الشاشة" : "Hold OK  Station, screen off"; }
     String open(String app) { return ar ? "فتح " + app : "Open " + app; }
     String network() { return ar ? "إعدادات الشبكة" : "Network settings"; }
+
+    // Home's weather card (Weather) and its row in Settings → Display
+    /** A temperature in °C, in the chosen unit: "21°". */
+    String degrees(double celsius, boolean fahrenheit) {
+        long n = Math.round(fahrenheit ? celsius * 9 / 5 + 32 : celsius);
+        // Left-to-right embedding, or the minus would land after the number in an Arabic line.
+        return "\u202A" + d(n + "°") + "\u202C";
+    }
+    /** The sky for a WMO weather code. */
+    String sky(int code) {
+        if (code == 0) return ar ? "صحو" : "Clear";
+        if (code <= 2) return ar ? "غائم جزئيًا" : "Partly cloudy";
+        if (code == 3) return ar ? "غائم" : "Cloudy";
+        if (code <= 48) return ar ? "ضباب" : "Fog";
+        if (code <= 57) return ar ? "رذاذ" : "Drizzle";
+        if (code >= 95) return ar ? "عاصفة رعدية" : "Thunderstorm";
+        if ((code >= 71 && code <= 77) || code == 85 || code == 86) return ar ? "ثلوج" : "Snow";
+        return ar ? "مطر" : "Rain";
+    }
+    String weatherNone() { return ar ? "لا تتوفر حالة الطقس الآن" : "No weather right now"; }
+    String weatherRow() { return ar ? "الطقس في الرئيسية" : "Weather on Home"; }
+    String weatherHelp() {
+        return d(ar ? "من Open-Meteo.com · يُرسَل موقع المدينة المختارة فقط" : "From Open-Meteo.com · sends only the chosen city's location");
+    }
+    String[] weatherChoices() { return ar ? new String[] {"إيقاف", "°م", "°ف"} : new String[] {"Off", "°C", "°F"}; }
+
+    // The occasions Home celebrates (Occasion), their greeting and their row in Settings → Display
+    /** In "Next prayer"'s place on Home. */
+    String occasion(Occasion o, int hijriYear) {
+        switch (o) {
+            case RAMADAN: return ar ? "رمضان مبارك" : "Ramadan Mubarak";
+            case LAST_TEN: return ar ? d("العشر الأواخر · تحرَّوا ليلة القدر") : "The last ten nights";
+            case EID_FITR: return ar ? "عيد فطر مبارك" : "Eid Mubarak";
+            case EID_ADHA: return ar ? "عيد أضحى مبارك" : "Eid al-Adha Mubarak";
+            case NEW_YEAR: return d((ar ? "عام هجري جديد " : "New Hijri year ") + hijriYear);
+            default: return ar ? "المولد النبوي الشريف" : "The Prophet’s birth · Mawlid";
+        }
+    }
+    /** Full screen, over {@link #greetingPrayer}. */
+    String greeting(Occasion o) {
+        if (o == Occasion.RAMADAN) return ar ? "رمضان مبارك" : "Ramadan Mubarak";
+        return ar ? "عيد مبارك" : "Eid Mubarak";
+    }
+    String greetingPrayer(Occasion o) {
+        if (o == Occasion.RAMADAN) return ar ? "تقبّل الله صيامكم وقيامكم" : "May Allah accept your fasting and prayers";
+        return ar ? "تقبّل الله منا ومنكم" : "May Allah accept from us and from you";
+    }
+    String greetingHint() { return ar ? "اضغط أي زر للرئيسية" : "Press any button for Home"; }
+    /** One quiet line for the fasts of Arafah and Ashura ({@link Occasion#fast}), from the evening before. */
+    String fast(int which, boolean tomorrow) {
+        String day = which == Occasion.ARAFAH ? (ar ? "يوم عرفة" : "Arafah") : (ar ? "عاشوراء" : "Ashura");
+        if (ar) return (tomorrow ? "غدًا " : "اليوم ") + day + "، " + "صيامه سُنّة";
+        return day + (tomorrow ? " tomorrow" : " today") + d(" · ") + "Sunnah fast";
+    }
+    String iftarAt() { return ar ? "الإفطار" : "Iftar at"; }
+    String occasionsRow() { return ar ? "المناسبات الإسلامية" : "Islamic occasions"; }
+    String occasionsHelp() {
+        return ar ? "ألوان وتهنئة في الرئيسية: رمضان والعيدان ورأس السنة الهجرية والمولد"
+            : "Home’s colours in Ramadan, on the Eids and other days";
+    }
+    String[] occasionsChoices() { return ar ? new String[] {"إيقاف", "بلا المولد", "الكل"} : new String[] {"Off", "No Mawlid", "All"}; }
 
     // Inputs panel (design/Inputs.dc.html)
     String inputs() { return ar ? "مصادر الإدخال" : "Inputs"; }
@@ -100,7 +158,7 @@ final class Text {
     String play() { return ar ? "تشغيل الأذان" : "Play adhan"; }
     String stop() { return ar ? "إيقاف الأذان" : "Stop adhan"; }
     String dismiss() { return ar ? "إغلاق" : "Dismiss"; }
-    // Radio: Home's pill and card, the screen-off view, the screensaver line and the Settings section.
+    // Radio: Home's card and panel, the screen-off view, the screensaver line and the Settings section.
     String radio() { return ar ? "الإذاعة" : "Radio"; }
     String station(Radio.Station s) { return d(ar ? s.ar : s.en); }
     String stationWhere(Radio.Station s) { return d(ar ? s.whereAr : s.whereEn); }
@@ -166,19 +224,12 @@ final class Text {
     String back() { return ar ? "رجوع" : "Back"; }
     /** "Asr in", followed by the countdown. */
     String chip(String prayer) { return ar ? prayer + " بعد" : prayer + " in"; }
-    String favNote(int position) {
-        String[] ord = {"الأول", "الثاني", "الثالث", "الرابع"};
-        return ar ? "في المفضلة · " + ord[position - 1] : d("In favourites · position " + position);
-    }
-    String notFav() { return ar ? "اضغط مطولًا على OK لوضعه في المفضلة" : "Hold OK to put it in favourites"; }
+    /** Under the focused app's name: what holding OK does, or that it can't be removed. */
+    String holdUninstall() { return ar ? "اضغط مطولًا على OK لإلغاء التثبيت" : "Hold OK to uninstall"; }
+    String builtIn() { return ar ? "من تطبيقات التلفاز" : "Part of the TV"; }
     String hintOpen() { return ar ? "OK  فتح" : "OK  Open"; }
-    String hintHold() { return ar ? "اضغط مطولًا  ترتيب المفضلة أو الحذف" : "Hold OK  Arrange or uninstall"; }
-    String moveEarlier() { return ar ? "تقديمه في المفضلة" : "Move earlier in favourites"; }
-    String moveLater() { return ar ? "تأخيره في المفضلة" : "Move later in favourites"; }
-    String putInPlaceOf(String app) { return ar ? "ضعه في المفضلة مكان " + app : "Put in favourites instead of " + app; }
     String uninstall() { return ar ? "إلغاء تثبيت التطبيق" : "Uninstall"; }
     String cancel() { return ar ? "إلغاء" : "Cancel"; }
-    String favourite() { return ar ? "مفضل" : "Favourite"; }
 
     // Prayer day (design/PrayerDay.dc.html)
     String dayTitle() { return ar ? "مواقيت اليوم" : "Today's prayers"; }

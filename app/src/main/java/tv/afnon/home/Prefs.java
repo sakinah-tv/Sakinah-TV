@@ -540,11 +540,33 @@ final class Prefs {
         Tokens.use(on);
     }
 
+    /** Home's weather card: "off", or on in "c" (the default) or "f". */
+    static String weather(Context c) {
+        return of(c).getString("weather", "c");
+    }
+
+    static boolean weatherOn(Context c) {
+        return !"off".equals(weather(c));
+    }
+
+    static void setWeather(Context c, String value) {
+        of(c).edit().putString("weather", value).apply();
+    }
+
+    /** The days Home celebrates: {@link Occasion#ALL} (the default), all but the Mawlid, or none. */
+    static String occasions(Context c) {
+        return of(c).getString("occasions", Occasion.ALL);
+    }
+
+    static void setOccasions(Context c, String value) {
+        of(c).edit().putString("occasions", value).apply();
+    }
+
     /** Everything a built screen depends on; a screen whose key changed while it was away rebuilds. */
     static String key(Context c) {
         SharedPreferences p = of(c);
         return p.getString("locale", "") + "|" + p.getString("digits", "") + "|" + clock24(c) + "|" + cityIndex(c)
             + "|" + method(c) + "|" + madhab(c) + "|" + java.util.Arrays.toString(adjustments(c)) + "|" + hijriOffset(c)
-            + "|" + p.getInt("facing", -1) + "|" + night(c);
+            + "|" + p.getInt("facing", -1) + "|" + night(c) + "|" + weather(c) + "|" + occasions(c);
     }
 }

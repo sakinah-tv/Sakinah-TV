@@ -127,6 +127,9 @@ final class Radio {
     private static int state = OFF, failures;
     /** The listener asked for it; stays true through reconnects and the adhan's pause. */
     private static boolean wanted;
+    /** Lowered under a short sound (a spoken reminder, an adhan being tried in Settings) until it ends. */
+    private static boolean ducked;
+    private static final float DUCK_VOLUME = 0.15f;
 
     /** Loudness per band, 0..1, from the stream itself; empty when the visualizer isn't allowed. */
     static final float[] levels = new float[BANDS];
@@ -167,6 +170,7 @@ final class Radio {
 
     static void stop() {
         wanted = false;
+        ducked = false;
         release();
         if (app != null) {
             AudioManager am = app.getSystemService(AudioManager.class);
@@ -199,6 +203,7 @@ final class Radio {
         mp.setOnPreparedListener(p -> {
             if (p != player) return;
             failures = 0;
+            volume(p);
             p.start();
             startVisualizer(p);
             // It has failed to attach once right after start; one more try a moment later.
@@ -247,6 +252,18 @@ final class Radio {
         }
     }
 
+    private static void volume(MediaPlayer p) {
+        float v = ducked ? DUCK_VOLUME : 1f;
+        p.setVolume(v, v);
+    }
+
+    /** Android lowers other apps' sound by itself, but never speech, nor one sound of an app under another of its own. */
+    private static void duck(boolean on) {
+        if (ducked == on) return;
+        ducked = on;
+        if (player != null) volume(player);
+    }
+
     private static AudioAttributes attributes() {
         return new AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -262,12 +279,17 @@ final class Radio {
                 break;
             case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT:
                 // The call to prayer. A live stream can't pause, so drop it and reconnect afterwards.
+                duck(false);
                 if (wanted) {
                     release();
                     set(PAUSED);
                 }
                 break;
+            case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK:
+                duck(true);
+                break;
             case AudioManager.AUDIOFOCUS_GAIN:
+                duck(false);
                 if (state == PAUSED) {
                     if (Prefs.radioResume(app)) {
                         failures = 0;

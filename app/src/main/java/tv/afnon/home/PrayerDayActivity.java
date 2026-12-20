@@ -58,13 +58,16 @@ public class PrayerDayActivity extends Screen {
     @Override
     void build() {
         newRoot();
-        buildArch(500, 24, 16, Tokens.MIST_400, 0);
+        Date now = new Date();
+        sky = skyAt(new PrayerDay(this, now), now);
+        Backdrop.page(root, sky, rtl);
+        buildArch(500, 24, 16, sky.quiet(), 0);
 
         LinearLayout head = new LinearLayout(this);
         head.setOrientation(LinearLayout.VERTICAL);
         TextView title = text(displayBold, 64, Tokens.PLASTER_100);
         title.setText(t.dayTitle());
-        dates = text(ui400, 26, Tokens.MIST_400);
+        dates = text(ui400, 26, sky.quiet());
         head.addView(title);
         head.addView(dates);
         lineHeight(title, 1.1f);
@@ -139,7 +142,11 @@ public class PrayerDayActivity extends Screen {
         r.addView(bell[i], gap(new LinearLayout.LayoutParams(Ui.ipx(56), Ui.ipx(56))));
         b.addView(r, new FrameLayout.LayoutParams(-1, -1));
         b.setLook(f -> paintRow(i));
+        // Sunrise is a marker, not a prayer: it has no adhan, so no bell either.
+        boolean hasBell = i != PrayerDay.SUNRISE;
+        bell[i].setVisibility(hasBell ? View.VISIBLE : View.INVISIBLE);
         b.setOnClickListener(v -> {
+            if (!hasBell) return;
             String key = "bell_" + i;
             prefs().edit().putBoolean(key, !bellOn(i)).apply();
             paintRow(i);
@@ -148,7 +155,7 @@ public class PrayerDayActivity extends Screen {
             if (has) {
                 lastRow = i;
                 List<String> h = new ArrayList<>();
-                h.add(t.hintOk(t.bellToggle()));
+                if (hasBell) h.add(t.hintOk(t.bellToggle()));
                 h.add(t.hintQibla());
                 h.add(t.hintBackHome());
                 setHints(hints, h);
@@ -169,20 +176,20 @@ public class PrayerDayActivity extends Screen {
         panel.setGravity(Gravity.CENTER_HORIZONTAL);
         panel.setPadding(Ui.ipx(32), Ui.ipx(28), Ui.ipx(32), Ui.ipx(28));
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Tokens.LAPIS_800);
+        bg.setColor(sky.card());
         bg.setCornerRadius(Ui.px(24));
         panel.setBackground(bg);
 
-        TextView label = caps(text(ui400, 22, Tokens.MIST_400));
+        TextView label = caps(text(ui400, 22, sky.quiet()));
         label.setText(t.qibla());
         // 260 rather than the design's 320, to make room for the room-direction button below.
         dial = new QiblaView(this);
-        northLabel = text(ui400, 20, Tokens.MIST_400);
+        northLabel = text(ui400, 20, sky.quiet());
         degrees = text(numbers, 64, Tokens.GOLD_400);
         degrees.setTextDirection(View.TEXT_DIRECTION_LTR);
         direction = text(ui400, 24, Tokens.PLASTER_100);
         direction.setGravity(Gravity.CENTER_HORIZONTAL);
-        qiblaHint = text(ui400, 20, Tokens.MIST_400);
+        qiblaHint = text(ui400, 20, sky.quiet());
         qiblaHint.setGravity(Gravity.CENTER_HORIZONTAL);
 
         panel.addView(label, new LinearLayout.LayoutParams(-1, -2));
@@ -199,12 +206,12 @@ public class PrayerDayActivity extends Screen {
         lineHeight(degrees, 1f);
         lineHeight(direction, 1.3f);
         qiblaHint.setIncludeFontPadding(false);
-        qiblaHint.setLineHeight(Ui.ipx(20 * 1.4f));
+        wrapHeight(qiblaHint, Ui.ipx(20 * 1.4f));
         panel.setClipChildren(false);
         place(panel, 1424, 236, 400, 698);
 
         roomButton = new FocusTile(this, 32);
-        roomButton.setRest(Tokens.LAPIS_700, 0, 0);
+        roomButton.setRest(sky.raised(), 0, 0);
         roomLabel = text(ui400, 22, Tokens.PLASTER_100);
         roomLabel.setGravity(Gravity.CENTER);
         roomButton.addView(roomLabel, new FrameLayout.LayoutParams(-1, -1));
@@ -234,7 +241,7 @@ public class PrayerDayActivity extends Screen {
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(Ui.ipx(56), Ui.ipx(48), Ui.ipx(56), Ui.ipx(48));
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Tokens.LAPIS_800);
+        bg.setColor(sky.card());
         bg.setCornerRadius(Ui.px(24));
         bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
         card.setBackground(bg);
@@ -243,7 +250,7 @@ public class PrayerDayActivity extends Screen {
         title.setText(t.roomTitle());
         TextView tip = text(ui400, 26, Tokens.PLASTER_100);
         tip.setText(t.roomTip());
-        tip.setLineHeight(Ui.ipx(26 * 1.6f));
+        wrapHeight(tip, Ui.ipx(26 * 1.6f));
 
         LinearLayout body = new LinearLayout(this);
         body.setGravity(Gravity.CENTER_VERTICAL);
@@ -259,7 +266,7 @@ public class PrayerDayActivity extends Screen {
         vlp.setMarginStart(Ui.ipx(48));
         body.addView(values, vlp);
 
-        TextView keys = text(ui400, 22, Tokens.MIST_400);
+        TextView keys = text(ui400, 22, sky.quiet());
         keys.setText(t.roomKeys());
         keys.setTextDirection(rtl ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
 
@@ -378,18 +385,18 @@ public class PrayerDayActivity extends Screen {
     }
 
     /**
-     * design: now = plaster (current.fill), focused = gold (focus.fill), past = lapis-800 at 60% with mist text,
-     * upcoming = lapis-800.
+     * design: now = plaster (current.fill), focused = gold (focus.fill), past = the hour's card colour at 60% with mist text,
+     * upcoming = the same, whole.
      */
     private void paintRow(int i) {
         if (rowName[i] == null || bell[i] == null) return;
         boolean focused = row[i] != null && row[i].isFocused();
         int s = state[i];
-        int fill = s == 1 ? Tokens.CURRENT_FILL : (s == 0 ? Tokens.LAPIS_800_60 : Tokens.LAPIS_800);
+        int fill = s == 1 ? Tokens.CURRENT_FILL : (s == 0 ? Sky.alpha(sky.card(), 0.6f) : sky.card());
         if (row[i] != null) row[i].setRest(fill, 0, 0);
         boolean dark = focused || s == 1;
         int ink = focused ? Tokens.FOCUS_TEXT : Tokens.CURRENT_TEXT;
-        int fg = dark ? ink : (s == 0 ? Tokens.MIST_400 : Tokens.PLASTER_100);
+        int fg = dark ? ink : (s == 0 ? sky.quiet() : Tokens.PLASTER_100);
         for (TextView v : new TextView[] {rowName[i], rowStatus[i], rowTime[i]}) v.setTextColor(fg);
         rowName[i].setTypeface(dark ? ui600 : ui400);
 
@@ -397,13 +404,13 @@ public class PrayerDayActivity extends Screen {
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
         if (on) {
-            g.setColor(dark ? Tokens.LAPIS_900 : Tokens.LAPIS_700);
+            g.setColor(dark ? Tokens.LAPIS_900 : sky.raised());
             bellIcon[i].setColor(Tokens.GOLD_400);
             bell[i].setAlpha(1f);
         } else {
             g.setColor(0);
             g.setStroke(Ui.ipx(2), Tokens.BELL_OFF_BORDER);
-            bellIcon[i].setColor(dark ? ink : Tokens.MIST_400);
+            bellIcon[i].setColor(dark ? ink : sky.quiet());
             bell[i].setAlpha(0.7f);
         }
         bell[i].setBackground(g);

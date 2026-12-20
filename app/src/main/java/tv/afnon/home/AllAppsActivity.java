@@ -21,9 +21,8 @@ import java.util.List;
 
 /**
  * All apps (design/AllApps.dc.html): five columns, three rows in view, paging a row at a time. The info bar
- * names the focused app and its place in favourites. Hold OK arranges favourites: a favourite moves earlier or
- * later; any other app can take a favourite's place (Home always has four). The chip shows the next prayer and
- * opens Prayer day; Back returns Home. The same menu uninstalls apps the user installed.
+ * names the focused app. The most used apps come first, as on Home ({@link Usage}). Hold OK on an app the user
+ * installed uninstalls it. The chip shows the next prayer and opens Prayer day; Back returns Home.
  */
 public class AllAppsActivity extends Screen {
 
@@ -33,7 +32,6 @@ public class AllAppsActivity extends Screen {
 
     private final List<FocusTile> tiles = new ArrayList<>();
     private List<String> apps = new ArrayList<>();
-    private List<String> favs = new ArrayList<>();
     private FocusTile backButton, chip;
     private TextView chipLabel, chipTime, infoName, infoNote, count;
     private int topRow;
@@ -42,13 +40,10 @@ public class AllAppsActivity extends Screen {
     /** The app to focus after a rebuild. */
     private String focusPkg;
 
-    // Hold-OK handling and the arrange menu.
-    private boolean okDown, okLong;
+    // Hold-OK handling and its menu.
     private FrameLayout menu;
     private final List<FocusTile> menuItems = new ArrayList<>();
     private final List<Runnable> menuActions = new ArrayList<>();
-    /** The OK release that ends the long press which opened the menu must not pick its first item. */
-    private boolean swallowOkUp;
     /** The tile the menu was opened from, focused again when it closes without a change. */
     private int menuFrom;
     /** The app sent to the system uninstaller, checked again when the screen comes back. */
@@ -57,12 +52,14 @@ public class AllAppsActivity extends Screen {
     @Override
     void build() {
         newRoot();
+        Date now = new Date();
+        sky = skyAt(new PrayerDay(this, now), now);
+        Backdrop.page(root, sky, rtl);
         apps = Apps.sorted(this, t);
-        favs = Apps.slots(this, t);
         tiles.clear();
 
         backButton = new FocusTile(this, 36);
-        backButton.setRest(Tokens.LAPIS_800, Tokens.LINE_SOFT, 2);
+        backButton.setRest(sky.card(), Tokens.LINE_SOFT, 2);
         Icon back = new Icon(this, Icon.BACK, 2f);
         backButton.addView(back, new FrameLayout.LayoutParams(Ui.ipx(32), Ui.ipx(32), Gravity.CENTER));
         backButton.setLook(f -> back.setColor(f ? Tokens.FOCUS_TEXT : Tokens.PLASTER_100));
@@ -75,7 +72,7 @@ public class AllAppsActivity extends Screen {
         head.setGravity(Gravity.CENTER_VERTICAL);
         TextView title = text(displayBold, 64, Tokens.PLASTER_100);
         title.setText(t.allTitle());
-        count = text(ui400, 26, Tokens.MIST_400);
+        count = text(ui400, 26, sky.quiet());
         count.setText(t.d(String.valueOf(apps.size())));
         head.addView(title);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-2, -2);
@@ -124,14 +121,14 @@ public class AllAppsActivity extends Screen {
         // Info bar: the focused app on the start side, key hints on the end side.
         FrameLayout bar = new FrameLayout(this);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Tokens.LAPIS_800);
+        bg.setColor(sky.card());
         bg.setCornerRadius(Ui.px(18));
         bar.setBackground(bg);
         bar.setPadding(Ui.ipx(32), Ui.ipx(24), Ui.ipx(32), Ui.ipx(24));
         LinearLayout who = new LinearLayout(this);
         who.setOrientation(LinearLayout.VERTICAL);
         infoName = text(ui500, 30, Tokens.PLASTER_100);
-        infoNote = text(ui400, 22, Tokens.MIST_400);
+        infoNote = text(ui400, 22, sky.quiet());
         who.addView(infoName);
         who.addView(infoNote);
         ((LinearLayout.LayoutParams) infoNote.getLayoutParams()).topMargin = Ui.ipx(6);
@@ -139,10 +136,9 @@ public class AllAppsActivity extends Screen {
         LinearLayout keys = new LinearLayout(this);
         List<String> h = new ArrayList<>();
         h.add(t.hintOpen());
-        h.add(t.hintHold());
         h.add(t.hintBackHome());
         for (int i = 0; i < h.size(); i++) {
-            TextView k = text(ui400, 22, Tokens.MIST_400);
+            TextView k = text(ui400, 22, sky.quiet());
             k.setText(h.get(i));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
             if (i > 0) lp.setMarginStart(Ui.ipx(36));
@@ -162,6 +158,7 @@ public class AllAppsActivity extends Screen {
 
     private FocusTile appTile(String pkg, int index) {
         FocusTile b = new FocusTile(this, Tokens.RADIUS_TILE);
+        b.setRest(sky.card(), sky.line(), 1.5f);
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(Ui.ipx(24), Ui.ipx(22), Ui.ipx(24), Ui.ipx(22));
@@ -173,13 +170,6 @@ public class AllAppsActivity extends Screen {
         Apps.showIcon(icon, Apps.icon(this, pkg));
         mono.addView(icon, new FrameLayout.LayoutParams(Ui.ipx(40), Ui.ipx(40), Gravity.CENTER));
         top.addView(mono, new FrameLayout.LayoutParams(Ui.ipx(56), Ui.ipx(56), Gravity.START | Gravity.TOP));
-        int favAt = favs.indexOf(pkg);
-        Icon star = null;
-        if (favAt >= 0) {
-            star = new Icon(this, Icon.STAR, 2f);
-            star.setContentDescription(t.favourite());
-            top.addView(star, new FrameLayout.LayoutParams(Ui.ipx(26), Ui.ipx(26), Gravity.END | Gravity.TOP));
-        }
         String name = Apps.name(this, t, pkg);
         TextView label = text(ui500, 26, Tokens.PLASTER_100);
         label.setText(name);
@@ -190,19 +180,17 @@ public class AllAppsActivity extends Screen {
         col.addView(label, new LinearLayout.LayoutParams(-1, -2));
         b.addView(col, new FrameLayout.LayoutParams(-1, -1));
 
-        final Icon starIcon = star;
         b.setLook(f -> {
             int fg = f ? Tokens.FOCUS_TEXT : Tokens.PLASTER_100;
             label.setTextColor(fg);
-            if (starIcon != null) starIcon.setColor(f ? Tokens.FOCUS_TEXT : Tokens.GOLD_400);
             GradientDrawable g = new GradientDrawable();
             g.setCornerRadius(Ui.px(14));
-            g.setColor(f ? Tokens.LAPIS_900 : Tokens.LAPIS_700);
+            g.setColor(f ? Tokens.LAPIS_900 : sky.raised());
             mono.setBackground(g);
         });
         b.setOnClickListener(v -> Apps.launch(this, pkg));
         b.setOnFocusChangeListener((v, has) -> {
-            if (has) info(name, favAt >= 0 ? t.favNote(favAt + 1) : t.notFav());
+            if (has) info(name, removable(pkg) ? t.holdUninstall() : t.builtIn());
         });
         return b;
     }
@@ -256,6 +244,7 @@ public class AllAppsActivity extends Screen {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
+        if (heldOk(e)) return true;
         if (menu != null) return menuKey(e);
         int k = e.getKeyCode();
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
@@ -263,7 +252,12 @@ public class AllAppsActivity extends Screen {
             if (!down) finish();
             return true;
         }
-        if (isOk(k)) return okKey(e);
+        if (isOk(k)) {
+            int at = current();
+            boolean menu = at >= 0 && removable(apps.get(at));
+            return holdOk(e, () -> { View f = getCurrentFocus(); if (f != null) f.performClick(); },
+                menu ? () -> openMenu(apps.get(at)) : null);
+        }
         boolean nav = k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN
             || k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT;
         if (!nav) return super.dispatchKeyEvent(e);
@@ -292,50 +286,15 @@ public class AllAppsActivity extends Screen {
         return true;
     }
 
-    private static boolean isOk(int k) {
-        return k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER;
-    }
-
-    /** A short press clicks; held past the long-press timeout on an app, it opens the arrange menu instead. */
-    private boolean okKey(KeyEvent e) {
-        int at = current();
-        if (e.getAction() == KeyEvent.ACTION_DOWN) {
-            if (e.getRepeatCount() == 0) {
-                okDown = true;
-                okLong = false;
-            } else if (okDown && !okLong && e.isLongPress() && at >= 0) {
-                okLong = true;
-                openMenu(apps.get(at));
-            }
-            return true;
-        }
-        if (okDown && !okLong) {
-            View f = getCurrentFocus();
-            if (f != null) f.performClick();
-        }
-        okDown = false;
-        return true;
-    }
-
-    // ---------------------------------------------------------------- arrange menu
+    // ---------------------------------------------------------------- hold-OK menu
 
     private void openMenu(String pkg) {
         menuFrom = apps.indexOf(pkg);
         menuItems.clear();
         menuActions.clear();
         List<String> labels = new ArrayList<>();
-        int at = favs.indexOf(pkg);
-        if (at >= 0) {
-            if (at > 0) { labels.add(t.moveEarlier()); menuActions.add(() -> swapFav(at, at - 1, pkg)); }
-            if (at < favs.size() - 1) { labels.add(t.moveLater()); menuActions.add(() -> swapFav(at, at + 1, pkg)); }
-        } else {
-            for (int j = 0; j < favs.size(); j++) {
-                final int slot = j;
-                labels.add(t.putInPlaceOf(Apps.name(this, t, favs.get(j))));
-                menuActions.add(() -> replaceFav(slot, pkg));
-            }
-        }
-        if (removable(pkg)) { labels.add(t.uninstall()); menuActions.add(() -> uninstall(pkg)); }
+        labels.add(t.uninstall());
+        menuActions.add(() -> uninstall(pkg));
         labels.add(t.cancel());
         menuActions.add(null);
 
@@ -349,7 +308,7 @@ public class AllAppsActivity extends Screen {
         card.setClipToPadding(false);
         card.setPadding(Ui.ipx(48), Ui.ipx(40), Ui.ipx(48), Ui.ipx(40));
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Tokens.LAPIS_800);
+        bg.setColor(sky.card());
         bg.setCornerRadius(Ui.px(24));
         bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
         card.setBackground(bg);
@@ -362,7 +321,7 @@ public class AllAppsActivity extends Screen {
         for (int i = 0; i < labels.size(); i++) {
             FocusTile item = new FocusTile(this, 36);
             item.setFocusScale(1.04f);
-            item.setRest(Tokens.LAPIS_700, 0, 0);
+            item.setRest(sky.raised(), 0, 0);
             TextView l = text(ui400, 26, Tokens.PLASTER_100);
             l.setText(labels.get(i));
             l.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
@@ -377,7 +336,6 @@ public class AllAppsActivity extends Screen {
         }
         menu.addView(card, new FrameLayout.LayoutParams(Ui.ipx(820), -2, Gravity.CENTER));
         root.addView(menu, new FrameLayout.LayoutParams(-1, -1));
-        swallowOkUp = true;
         menuItems.get(0).requestFocus();
     }
 
@@ -390,7 +348,6 @@ public class AllAppsActivity extends Screen {
         }
         if (isOk(k)) {
             if (down) return true;
-            if (swallowOkUp) { swallowOkUp = false; okDown = false; return true; }
             closeMenu(menuItems.indexOf(getCurrentFocus()));
             return true;
         }
@@ -432,39 +389,21 @@ public class AllAppsActivity extends Screen {
         }
     }
 
+    /** Back in front: rebuilt if apps came or went (removed here, or installed from a store), with focus kept. */
     @Override
     protected void onResume() {
         super.onResume();
-        String pkg = uninstalling;
+        if (uninstalling != null) Apps.forget();
         uninstalling = null;
-        if (pkg == null) return;
-        try {
-            getPackageManager().getApplicationInfo(pkg, 0);
-            focusPkg = pkg;
-        } catch (PackageManager.NameNotFoundException gone) {
-            int at = apps.indexOf(pkg);
-            if (at >= 0 && at + 1 < apps.size()) focusPkg = apps.get(at + 1);
-            else if (at > 0) focusPkg = apps.get(at - 1);
+        List<String> now = Apps.installed(this);
+        if (now.size() == apps.size() && now.containsAll(apps)) return;
+        // The focused app, or the nearest one still there.
+        int at = Math.max(0, tiles.indexOf(getCurrentFocus()));
+        for (int step = 0; step < apps.size() && focusPkg == null; step++) {
+            for (int i : new int[] {at + step, at - step}) {
+                if (focusPkg == null && i >= 0 && i < apps.size() && now.contains(apps.get(i))) focusPkg = apps.get(i);
+            }
         }
-        Apps.forget();
-        build();
-    }
-
-    private void swapFav(int a, int b, String pkg) {
-        List<String> f = new ArrayList<>(favs);
-        String x = f.get(a);
-        f.set(a, f.get(b));
-        f.set(b, x);
-        Apps.saveFavourites(this, f);
-        focusPkg = pkg;
-        build();
-    }
-
-    private void replaceFav(int slot, String pkg) {
-        List<String> f = new ArrayList<>(favs);
-        f.set(slot, pkg);
-        Apps.saveFavourites(this, f);
-        focusPkg = pkg;
         build();
     }
 }

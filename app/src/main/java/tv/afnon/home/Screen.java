@@ -55,7 +55,15 @@ abstract class Screen extends Activity {
     /** Where numbers are in Marcellus but the words in Amiri: the font for a time's ص/م; else null. */
     Typeface marker;
     FrameLayout root;
-    ArchView arch;
+    /** An arch whose outline follows the next prayer: {@link ArchView}, or Home's {@link WindowView}. */
+    interface Arch {
+        /** {@link ArchView#REST}, FOCUSED or APPROACHING. */
+        void setState(int state);
+    }
+
+    Arch arch;
+    /** The hour's colours, on the screens that take them (Home, All apps, Prayer day); else null. */
+    Sky sky;
     TextView archLabel, archName, archCount, archSub, archSub2;
     /** {@link Prefs#key} when the screen was last built. */
     private String builtSettings;
@@ -95,6 +103,7 @@ abstract class Screen extends Activity {
     @Override
     public void onConfigurationChanged(Configuration c) {
         super.onConfigurationChanged(c);
+        Apps.forget();   // apps name themselves in the TV's language
         boolean wasAr = t.ar;
         loadSettings(null);
         if (t.ar != wasAr) build();
@@ -115,6 +124,7 @@ abstract class Screen extends Activity {
     @Override
     protected void onPause() {
         tick.removeCallbacks(everySecond);
+        forgetOk();
         super.onPause();
     }
 
@@ -189,7 +199,7 @@ abstract class Screen extends Activity {
 
     // ---------------------------------------------------------------- shared layout
 
-    /** Fonts for the current language, and an empty root laid out in its direction over the star lattice. */
+    /** Fonts for the current language, and an empty root laid out in its direction on the lapis ground. */
     void newRoot() {
         ui400 = getResources().getFont(R.font.alexandria_regular);
         ui500 = getResources().getFont(R.font.alexandria_medium);
@@ -205,7 +215,7 @@ abstract class Screen extends Activity {
         chooserBack = null;
         root = new FrameLayout(this);
         root.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-        root.setBackground(Ui.starLattice(this));
+        root.setBackgroundColor(Tokens.LAPIS_900);
         root.setClipChildren(false);
     }
 
@@ -214,17 +224,19 @@ abstract class Screen extends Activity {
      * column at infoTop: label, prayer name, countdown and two sub lines.
      */
     void buildArch(float infoTop, float subSize, float subGap, int sub2Color, float sub2Gap) {
-        arch = new ArchView(this);
-        place(arch, Tokens.ARCH_X, Tokens.ARCH_Y, Tokens.ARCH_W, Tokens.ARCH_H);
+        ArchView frame = new ArchView(this);
+        if (sky != null) frame.setGround(sky.card());
+        arch = frame;
+        place(frame, Tokens.ARCH_X, Tokens.ARCH_Y, Tokens.ARCH_W, Tokens.ARCH_H);
 
         TextView verse = text(sacred, 32, Tokens.GOLD_400);
         verse.setText("إِنَّ الصَّلَاةَ كَانَتْ\nعَلَى الْمُؤْمِنِينَ\nكِتَابًا مَّوْقُوتًا");
         verse.setGravity(Gravity.CENTER_HORIZONTAL);
         verse.setTextDirection(View.TEXT_DIRECTION_RTL);
-        verse.setLineHeight(Ui.ipx(32 * 1.55f));
+        wrapHeight(verse, Ui.ipx(32 * 1.55f));
         place(verse, 156, 238, 480, ViewGroup.LayoutParams.WRAP_CONTENT);
 
-        TextView ref = text(ui400, 20, Tokens.MIST_400);
+        TextView ref = text(ui400, 20, quiet());
         ref.setText(t.ref());
         ref.setGravity(Gravity.CENTER_HORIZONTAL);
         place(ref, 156, 410, 480, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -237,22 +249,17 @@ abstract class Screen extends Activity {
         LinearLayout info = new LinearLayout(this);
         info.setOrientation(LinearLayout.VERTICAL);
         info.setGravity(Gravity.CENTER_HORIZONTAL);
-        archLabel = caps(text(ui400, 22, Tokens.MIST_400));
+        archLabel = caps(text(ui400, 22, quiet()));
         archName = text(displayBold, 88, Tokens.GOLD_400);
-        archCount = text(numbers, 150, Tokens.PLASTER_100);
-        archCount.setTextDirection(View.TEXT_DIRECTION_LTR);
-        archCount.setFontFeatureSettings("tnum");
-        archSub = text(ui400, subSize, Tokens.MIST_400);
+        archCount = countdown(ARCH_INFO_W, Tokens.FONT_SIZE_DISPLAY_XL);
+        archSub = text(ui400, subSize, quiet());
         archSub2 = text(ui400, 24, sub2Color);
         for (TextView v : new TextView[] {archLabel, archName, archCount, archSub, archSub2}) {
             v.setGravity(Gravity.CENTER_HORIZONTAL);
             info.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        // The countdown spans the column from a start renderCountdown sets, so it never re-centres each second.
         archCount.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         archCount.setGravity(Gravity.LEFT);
-        archCount.setSingleLine(true);
-        countHead = null;
         ((LinearLayout.LayoutParams) archSub.getLayoutParams()).topMargin = Ui.ipx(subGap);
         ((LinearLayout.LayoutParams) archSub2.getLayoutParams()).topMargin = Ui.ipx(sub2Gap);
         lineHeight(archName, 1.15f);
@@ -263,7 +270,24 @@ abstract class Screen extends Activity {
 
     /** The arch's info column, and the countdown's text before its last two digits when its start was set. */
     private static final float ARCH_INFO_W = 520;
+    private float countW = ARCH_INFO_W, countMax;
     private String countHead;
+
+    /**
+     * The view for {@link #renderCountdown}, at most max in size, in a column w wide, which it must fill with left gravity: the countdown
+     * runs from a start renderCountdown sets, so it never re-centres each second.
+     */
+    TextView countdown(float w, float max) {
+        countW = w;
+        countMax = max;
+        countHead = null;
+        TextView v = text(numbers, max, Tokens.PLASTER_100);
+        v.setTextDirection(View.TEXT_DIRECTION_LTR);
+        v.setFontFeatureSettings("tnum");
+        v.setGravity(Gravity.LEFT);
+        v.setSingleLine(true);
+        return v;
+    }
 
     /**
      * The arch countdown to day's next prayer: mm:ss under an hour at 150px, h:mm:ss above at 120px, and the
@@ -276,12 +300,12 @@ abstract class Screen extends Activity {
         long h = left / 3600;
         String count = t.d(duration(left, true));
         archCount.setText(count);
-        float countSize = Ui.px(h > 0 ? Tokens.FONT_SIZE_DISPLAY_XL_HOURS : Tokens.FONT_SIZE_DISPLAY_XL);
+        float countSize = Ui.px(Math.min(countMax, h > 0 ? Tokens.FONT_SIZE_DISPLAY_XL_HOURS : Tokens.FONT_SIZE_DISPLAY_XL));
         // Marcellus digits are proportional: wide counts (10:00:00) can overflow the column, so it shrinks until it
         // fits. It measures the count with every digit a 0, the widest, so the size changes only with the count's
         // shape (h:mm:ss to hh:mm:ss), never from one second to the next.
         String widest = count.replaceAll("[0-9]", "0").replaceAll("[٠-٩]", "٠");
-        float maxW = Ui.px(ARCH_INFO_W);
+        float maxW = Ui.px(countW);
         android.graphics.Paint measure = new android.graphics.Paint(archCount.getPaint());
         measure.setTextSize(countSize);
         float minSize = Ui.px(80);
@@ -302,11 +326,21 @@ abstract class Screen extends Activity {
             countHead = head;
             android.graphics.Paint p = archCount.getPaint();
             float w = p.measureText(head) + p.measureText(t.d("0123456789")) / 5;
-            archCount.setPadding(Math.max(0, Math.round((Ui.px(ARCH_INFO_W) - w) / 2)), 0, 0, 0);
+            archCount.setPadding(Math.max(0, Math.round((Ui.px(countW) - w) / 2)), 0, 0, 0);
         }
         boolean approaching = left <= Tokens.APPROACH_MIN * 60L;
         arch.setState(approaching ? ArchView.APPROACHING : (archFocused ? ArchView.FOCUSED : ArchView.REST));
         return left;
+    }
+
+    /** Secondary words: mist-400, or its counterpart in the hour's colours. */
+    int quiet() {
+        return sky == null ? Tokens.MIST_400 : sky.quiet();
+    }
+
+    /** The colours for this moment, with the occasion's when there is one. */
+    Sky skyAt(PrayerDay day, Date now) {
+        return Sky.at(day, now, Occasion.of(day, Prefs.occasions(this)));
     }
 
     static long secondsUntil(Date when, Date now) {
@@ -379,7 +413,7 @@ abstract class Screen extends Activity {
     void setHints(LinearLayout hints, List<String> h) {
         hints.removeAllViews();
         for (int i = 0; i < h.size(); i++) {
-            TextView v = text(ui400, 22, Tokens.MIST_400);
+            TextView v = text(ui400, 22, sky == null ? Tokens.MIST_400 : sky.hint());
             v.setText(h.get(i));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
             if (i > 0) lp.setMarginStart(Ui.ipx(40));
@@ -459,6 +493,11 @@ abstract class Screen extends Activity {
         v.setLayoutParams(lp);
     }
 
+    /** CSS line-height in px for text that wraps: TextView.setLineHeight, which Android 8 doesn't have. Set the size first. */
+    static void wrapHeight(TextView v, int px) {
+        v.setLineSpacing(px - v.getPaint().getFontMetricsInt(null), 1f);
+    }
+
     /** English caps labels get 0.2em tracking; Arabic is never letter-spaced. */
     TextView caps(TextView v) {
         if (!t.ar) v.setLetterSpacing(0.2f);
@@ -493,6 +532,58 @@ abstract class Screen extends Activity {
         return designPx < 0 ? (int) designPx : Ui.ipx(designPx);
     }
 
+    // ---------------------------------------------------------------- holding OK
+
+    static boolean isOk(int k) {
+        return k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER;
+    }
+
+    private boolean okDown, okHeld;
+    private Runnable okHold;
+
+    /**
+     * OK on something that also answers holding it: a short press runs click on release, and holding it past the
+     * long-press time runs hold (null: holding does nothing more). It goes by the time held, not the key's repeats,
+     * which never come where RemoteKeys filters keys.
+     */
+    boolean holdOk(KeyEvent e, Runnable click, Runnable hold) {
+        if (e.getAction() == KeyEvent.ACTION_DOWN) {
+            if (e.getRepeatCount() > 0) return true;
+            forgetOk();
+            okDown = true;
+            if (hold != null) {
+                okHold = () -> {
+                    okHeld = true;
+                    hold.run();
+                };
+                tick.postDelayed(okHold, android.view.ViewConfiguration.getLongPressTimeout());
+            }
+            return true;
+        }
+        boolean run = okDown && !okHeld && !e.isCanceled();
+        forgetOk();
+        if (run) click.run();
+        return true;
+    }
+
+    /** Whether this key still belongs to an OK whose hold has already run: its repeats and its release do nothing. */
+    boolean heldOk(KeyEvent e) {
+        if (!okHeld || !isOk(e.getKeyCode())) return false;
+        if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
+            forgetOk();   // a new press: the old one's release went elsewhere
+            return false;
+        }
+        if (e.getAction() == KeyEvent.ACTION_UP) forgetOk();
+        return true;
+    }
+
+    private void forgetOk() {
+        if (okHold != null) tick.removeCallbacks(okHold);
+        okHold = null;
+        okDown = false;
+        okHeld = false;
+    }
+
     // ---------------------------------------------------------------- list chooser
 
     /** The list open over the screen (Settings' lists, the station from Home's radio card), or null. */
@@ -523,7 +614,7 @@ abstract class Screen extends Activity {
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(Ui.ipx(48), Ui.ipx(40), Ui.ipx(48), Ui.ipx(32));
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Tokens.LAPIS_800);
+        bg.setColor(sky == null ? Tokens.LAPIS_800 : sky.card());
         bg.setCornerRadius(Ui.px(24));
         bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
         card.setBackground(bg);
@@ -554,7 +645,7 @@ abstract class Screen extends Activity {
             boolean chosen = i == selected;
             FocusTile item = new FocusTile(this, 14);
             item.setFocusScale(1f);   // the list scrolls, so a grown tile would be clipped at its edges
-            item.setRest(chosen ? Tokens.LAPIS_700 : 0, 0, 0);
+            item.setRest(!chosen ? 0 : sky == null ? Tokens.LAPIS_700 : sky.raised(), 0, 0);
             TextView v = text(chosen ? ui500 : ui400, 26, Tokens.PLASTER_100);
             v.setText(items[i]);
             v.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);

@@ -36,6 +36,7 @@ final class PrayerWatch {
      */
     private String reminded, called, announced;
     private View banner;
+    private final Runnable hide = this::hideBanner;
 
     private final Runnable check = new Runnable() {
         @Override
@@ -214,10 +215,12 @@ final class PrayerWatch {
             fill.setPivotX(t.ar ? fill.getWidth() : 0);
             fill.animate().scaleX(0f).setDuration(BANNER_SECONDS * 1000L).setInterpolator(null).start();
         });
-        handler.postDelayed(this::hideBanner, BANNER_SECONDS * 1000L);
+        handler.postDelayed(hide, BANNER_SECONDS * 1000L);
     }
 
     void hideBanner() {
+        // A banner shown while another is up would otherwise go with the first one's timer.
+        handler.removeCallbacks(hide);
         if (banner == null) return;
         try {
             service.getSystemService(WindowManager.class).removeView(banner);

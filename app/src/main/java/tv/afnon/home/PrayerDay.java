@@ -34,6 +34,10 @@ final class PrayerDay {
     /** The Hijri day's weekday (Calendar.SUNDAY…SATURDAY), which turns at Maghrib with its date. */
     final int weekday;
     final boolean ramadan;
+    /** From Maghrib to midnight: the Hijri day has turned, and this evening belongs to tomorrow's. */
+    final boolean evening;
+    /** From Maghrib to Fajr. */
+    final boolean dark;
     final int hijriDay, hijriMonth, hijriYear;
     final double qibla;
 
@@ -89,6 +93,8 @@ final class PrayerDay {
         // The Hijri day begins at Maghrib: from then until midnight its date and weekday are the next day's
         // (Friday evening is ليلة السبت). Ramadan follows it, so its first night has a suhoor and Eid's night none.
         int eve = now.before(times[MAGHRIB]) ? 0 : 1;
+        evening = eve == 1;
+        dark = evening || nextIndex == FAJR;
         weekday = (dow - 1 + eve) % 7 + 1;
         // Jumu'ah ends with Friday at its Maghrib, and doesn't start on Thursday evening (that Dhuhr has passed).
         friday = dow == Calendar.FRIDAY && eve == 0;

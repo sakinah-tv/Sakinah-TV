@@ -35,6 +35,8 @@ public class NowActivity extends Screen {
     /** The volume to put back when the adhan ends, or -1 if the TV wasn't muted and nothing was changed. */
     private int restoreVolume = -1;
     private boolean restoreMute;
+    /** The volume the adhan was given; if it has changed since, someone used the remote and it stays theirs. */
+    private int adhanVolume;
     private boolean started;
 
     private final Runnable autoClose = this::finish;
@@ -189,14 +191,17 @@ public class NowActivity extends Screen {
         restoreMute = muted;
         if (muted) am.adjustStreamVolume(stream, AudioManager.ADJUST_UNMUTE, 0);
         am.setStreamVolume(stream, Math.min(MUTED_VOLUME, am.getStreamMaxVolume(stream)), 0);
+        adhanVolume = am.getStreamVolume(stream);
     }
 
-    /** The adhan ended, was stopped or the screen closed: back to the volume and mute it had. */
+    /** The adhan ended, was stopped or the screen closed: back to the volume and mute it had, unless changed meanwhile. */
     private void restoreAfterAdhan(AudioManager am) {
         if (restoreVolume < 0) return;
         int stream = AudioManager.STREAM_MUSIC;
-        am.setStreamVolume(stream, restoreVolume, 0);
-        if (restoreMute) am.adjustStreamVolume(stream, AudioManager.ADJUST_MUTE, 0);
+        if (!am.isStreamMute(stream) && am.getStreamVolume(stream) == adhanVolume) {
+            am.setStreamVolume(stream, restoreVolume, 0);
+            if (restoreMute) am.adjustStreamVolume(stream, AudioManager.ADJUST_MUTE, 0);
+        }
         restoreVolume = -1;
     }
 

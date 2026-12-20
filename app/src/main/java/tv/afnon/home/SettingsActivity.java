@@ -6,6 +6,9 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.drawable.GradientDrawable;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -110,6 +113,8 @@ public class SettingsActivity extends Screen {
     private ScrollView newsPage;
     /** The voice being previewed in the adhan list. */
     private android.media.MediaPlayer previewPlayer;
+    /** Held while a voice plays, so the radio or a video underneath is lowered. */
+    private AudioFocusRequest previewFocus;
     private PrayerDay day;
 
     @Override
@@ -446,6 +451,22 @@ public class SettingsActivity extends Screen {
                     boolean on() { return Prefs.night(c); }
                     // Every colour changes: rebuild this screen where it is, in the new palette.
                     void set(boolean on) { Prefs.setNight(c, on); relaunch(); }
+                },
+                new Row(SEG) {
+                    final String[] values = {"off", "c", "f"};
+                    String label() { return t.weatherRow(); }
+                    String help() { return t.weatherHelp(); }
+                    String[] segs() { return t.weatherChoices(); }
+                    int selected() { return Math.max(0, Arrays.asList(values).indexOf(Prefs.weather(c))); }
+                    void select(int i) { Prefs.setWeather(c, values[i]); }
+                },
+                new Row(SEG) {
+                    final String[] values = {Occasion.OFF, Occasion.NO_MAWLID, Occasion.ALL};
+                    String label() { return t.occasionsRow(); }
+                    String help() { return t.occasionsHelp(); }
+                    String[] segs() { return t.occasionsChoices(); }
+                    int selected() { int i = Arrays.asList(values).indexOf(Prefs.occasions(c)); return i < 0 ? 2 : i; }
+                    void select(int i) { Prefs.setOccasions(c, values[i]); }
                 });
             case NETWORK: return Arrays.asList(
                 new Row(VALUE) {
@@ -507,12 +528,24 @@ public class SettingsActivity extends Screen {
 
     private void preview(String id) {
         Adhans.stop(previewPlayer);
+        AudioManager am = getSystemService(AudioManager.class);
+        if (am != null && previewFocus == null) {
+            previewFocus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build())
+                .build();
+            am.requestAudioFocus(previewFocus);
+        }
         previewPlayer = Adhans.play(this, id);
+        if (previewPlayer != null) previewPlayer.setOnCompletionListener(mp -> { if (mp == previewPlayer) stopPreview(); });
+        else stopPreview();
     }
 
     private void stopPreview() {
         Adhans.stop(previewPlayer);
         previewPlayer = null;
+        AudioManager am = getSystemService(AudioManager.class);
+        if (am != null && previewFocus != null) am.abandonAudioFocusRequest(previewFocus);
+        previewFocus = null;
     }
 
     @Override

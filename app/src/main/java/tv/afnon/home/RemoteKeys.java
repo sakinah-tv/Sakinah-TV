@@ -272,7 +272,8 @@ public class RemoteKeys extends AccessibilityService {
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
-        Redirects.onWindowChanged(this, event);
+        // An app replaced by another was not really opened.
+        if (!Redirects.onWindowChanged(this, event)) Usage.onWindowChanged(this, event);
     }
 
     @Override

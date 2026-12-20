@@ -9,7 +9,9 @@ import android.view.View;
 /** Stroke icons on a 24px grid in the current colour, so they follow focus (README: Iconography). */
 final class Icon extends View {
     static final int WIFI = 0, GEAR = 1, COMPASS = 2, BELL = 3, BACK = 4, STAR = 5, MIHRAB = 6, RADIO = 7, PLAY = 8, STOP = 9, MOON = 10,
-        INPUT = 11, NIGHT = 12, SUN = 13;
+        INPUT = 11, NIGHT = 12, SUN = 13,
+        // The weather card; clear skies are SUN and MOON.
+        CLOUD = 14, CLOUD_SUN = 15, CLOUD_MOON = 16, FOG = 17, RAIN = 18, SNOW = 19, STORM = 20;
 
     private int kind;
     private final float strokeOn24;
@@ -140,6 +142,8 @@ final class Icon extends View {
             float[][] rays = {{12, 2.5f, 12, 5}, {12, 19, 12, 21.5f}, {2.5f, 12, 5, 12}, {19, 12, 21.5f, 12},
                     {5.3f, 5.3f, 7, 7}, {17, 17, 18.7f, 18.7f}, {5.3f, 18.7f, 7, 17}, {17, 7, 18.7f, 5.3f}};
             for (float[] s : rays) c.drawLine(s[0] * k, s[1] * k, s[2] * k, s[3] * k, p);
+        } else if (kind >= CLOUD) {
+            weather(c, k);
         } else if (kind == INPUT) {
             // A screen on its stand with an arrow coming down into it: a source to switch to.
             r.set(3 * k, 4 * k, 21 * k, 17 * k);
@@ -158,6 +162,52 @@ final class Icon extends View {
             c.drawCircle(12 * k, 12 * k, 9 * k, p);
             c.drawLine(12 * k, 12 * k, 15.5f * k, 5.5f * k, p);
             c.drawLine(12 * k, 12 * k, 8.5f * k, 18.5f * k, p);
+        }
+    }
+
+    /** A cloud, with the sun or moon behind it or what falls from it below. */
+    private void weather(Canvas c, float k) {
+        boolean behind = kind == CLOUD_SUN || kind == CLOUD_MOON;
+        // Lower when something shows above it, higher when something falls from it.
+        float y = behind ? 2.5f : kind == CLOUD ? 0.5f : -3f;
+        // M7 18 a4 4 0 0 1 0-8 (left) · a5.5 crown · a3.5 (right) · base
+        path.reset();
+        path.moveTo(7 * k, (18 + y) * k);
+        r.set(3 * k, (10 + y) * k, 11 * k, (18 + y) * k);
+        path.arcTo(r, 90, 165);
+        r.set(6 * k, (5.5f + y) * k, 16.6f * k, (16.1f + y) * k);
+        path.arcTo(r, 200, 135);
+        r.set(13.4f * k, (10.6f + y) * k, 20.8f * k, (18 + y) * k);
+        path.arcTo(r, 285, 165);
+        path.close();
+        c.drawPath(path, p);
+        if (kind == CLOUD_SUN) {
+            r.set(13.2f * k, 3.2f * k, 20.2f * k, 10.2f * k);
+            c.drawArc(r, 190, 215, false, p);
+            float[][] rays = {{16.7f, 0.6f, 16.7f, 1.2f}, {22.2f, 6.7f, 22.8f, 6.7f}, {20.8f, 2.6f, 21.2f, 2.2f}, {12.6f, 2.6f, 12.2f, 2.2f}};
+            for (float[] s : rays) c.drawLine(s[0] * k, s[1] * k, s[2] * k, s[3] * k, p);
+        } else if (kind == CLOUD_MOON) {
+            path.reset();
+            path.moveTo(15.2f * k, 5.2f * k);
+            path.quadTo(15.4f * k, 3 * k, 17.2f * k, 1.8f * k);
+            path.quadTo(16.8f * k, 6.4f * k, 22 * k, 7.4f * k);
+            path.quadTo(21.4f * k, 9.4f * k, 19.8f * k, 10.4f * k);
+            c.drawPath(path, p);
+        } else if (kind == FOG) {
+            c.drawLine(4 * k, 18.6f * k, 20 * k, 18.6f * k, p);
+            c.drawLine(7 * k, 22 * k, 17 * k, 22 * k, p);
+        } else if (kind == RAIN) {
+            for (float x : new float[] {8, 12.5f, 17}) c.drawLine(x * k, 18.4f * k, (x - 1.4f) * k, 22 * k, p);
+        } else if (kind == SNOW) {
+            p.setStyle(Paint.Style.FILL);
+            for (float x : new float[] {7.5f, 12, 16.5f}) c.drawCircle(x * k, (x == 12 ? 21.6f : 19) * k, 1.2f * k, p);
+        } else if (kind == STORM) {
+            path.reset();
+            path.moveTo(13 * k, 16.6f * k);
+            path.lineTo(10.4f * k, 19.8f * k);
+            path.lineTo(13.6f * k, 19.8f * k);
+            path.lineTo(11.2f * k, 23 * k);
+            c.drawPath(path, p);
         }
     }
 

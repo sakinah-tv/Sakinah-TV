@@ -53,8 +53,6 @@ final class Tokens {
     static int SCRIM_MENU = 0xEB0C1B33;
     /** color.scrim-panel: Behind side panels (Inputs) */
     static int SCRIM_PANEL = 0xB8060D1A;
-    /** color.pattern-line: Star lattice lines (gold-400 at 7%) */
-    static int PATTERN_LINE = 0x12D8B46A;
     /** color.app-icon-tint: Other apps' icons (Home's favourites, All apps) are multiplied by it in night mode; white by day, when no filter is applied */
     static int APP_ICON_TINT = 0xFFFFFFFF;
     /** color.on-plaster.label: Approaching card: caps label on plaster */
@@ -73,6 +71,310 @@ final class Tokens {
     static int CURRENT_FILL = 0xFFEFE7D6;
     /** color.current.text: Text and icons on current.fill */
     static int CURRENT_TEXT = 0xFF0C1B33;
+    /** color.sky.fajr.top */
+    static int SKY_FAJR_TOP = 0xFF0B1533;
+    /** color.sky.fajr.upper */
+    static int SKY_FAJR_UPPER = 0xFF2B2F63;
+    /** color.sky.fajr.lower */
+    static int SKY_FAJR_LOWER = 0xFF8D5A7C;
+    /** color.sky.fajr.horizon */
+    static int SKY_FAJR_HORIZON = 0xFFE79A7D;
+    /** color.sky.fajr.sun */
+    static int SKY_FAJR_SUN = 0xFFF4C3A0;
+    /** color.sky.fajr.ground */
+    static int SKY_FAJR_GROUND = 0xFF10122B;
+    /** color.sky.fajr.page-top */
+    static int SKY_FAJR_PAGE_TOP = 0xFF0A1030;
+    /** color.sky.fajr.page-middle */
+    static int SKY_FAJR_PAGE_MIDDLE = 0xFF1D1F4A;
+    /** color.sky.fajr.page-end */
+    static int SKY_FAJR_PAGE_END = 0xFF5C4060;
+    /** color.sky.fajr.light */
+    static int SKY_FAJR_LIGHT = 0xFFF0B6B4;
+    /** color.sky.fajr.shade */
+    static int SKY_FAJR_SHADE = 0xFF0D0E2A;
+    /** color.sky.day.top */
+    static int SKY_DAY_TOP = 0xFF0F4C86;
+    /** color.sky.day.upper */
+    static int SKY_DAY_UPPER = 0xFF2C7BB8;
+    /** color.sky.day.lower */
+    static int SKY_DAY_LOWER = 0xFF7DB8D8;
+    /** color.sky.day.horizon */
+    static int SKY_DAY_HORIZON = 0xFFD9E6DC;
+    /** color.sky.day.sun */
+    static int SKY_DAY_SUN = 0xFFFFE9A8;
+    /** color.sky.day.ground */
+    static int SKY_DAY_GROUND = 0xFF0D3658;
+    /** color.sky.day.page-top */
+    static int SKY_DAY_PAGE_TOP = 0xFF0B3763;
+    /** color.sky.day.page-middle */
+    static int SKY_DAY_PAGE_MIDDLE = 0xFF165079;
+    /** color.sky.day.page-end */
+    static int SKY_DAY_PAGE_END = 0xFF2B6485;
+    /** color.sky.day.light */
+    static int SKY_DAY_LIGHT = 0xFFD6ECF6;
+    /** color.sky.day.shade */
+    static int SKY_DAY_SHADE = 0xFF072242;
+    /** color.sky.asr.top */
+    static int SKY_ASR_TOP = 0xFF15254F;
+    /** color.sky.asr.upper */
+    static int SKY_ASR_UPPER = 0xFF41497A;
+    /** color.sky.asr.lower */
+    static int SKY_ASR_LOWER = 0xFFAD6A62;
+    /** color.sky.asr.horizon */
+    static int SKY_ASR_HORIZON = 0xFFEFAE6C;
+    /** color.sky.asr.sun */
+    static int SKY_ASR_SUN = 0xFFFFD48A;
+    /** color.sky.asr.ground */
+    static int SKY_ASR_GROUND = 0xFF191A3A;
+    /** color.sky.asr.page-top */
+    static int SKY_ASR_PAGE_TOP = 0xFF101A3C;
+    /** color.sky.asr.page-middle */
+    static int SKY_ASR_PAGE_MIDDLE = 0xFF2B2A51;
+    /** color.sky.asr.page-end */
+    static int SKY_ASR_PAGE_END = 0xFF70484A;
+    /** color.sky.asr.light */
+    static int SKY_ASR_LIGHT = 0xFFFFCE9C;
+    /** color.sky.asr.shade */
+    static int SKY_ASR_SHADE = 0xFF11112C;
+    /** color.sky.maghrib.top */
+    static int SKY_MAGHRIB_TOP = 0xFF101638;
+    /** color.sky.maghrib.upper */
+    static int SKY_MAGHRIB_UPPER = 0xFF3B3566;
+    /** color.sky.maghrib.lower */
+    static int SKY_MAGHRIB_LOWER = 0xFF8C4F6C;
+    /** color.sky.maghrib.horizon */
+    static int SKY_MAGHRIB_HORIZON = 0xFFE08A62;
+    /** color.sky.maghrib.sun */
+    static int SKY_MAGHRIB_SUN = 0xFFFFCF9A;
+    /** color.sky.maghrib.ground */
+    static int SKY_MAGHRIB_GROUND = 0xFF14132E;
+    /** color.sky.maghrib.page-top */
+    static int SKY_MAGHRIB_PAGE_TOP = 0xFF0C1230;
+    /** color.sky.maghrib.page-middle */
+    static int SKY_MAGHRIB_PAGE_MIDDLE = 0xFF251F4A;
+    /** color.sky.maghrib.page-end */
+    static int SKY_MAGHRIB_PAGE_END = 0xFF5E3A50;
+    /** color.sky.maghrib.light */
+    static int SKY_MAGHRIB_LIGHT = 0xFFFFC4AA;
+    /** color.sky.maghrib.shade */
+    static int SKY_MAGHRIB_SHADE = 0xFF0F0D26;
+    /** color.sky.isha.top */
+    static int SKY_ISHA_TOP = 0xFF050A1C;
+    /** color.sky.isha.upper */
+    static int SKY_ISHA_UPPER = 0xFF0C1738;
+    /** color.sky.isha.lower */
+    static int SKY_ISHA_LOWER = 0xFF1B2B57;
+    /** color.sky.isha.horizon */
+    static int SKY_ISHA_HORIZON = 0xFF33427A;
+    /** color.sky.isha.sun */
+    static int SKY_ISHA_SUN = 0xFFE8E4D2;
+    /** color.sky.isha.ground */
+    static int SKY_ISHA_GROUND = 0xFF060A1C;
+    /** color.sky.isha.page-top */
+    static int SKY_ISHA_PAGE_TOP = 0xFF04081A;
+    /** color.sky.isha.page-middle */
+    static int SKY_ISHA_PAGE_MIDDLE = 0xFF0A1230;
+    /** color.sky.isha.page-end */
+    static int SKY_ISHA_PAGE_END = 0xFF15224A;
+    /** color.sky.isha.light */
+    static int SKY_ISHA_LIGHT = 0xFFB0C2F0;
+    /** color.sky.isha.shade */
+    static int SKY_ISHA_SHADE = 0xFF05091C;
+    /** color.occasion.ramadan.top */
+    static int OCCASION_RAMADAN_TOP = 0xFF1B1440;
+    /** color.occasion.ramadan.upper */
+    static int OCCASION_RAMADAN_UPPER = 0xFF54305F;
+    /** color.occasion.ramadan.lower */
+    static int OCCASION_RAMADAN_LOWER = 0xFFC06054;
+    /** color.occasion.ramadan.horizon */
+    static int OCCASION_RAMADAN_HORIZON = 0xFFF6B464;
+    /** color.occasion.ramadan.sun */
+    static int OCCASION_RAMADAN_SUN = 0xFFFFD083;
+    /** color.occasion.ramadan.ground */
+    static int OCCASION_RAMADAN_GROUND = 0xFF1C1030;
+    /** color.occasion.ramadan.page-top */
+    static int OCCASION_RAMADAN_PAGE_TOP = 0xFF150F33;
+    /** color.occasion.ramadan.page-middle */
+    static int OCCASION_RAMADAN_PAGE_MIDDLE = 0xFF38204A;
+    /** color.occasion.ramadan.page-end */
+    static int OCCASION_RAMADAN_PAGE_END = 0xFF83483E;
+    /** color.occasion.ramadan.light */
+    static int OCCASION_RAMADAN_LIGHT = 0xFFFFD096;
+    /** color.occasion.ramadan.shade */
+    static int OCCASION_RAMADAN_SHADE = 0xFF180D28;
+    /** color.occasion.ramadan.inlay-1 */
+    static int OCCASION_RAMADAN_INLAY_1 = 0xFFB4762F;
+    /** color.occasion.ramadan.inlay-2 */
+    static int OCCASION_RAMADAN_INLAY_2 = 0xFF7C2F4C;
+    /** color.occasion.ramadan.inlay-3 */
+    static int OCCASION_RAMADAN_INLAY_3 = 0xFF2A6670;
+    /** color.occasion.ramadan.inlay-4 */
+    static int OCCASION_RAMADAN_INLAY_4 = 0xFF59357A;
+    /** color.occasion.last-ten.top */
+    static int OCCASION_LAST_TEN_TOP = 0xFF030716;
+    /** color.occasion.last-ten.upper */
+    static int OCCASION_LAST_TEN_UPPER = 0xFF0A1A48;
+    /** color.occasion.last-ten.lower */
+    static int OCCASION_LAST_TEN_LOWER = 0xFF173A86;
+    /** color.occasion.last-ten.horizon */
+    static int OCCASION_LAST_TEN_HORIZON = 0xFF3766B4;
+    /** color.occasion.last-ten.sun */
+    static int OCCASION_LAST_TEN_SUN = 0xFFE9EEFF;
+    /** color.occasion.last-ten.ground */
+    static int OCCASION_LAST_TEN_GROUND = 0xFF050A22;
+    /** color.occasion.last-ten.page-top */
+    static int OCCASION_LAST_TEN_PAGE_TOP = 0xFF02040F;
+    /** color.occasion.last-ten.page-middle */
+    static int OCCASION_LAST_TEN_PAGE_MIDDLE = 0xFF071238;
+    /** color.occasion.last-ten.page-end */
+    static int OCCASION_LAST_TEN_PAGE_END = 0xFF0F2A66;
+    /** color.occasion.last-ten.light */
+    static int OCCASION_LAST_TEN_LIGHT = 0xFFC4D6FF;
+    /** color.occasion.last-ten.shade */
+    static int OCCASION_LAST_TEN_SHADE = 0xFF04081C;
+    /** color.occasion.last-ten.inlay-1 */
+    static int OCCASION_LAST_TEN_INLAY_1 = 0xFF2C5CB4;
+    /** color.occasion.last-ten.inlay-2 */
+    static int OCCASION_LAST_TEN_INLAY_2 = 0xFF8FA8DC;
+    /** color.occasion.last-ten.inlay-3 */
+    static int OCCASION_LAST_TEN_INLAY_3 = 0xFF1D3F86;
+    /** color.occasion.last-ten.inlay-4 */
+    static int OCCASION_LAST_TEN_INLAY_4 = 0xFFC9A052;
+    /** color.occasion.eid-fitr.top */
+    static int OCCASION_EID_FITR_TOP = 0xFF1A5688;
+    /** color.occasion.eid-fitr.upper */
+    static int OCCASION_EID_FITR_UPPER = 0xFF3F88B2;
+    /** color.occasion.eid-fitr.lower */
+    static int OCCASION_EID_FITR_LOWER = 0xFFA5CDD0;
+    /** color.occasion.eid-fitr.horizon */
+    static int OCCASION_EID_FITR_HORIZON = 0xFFF6DFAE;
+    /** color.occasion.eid-fitr.sun */
+    static int OCCASION_EID_FITR_SUN = 0xFFFFE4A3;
+    /** color.occasion.eid-fitr.ground */
+    static int OCCASION_EID_FITR_GROUND = 0xFF103850;
+    /** color.occasion.eid-fitr.page-top */
+    static int OCCASION_EID_FITR_PAGE_TOP = 0xFF0C3858;
+    /** color.occasion.eid-fitr.page-middle */
+    static int OCCASION_EID_FITR_PAGE_MIDDLE = 0xFF1A5F7C;
+    /** color.occasion.eid-fitr.page-end */
+    static int OCCASION_EID_FITR_PAGE_END = 0xFF2F6F76;
+    /** color.occasion.eid-fitr.light */
+    static int OCCASION_EID_FITR_LIGHT = 0xFFFFEAC4;
+    /** color.occasion.eid-fitr.shade */
+    static int OCCASION_EID_FITR_SHADE = 0xFF07243A;
+    /** color.occasion.eid-fitr.inlay-1 */
+    static int OCCASION_EID_FITR_INLAY_1 = 0xFF1F8D8D;
+    /** color.occasion.eid-fitr.inlay-2 */
+    static int OCCASION_EID_FITR_INLAY_2 = 0xFFC4606E;
+    /** color.occasion.eid-fitr.inlay-3 */
+    static int OCCASION_EID_FITR_INLAY_3 = 0xFFD49A3F;
+    /** color.occasion.eid-fitr.inlay-4 */
+    static int OCCASION_EID_FITR_INLAY_4 = 0xFF2F62A8;
+    /** color.occasion.eid-adha.top */
+    static int OCCASION_EID_ADHA_TOP = 0xFF0E4650;
+    /** color.occasion.eid-adha.upper */
+    static int OCCASION_EID_ADHA_UPPER = 0xFF37817C;
+    /** color.occasion.eid-adha.lower */
+    static int OCCASION_EID_ADHA_LOWER = 0xFFB4CCAB;
+    /** color.occasion.eid-adha.horizon */
+    static int OCCASION_EID_ADHA_HORIZON = 0xFFF4DCA4;
+    /** color.occasion.eid-adha.sun */
+    static int OCCASION_EID_ADHA_SUN = 0xFFFFE4A3;
+    /** color.occasion.eid-adha.ground */
+    static int OCCASION_EID_ADHA_GROUND = 0xFF0C322E;
+    /** color.occasion.eid-adha.page-top */
+    static int OCCASION_EID_ADHA_PAGE_TOP = 0xFF072C2C;
+    /** color.occasion.eid-adha.page-middle */
+    static int OCCASION_EID_ADHA_PAGE_MIDDLE = 0xFF115048;
+    /** color.occasion.eid-adha.page-end */
+    static int OCCASION_EID_ADHA_PAGE_END = 0xFF2F6653;
+    /** color.occasion.eid-adha.light */
+    static int OCCASION_EID_ADHA_LIGHT = 0xFFF6ECC4;
+    /** color.occasion.eid-adha.shade */
+    static int OCCASION_EID_ADHA_SHADE = 0xFF042220;
+    /** color.occasion.eid-adha.inlay-1 */
+    static int OCCASION_EID_ADHA_INLAY_1 = 0xFF25785A;
+    /** color.occasion.eid-adha.inlay-2 */
+    static int OCCASION_EID_ADHA_INLAY_2 = 0xFFC99A45;
+    /** color.occasion.eid-adha.inlay-3 */
+    static int OCCASION_EID_ADHA_INLAY_3 = 0xFF14504C;
+    /** color.occasion.eid-adha.inlay-4 */
+    static int OCCASION_EID_ADHA_INLAY_4 = 0xFF8C5A3A;
+    /** color.occasion.new-year.top */
+    static int OCCASION_NEW_YEAR_TOP = 0xFF0B0C2A;
+    /** color.occasion.new-year.upper */
+    static int OCCASION_NEW_YEAR_UPPER = 0xFF2A2560;
+    /** color.occasion.new-year.lower */
+    static int OCCASION_NEW_YEAR_LOWER = 0xFF6A4F8E;
+    /** color.occasion.new-year.horizon */
+    static int OCCASION_NEW_YEAR_HORIZON = 0xFFDC9F8C;
+    /** color.occasion.new-year.sun */
+    static int OCCASION_NEW_YEAR_SUN = 0xFFFFF0CF;
+    /** color.occasion.new-year.ground */
+    static int OCCASION_NEW_YEAR_GROUND = 0xFF120F2C;
+    /** color.occasion.new-year.page-top */
+    static int OCCASION_NEW_YEAR_PAGE_TOP = 0xFF090A24;
+    /** color.occasion.new-year.page-middle */
+    static int OCCASION_NEW_YEAR_PAGE_MIDDLE = 0xFF1D1A4A;
+    /** color.occasion.new-year.page-end */
+    static int OCCASION_NEW_YEAR_PAGE_END = 0xFF4A3A70;
+    /** color.occasion.new-year.light */
+    static int OCCASION_NEW_YEAR_LIGHT = 0xFFE2D4FF;
+    /** color.occasion.new-year.shade */
+    static int OCCASION_NEW_YEAR_SHADE = 0xFF0C0A26;
+    /** color.occasion.new-year.inlay-1 */
+    static int OCCASION_NEW_YEAR_INLAY_1 = 0xFF5D52A6;
+    /** color.occasion.new-year.inlay-2 */
+    static int OCCASION_NEW_YEAR_INLAY_2 = 0xFFA7688E;
+    /** color.occasion.new-year.inlay-3 */
+    static int OCCASION_NEW_YEAR_INLAY_3 = 0xFF31407F;
+    /** color.occasion.new-year.inlay-4 */
+    static int OCCASION_NEW_YEAR_INLAY_4 = 0xFFC79C52;
+    /** color.occasion.mawlid.top */
+    static int OCCASION_MAWLID_TOP = 0xFF041A1E;
+    /** color.occasion.mawlid.upper */
+    static int OCCASION_MAWLID_UPPER = 0xFF0A3A3C;
+    /** color.occasion.mawlid.lower */
+    static int OCCASION_MAWLID_LOWER = 0xFF1F6A58;
+    /** color.occasion.mawlid.horizon */
+    static int OCCASION_MAWLID_HORIZON = 0xFF9CB884;
+    /** color.occasion.mawlid.sun */
+    static int OCCASION_MAWLID_SUN = 0xFFFFF2CF;
+    /** color.occasion.mawlid.ground */
+    static int OCCASION_MAWLID_GROUND = 0xFF04201F;
+    /** color.occasion.mawlid.page-top */
+    static int OCCASION_MAWLID_PAGE_TOP = 0xFF031516;
+    /** color.occasion.mawlid.page-middle */
+    static int OCCASION_MAWLID_PAGE_MIDDLE = 0xFF07302E;
+    /** color.occasion.mawlid.page-end */
+    static int OCCASION_MAWLID_PAGE_END = 0xFF165044;
+    /** color.occasion.mawlid.light */
+    static int OCCASION_MAWLID_LIGHT = 0xFFD8F0D2;
+    /** color.occasion.mawlid.shade */
+    static int OCCASION_MAWLID_SHADE = 0xFF021616;
+    /** color.occasion.mawlid.inlay-1 */
+    static int OCCASION_MAWLID_INLAY_1 = 0xFF2A8059;
+    /** color.occasion.mawlid.inlay-2 */
+    static int OCCASION_MAWLID_INLAY_2 = 0xFFC9A24E;
+    /** color.occasion.mawlid.inlay-3 */
+    static int OCCASION_MAWLID_INLAY_3 = 0xFF165247;
+    /** color.occasion.mawlid.inlay-4 */
+    static int OCCASION_MAWLID_INLAY_4 = 0xFF7FA56A;
+    /** color.scene.kaaba */
+    static int SCENE_KAABA = 0xFF14110F;
+    /** color.scene.kaaba-side */
+    static int SCENE_KAABA_SIDE = 0xFF0B0908;
+    /** color.scene.kaaba-band */
+    static int SCENE_KAABA_BAND = 0xFFD9AE58;
+    /** color.scene.green-dome */
+    static int SCENE_GREEN_DOME = 0xFF2F8460;
+    /** color.scene.green-dome-rib */
+    static int SCENE_GREEN_DOME_RIB = 0xFF1D5C43;
+    /** color.scene.lantern */
+    static int SCENE_LANTERN = 0xFF5B2A3E;
+    /** color.scene.lantern-light */
+    static int SCENE_LANTERN_LIGHT = 0xFFFFCF78;
     /** color.screensaver.ground: Screensaver and Audio Only ground */
     static int SCREENSAVER_GROUND = 0xFF000000;
     /** color.screensaver.text */
@@ -157,20 +459,30 @@ final class Tokens {
     static final float COURT_X = 760f;
     /** layout.courtyard.width */
     static final float COURT_W = 1064f;
-    /** layout.gap-favourites */
-    static final float LAYOUT_GAP_FAVOURITES = 24f;
-    /** layout.gap-more */
-    static final float LAYOUT_GAP_MORE = 20f;
+    /** layout.bento.gap */
+    static final float LAYOUT_BENTO_GAP = 24f;
+    /** layout.bento.half-width: The next prayer, the clock (and the radio with the weather off) */
+    static final float LAYOUT_BENTO_HALF_WIDTH = 852f;
+    /** layout.bento.quarter-width: Weather, radio */
+    static final float LAYOUT_BENTO_QUARTER_WIDTH = 414f;
+    /** layout.bento.row-height: Clock, weather, radio; the next prayer spans two rows and their gap */
+    static final float LAYOUT_BENTO_ROW_HEIGHT = 192f;
+    /** layout.bento.end-half: Start edge of the second half */
+    static final float LAYOUT_BENTO_END_HALF = 972f;
+    /** layout.bento.times-top */
+    static final float LAYOUT_BENTO_TIMES_TOP = 488f;
+    /** layout.bento.times-height */
+    static final float LAYOUT_BENTO_TIMES_HEIGHT = 120f;
+    /** layout.bento.apps-top */
+    static final float LAYOUT_BENTO_APPS_TOP = 632f;
+    /** layout.bento.app-width */
+    static final float LAYOUT_BENTO_APP_WIDTH = 268f;
+    /** layout.bento.app-height */
+    static final float LAYOUT_BENTO_APP_HEIGHT = 160f;
+    /** layout.bento.hints-top */
+    static final float LAYOUT_BENTO_HINTS_TOP = 990f;
     /** layout.gap-prayer-cells */
     static final float LAYOUT_GAP_PRAYER_CELLS = 12f;
-    /** layout.tile-favourite.width */
-    static final float LAYOUT_TILE_FAVOURITE_WIDTH = 248f;
-    /** layout.tile-favourite.height */
-    static final float LAYOUT_TILE_FAVOURITE_HEIGHT = 150f;
-    /** layout.tile-more.height */
-    static final float LAYOUT_TILE_MORE_HEIGHT = 112f;
-    /** layout.prayer-cell.height */
-    static final float LAYOUT_PRAYER_CELL_HEIGHT = 146f;
     /** layout.day-row.width */
     static final float LAYOUT_DAY_ROW_WIDTH = 620f;
     /** layout.day-row.height */
@@ -302,7 +614,6 @@ final class Tokens {
         SCRIM = night ? 0xF0070605 : 0xF0081224;
         SCRIM_MENU = night ? 0xF00B0A08 : 0xEB0C1B33;
         SCRIM_PANEL = night ? 0xB8050403 : 0xB8060D1A;
-        PATTERN_LINE = night ? 0x0F84703F : 0x12D8B46A;
         APP_ICON_TINT = night ? 0xFFA0927A : 0xFFFFFFFF;
         ON_PLASTER_LABEL = night ? 0xFF84703F : 0xFF5A4A22;
         ON_PLASTER_SECONDARY = night ? 0xFF6A655C : 0xFF3D4A63;

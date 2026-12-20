@@ -2,6 +2,7 @@ package tv.afnon.home;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.view.accessibility.AccessibilityEvent;
@@ -18,22 +19,27 @@ import android.view.accessibility.AccessibilityEvent;
 final class Redirects {
     private Redirects() {}
 
-    /** Called for every window change; opens the target over Home when a redirected app's activity shows. */
-    static void onWindowChanged(AccessibilityService s, AccessibilityEvent e) {
-        if (e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
+    /**
+     * Called for every window change; opens the target over Home when a redirected app's activity shows, and says
+     * whether it did.
+     */
+    static boolean onWindowChanged(AccessibilityService s, AccessibilityEvent e) {
+        if (e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return false;
         CharSequence pkg = e.getPackageName(), cls = e.getClassName();
-        if (pkg == null || cls == null) return;
+        if (pkg == null || cls == null) return false;
         String to = target(s, pkg.toString());
-        if (to == null || !isActivity(s, pkg.toString(), cls.toString())) return;
+        if (to == null || !isActivity(s, pkg.toString(), cls.toString())) return false;
         Intent open = Apps.launchIntent(s, to);
-        if (open == null) return; // Target missing: leave the original app open.
+        if (open == null) return false; // Target missing: leave the original app open.
         // Home underneath, so Back from the target returns Home rather than to the app it replaced.
         Intent home = new Intent(s, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
             s.startActivities(new Intent[] {home, open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                     | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)});
+            return true;
         } catch (RuntimeException ignored) {
             // The target refuses outside launches; stay where we are.
+            return false;
         }
     }
 
@@ -47,7 +53,7 @@ final class Redirects {
     }
 
     /** True for the app's activities only, so its toasts and dialogs don't trigger a redirect. */
-    private static boolean isActivity(AccessibilityService s, String pkg, String cls) {
+    static boolean isActivity(Context s, String pkg, String cls) {
         try {
             s.getPackageManager().getActivityInfo(new ComponentName(pkg, cls), 0);
             return true;

@@ -22,7 +22,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/** The apps Afnon shows: which exist, their names and icons, launching, and the saved favourites order. */
+/** The apps Afnon shows: which exist, their names and icons, launching, and their order. */
 final class Apps {
     private Apps() {}
 
@@ -30,7 +30,7 @@ final class Apps {
 
     private static final String[] DEFAULT_FAVOURITES = {
         "com.google.android.youtube.tv", "net.mbc.shahidTV", "dev.ctv.tv", "com.tcl.browser"};
-    /** Home's "More" row picks these first (minus favourites), then fills from the rest. */
+    /** Until apps have been opened, Home starts with the favourites, then these, then the rest by name. */
     static final String[] MORE_FIRST = {
         "com.google.android.youtube.tvmusic", "com.android.vending", "com.tcl.ui_mediaCenter",
         "com.alphainventor.filemanager", "com.sami.salaty_tv"};
@@ -59,9 +59,14 @@ final class Apps {
 
     private static List<String> cached;
     private static long cachedAt;
+    /** Names asked from the package manager, which is slow; by package. */
+    private static final Map<String, String> labels = new java.util.concurrent.ConcurrentHashMap<>();
 
-    /** Drops the cached app list, after an install or uninstall. */
-    static void forget() { cached = null; }
+    /** Drops the cached app list and names, after an install or uninstall or a change of the TV's language. */
+    static synchronized void forget() {
+        cached = null;
+        labels.clear();
+    }
 
     /**
      * Every app that has a TV or a phone-style launcher entry, one per package, not hidden. Cached for two
@@ -109,33 +114,23 @@ final class Apps {
         return out;
     }
 
-    /** Favourites first, in their saved order; then the rest by name in the screen's language. */
-    static List<String> sorted(Context c, Text t) {
-        List<String> all = installed(c);
-        List<String> favs = favourites(c);
-        List<String> rest = new ArrayList<>();
-        for (String p : all) if (!favs.contains(p)) rest.add(p);
-        Collator col = Collator.getInstance(t.ar ? new Locale("ar") : Locale.ENGLISH);
-        Map<String, String> names = new HashMap<>();
-        for (String p : rest) names.put(p, name(c, t, p));
-        rest.sort((a, b) -> col.compare(names.get(a), names.get(b)));
-        List<String> out = new ArrayList<>();
-        for (String p : favs) if (all.contains(p)) out.add(p);
-        out.addAll(rest);
-        return out;
-    }
-
     /**
-     * Home's "More" row: the preferred picks that are installed and not on the favourites row, filled up from the
-     * rest. The row is what Home shows (slots), not only the saved favourites: when a saved one isn't installed,
-     * another app fills its slot and would otherwise show twice.
+     * The most used first ({@link Usage}). Apps never opened, and ties, go by the saved favourites, then
+     * {@link #MORE_FIRST}, then by name in the screen's language: the order a new TV starts with.
      */
-    static List<String> more(Context c, Text t, int count) {
-        List<String> favs = slots(c, t);
-        List<String> all = installed(c);
-        List<String> out = new ArrayList<>();
-        for (String p : MORE_FIRST) if (out.size() < count && all.contains(p) && !favs.contains(p)) out.add(p);
-        for (String p : sorted(c, t)) if (out.size() < count && !favs.contains(p) && !out.contains(p)) out.add(p);
+    static List<String> sorted(Context c, Text t) {
+        List<String> out = installed(c);
+        Map<String, Double> scores = Usage.scores(c);
+        List<String> first = favourites(c);
+        first.addAll(Arrays.asList(MORE_FIRST));
+        Collator col = Collator.getInstance(t.ar ? new Locale("ar") : Locale.ENGLISH);
+        out.sort((a, b) -> {
+            int by = Double.compare(scores.getOrDefault(b, 0d), scores.getOrDefault(a, 0d));
+            if (by != 0) return by;
+            int ia = first.indexOf(a), ib = first.indexOf(b);
+            if (ia != ib) return ia < 0 ? 1 : ib < 0 ? -1 : Integer.compare(ia, ib);
+            return col.compare(name(c, t, a), name(c, t, b));
+        });
         return out;
     }
 
@@ -155,8 +150,8 @@ final class Apps {
     }
 
     /**
-     * Four for Home: the saved favourites that are installed, topped up from the rest if some went away. Fewer on
-     * a TV with fewer apps; Home shows the missing ones as empty tiles.
+     * The four the phone installer shows as favourites ({@link SetupProvider}): the saved ones that are installed,
+     * topped up from the rest. Home only starts with them; from then on it goes by use ({@link #sorted}).
      */
     static List<String> slots(Context c, Text t) {
         List<String> installed = installed(c);
@@ -175,9 +170,13 @@ final class Apps {
     static String name(Context c, Text t, String pkg) {
         if (t.ar && AR_NAMES.containsKey(pkg)) return AR_NAMES.get(pkg);
         if (EN_NAMES.containsKey(pkg)) return EN_NAMES.get(pkg);
+        String known = labels.get(pkg);
+        if (known != null) return known;
         try {
             PackageManager pm = c.getPackageManager();
-            return pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
+            String label = pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
+            labels.put(pkg, label);
+            return label;
         } catch (PackageManager.NameNotFoundException e) {
             return pkg;
         }
@@ -203,7 +202,6 @@ final class Apps {
         if (Tokens.night) v.setColorFilter(Tokens.APP_ICON_TINT, PorterDuff.Mode.MULTIPLY);
     }
 
-    /** Opens the app's TV entry, or its phone-style one; back at its main screen, not wherever it was left. */
     /** The app's TV launch intent, or its phone one, or null if it isn't installed. */
     static Intent launchIntent(Context c, String pkg) {
         PackageManager pm = c.getPackageManager();
@@ -211,11 +209,13 @@ final class Apps {
         return i != null ? i : pm.getLaunchIntentForPackage(pkg);
     }
 
+    /** Opens the app's TV entry, or its phone-style one; back at its main screen, not wherever it was left. */
     static void launch(Context c, String pkg) {
         Intent i = launchIntent(c, pkg);
         if (i == null) return;
         try {
             c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));
+            Usage.opened(c, pkg);
         } catch (ActivityNotFoundException | SecurityException ignored) {
             // The app went away or refuses outside launches; stay where we are.
         }
