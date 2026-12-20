@@ -2,6 +2,7 @@
 // the ones with logic are ported here from Text.java, method for method. Keep both in step with the app.
 import S from '../data/strings.json';
 import type { Station } from './data';
+import type { Occasion } from './sky';
 
 export type Lang = 'ar' | 'en';
 type Entry = { ar: string | string[]; en: string | string[]; d?: boolean };
@@ -51,6 +52,41 @@ export function makeText(lang: Lang, eastern = lang === 'ar') {
     sep: () => d(' · '),
     ampm: (am: boolean) => (ar ? (am ? 'ص' : 'م') : am ? 'AM' : 'PM'),
     all: (n: number) => d((ar ? 'كل التطبيقات' : 'All apps') + '\n' + n),
+    /** A temperature in °C, in the chosen unit; LTR-embedded so a minus leads in Arabic. */
+    degrees: (celsius: number, fahrenheit: boolean) => '\u202A' + d(Math.round(fahrenheit ? (celsius * 9) / 5 + 32 : celsius) + '°') + '\u202C',
+    /** The sky for a WMO weather code. */
+    sky: (code: number) => {
+      if (code === 0) return ar ? 'صحو' : 'Clear';
+      if (code <= 2) return ar ? 'غائم جزئيًا' : 'Partly cloudy';
+      if (code === 3) return ar ? 'غائم' : 'Cloudy';
+      if (code <= 48) return ar ? 'ضباب' : 'Fog';
+      if (code <= 57) return ar ? 'رذاذ' : 'Drizzle';
+      if (code >= 95) return ar ? 'عاصفة رعدية' : 'Thunderstorm';
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return ar ? 'ثلوج' : 'Snow';
+      return ar ? 'مطر' : 'Rain';
+    },
+    /** An occasion's greeting, in "Next prayer"'s place on Home. */
+    occasion: (o: Occasion, hijriYear: number) =>
+      ({
+        ramadan: ar ? 'رمضان مبارك' : 'Ramadan Mubarak',
+        'last-ten': ar ? d('العشر الأواخر · تحرَّوا ليلة القدر') : 'The last ten nights',
+        'eid-fitr': ar ? 'عيد فطر مبارك' : 'Eid Mubarak',
+        'eid-adha': ar ? 'عيد أضحى مبارك' : 'Eid al-Adha Mubarak',
+        'new-year': d((ar ? 'عام هجري جديد ' : 'New Hijri year ') + hijriYear),
+        mawlid: ar ? 'المولد النبوي الشريف' : 'The Prophet’s birth · Mawlid',
+      })[o],
+    /** The full-screen greeting, and the prayer under it. */
+    greeting: (o: Occasion) => (o === 'ramadan' ? (ar ? 'رمضان مبارك' : 'Ramadan Mubarak') : ar ? 'عيد مبارك' : 'Eid Mubarak'),
+    greetingPrayer: (o: Occasion) =>
+      o === 'ramadan'
+        ? ar ? 'تقبّل الله صيامكم وقيامكم' : 'May Allah accept your fasting and prayers'
+        : ar ? 'تقبّل الله منا ومنكم' : 'May Allah accept from us and from you',
+    /** One quiet line for the fasts of Arafah and Ashura, from the evening before. */
+    fast: (which: 'arafah' | 'ashura', tomorrow: boolean) => {
+      const day = which === 'arafah' ? (ar ? 'يوم عرفة' : 'Arafah') : ar ? 'عاشوراء' : 'Ashura';
+      if (ar) return (tomorrow ? 'غدًا ' : 'اليوم ') + day + '، صيامه سُنّة';
+      return day + (tomorrow ? ' tomorrow' : ' today') + d(' · ') + 'Sunnah fast';
+    },
     hintOk: (what: string) => 'OK  ' + what,
     inMinutes,
     in: (duration: string) => d(ar ? 'بعد ' + duration : 'in ' + duration),

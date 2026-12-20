@@ -45,8 +45,10 @@ if (frame && stage) {
       // Only search: the polyfill's navigate() scrolls the page 40px when nothing lies that way.
       // Nothing that way inside the TV: stay put rather than leave for the page's links.
       const from = document.activeElement as HTMLElement & { spatialNavigationSearch?: (d: string, o: object) => HTMLElement | null };
-      const next = from.spatialNavigationSearch?.(dir, { container: stage });
-      if (next && stage.contains(next)) next.focus({ preventScroll: true });
+      // A card or panel open over the screen (data-modal) keeps focus to itself.
+      const within = from.closest<HTMLElement>('[data-modal]') ?? stage;
+      const next = from.spatialNavigationSearch?.(dir, { container: within });
+      if (next && within.contains(next)) next.focus({ preventScroll: true });
     }
   });
 

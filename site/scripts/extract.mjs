@@ -3,6 +3,7 @@
 //   Prefs.CITIES    -> src/data/cities.json
 //   Prefs.METHODS   -> src/data/methods.json
 //   Radio.STATIONS  -> src/data/stations.json
+//   Scenes.java     -> src/data/scenes.json    (the silhouettes in Home's window, as SVG paths)
 //   res/font/*.ttf  -> src/assets/fonts/
 //   docs/screenshots -> public/screenshots/   (social preview images)
 // Templates use {param} for the Java method's parameters; "d": true means the app passes it through d()
@@ -171,6 +172,15 @@ const stations = calls(block, 'new Station(').map((args) => {
 });
 if (!stations.length) throw new Error('Radio.STATIONS not found');
 write('stations.json', stations);
+
+// ---------------------------------------------------------------- Scenes
+
+const scenes = Object.fromEntries(
+  [...src('Scenes.java').matchAll(/static final String (\w+) =([\s\S]*?);/g)]
+    .map((m) => [m[1], [...m[2].matchAll(new RegExp(STR, 'g'))].map((x) => unescape(x[1])).join('')]),
+);
+if (!scenes.PALACE) throw new Error('Scenes.java: no paths found');
+write('scenes.json', scenes);
 
 // ---------------------------------------------------------------- fonts (the app's own files)
 

@@ -27,6 +27,8 @@ export type Prefs = {
   voice?: string; voiceFajr?: string; // adhan voices (Adhans ids); unset: the app's defaults
   radioResume?: boolean; radioDark?: number; // Settings' radio rows
   adjust?: number[]; // Settings → Adjust the times: minutes added to Fajr…Isha, −30 to +30 (Prefs.adjustments)
+  occasions?: 'all' | 'no_mawlid' | 'off'; // the days Home celebrates (Prefs.occasions); unset: all
+  weather?: 'off' | 'c' | 'f'; // Home's weather card (Prefs.weather); unset: °C
   night?: boolean; // night mode (Prefs.night): tokens.night.json's palette
 };
 

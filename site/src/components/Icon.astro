@@ -29,6 +29,9 @@ const ICONS = {
   // Home's night button (Icon.NIGHT / Icon.SUN): a full moon with craters and a star while night mode is off, a sun while on.
   night: '<circle cx="13.5" cy="13.5" r="7.2"/><g fill="currentColor" stroke="none"><circle cx="11.2" cy="11.8" r="1.4"/><circle cx="15.6" cy="16.2" r="1"/><circle cx="16.3" cy="11" r="0.7"/><path d="M4.8 2L5.6 4.4L8 5.2L5.6 6L4.8 8.4L4 6L1.6 5.2L4 4.4Z"/></g>',
   day: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>',
+  // Home's weather card (Icon.CLOUD_SUN, CLOUD_MOON).
+  cloudSun: '<path d="M7 20.5a4 4 0 1 1-1-7.9 5.3 5.3 0 0 1 10.1-.9 3.7 3.7 0 1 1 1 8.8z"/><path d="M13.3 6.1a3.5 3.5 0 1 1 5.6 3.4M16.7 .6v.6M22.2 6.7h.6M20.8 2.6l.4-.4M12.6 2.6l-.4-.4"/>',
+  cloudMoon: '<path d="M7 20.5a4 4 0 1 1-1-7.9 5.3 5.3 0 0 1 10.1-.9 3.7 3.7 0 1 1 1 8.8z"/><path d="M15.2 5.2Q15.4 3 17.2 1.8 16.8 6.4 22 7.4 21.4 9.4 19.8 10.4"/>',
   news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
 } as const;
 const { name, size = 30, stroke = 1.8, class: cls } = Astro.props;

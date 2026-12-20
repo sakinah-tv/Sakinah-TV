@@ -8,7 +8,7 @@ type L = Record<Lang, string>;
 export type Page = {
   slug: string; // '' is Home
   screen: 'home' | 'prayer-day' | 'apps' | 'settings' | 'call' | 'screensaver';
-  mode?: 'friday' | 'ramadan' | 'reminder' | 'call';
+  mode?: 'friday' | 'ramadan' | 'eid' | 'reminder' | 'call';
   nav: L;
   title: L;
   description: L;
@@ -26,14 +26,14 @@ export const PAGES: Page[] = [
     },
     body: {
       ar: [
-        'أفنون يستبدل الشاشة الرئيسية لتلفاز أندرويد بشاشة واحدة هادئة. الصلاة القادمة وعدّها التنازلي داخل محراب، ومواقيت اليوم الستة في الأعلى، وتطبيقاتك المفضلة تحتها، والأذان يأتي إلى التلفاز وحده في وقته.',
+        'أفنون يستبدل الشاشة الرئيسية لتلفاز أندرويد بشاشة واحدة هادئة. الصلاة القادمة في نافذة أندلسية على سماء الساعة مع عدّها التنازلي، والساعة والطقس والإذاعة في بطاقاتها، ومواقيت اليوم الستة، ثم أكثر تطبيقاتك استخدامًا، والأذان يأتي إلى التلفاز وحده في وقته.',
         'المواقيت تُحسب على التلفاز نفسه دون إنترنت، لـ 192 مدينة في 43 دولة، مع اختيار طريقة الحساب ومذهب العصر وتعديل التاريخ الهجري.',
-        'هذه معاينة تفاعلية للشاشة: استخدم الأسهم ومفتاح Enter كأنها أزرار جهاز التحكم، أو اضغط بالفأرة. المواقيت محسوبة لمدينتك المختارة الآن.',
+        'هذه معاينة تفاعلية للشاشة: استخدم الأسهم ومفتاح Enter كأنها أزرار جهاز التحكم، أو اضغط بالفأرة. المواقيت محسوبة لمدينتك المختارة الآن، أما أرقام الطقس فمثال.',
       ],
       en: [
-        'Afnon replaces the stock launcher on an Android TV with one quiet screen. The next prayer and a live countdown sit inside a mihrab arch, the day’s six times run across the top, your favourite apps sit below, and the call to prayer comes to the TV by itself.',
+        'Afnon replaces the stock launcher on an Android TV with one quiet screen. The next prayer and its live countdown sit in an Andalusian window on the sky of the hour, the clock, weather and radio have their own cards, then come the day’s six times and the apps you use most, and the call to prayer comes to the TV by itself.',
         'Times are calculated on the TV, fully offline, for 192 cities in 43 countries, with your choice of calculation method, Asr school and Hijri date offset.',
-        'This is a live preview of the screen: use the arrow keys and Enter like the remote, or click. The times are calculated for your chosen city right now.',
+        'This is a live preview of the screen: use the arrow keys and Enter like the remote, or click. The times are calculated for your chosen city right now; the weather figures are an example.',
       ],
     },
   },
@@ -109,12 +109,25 @@ export const PAGES: Page[] = [
     },
   },
   {
+    slug: 'eid', screen: 'home', mode: 'eid',
+    nav: { ar: 'العيد', en: 'Eid' },
+    title: { ar: 'الأعياد والمناسبات الإسلامية على التلفاز · أفنون', en: 'Eid and the Islamic occasions on your TV · Afnon' },
+    description: {
+      ar: 'تتزيّن الشاشة الرئيسية في رمضان والعشر الأواخر والعيدين ورأس السنة الهجرية والمولد، مع تهنئة تملأ الشاشة في أول رمضان والعيدين.',
+      en: 'Home dresses up for Ramadan and its last ten nights, the two Eids, the Hijri new year and the Mawlid, with a full-screen greeting to open Ramadan and each Eid.',
+    },
+    body: {
+      ar: ['لكل مناسبة ألوانها ومشهدها خلف النافذة، من مغرب ليلتها وبحسب تعديل التاريخ الهجري عندك. وفي عرفة وعاشوراء سطر هادئ يذكّر بالصيام. ويمكن إيقافها، أو إيقاف المولد وحده، من الإعدادات.'],
+      en: ['Each occasion has its own colours and its own view through the window, from the Maghrib before and by your Hijri date adjustment. Arafah and Ashura get one quiet line about the fast. Settings turns them off, or only the Mawlid.'],
+    },
+  },
+  {
     slug: 'apps', screen: 'apps',
     nav: { ar: 'كل التطبيقات', en: 'All apps' },
     title: { ar: 'كل التطبيقات · أفنون', en: 'All apps · Afnon' },
     description: {
-      ar: 'كل التطبيقات المثبتة على التلفاز في شبكة واحدة، مع الصلاة القادمة في الأعلى. اضغط OK مطولًا لوضع تطبيق في المفضلة.',
-      en: 'Every app on the TV in one grid, with the next prayer at the top. Hold OK to put an app in favourites.',
+      ar: 'كل التطبيقات المثبتة على التلفاز في شبكة واحدة تبدأ بأكثرها استخدامًا، مع الصلاة القادمة في الأعلى. اضغط OK مطولًا لإلغاء تثبيت تطبيق.',
+      en: 'Every app on the TV in one grid, the most used first, with the next prayer at the top. Hold OK to uninstall an app.',
     },
     body: {
       ar: ['المعاينة تعرض أسماء تطبيقات للتوضيح؛ على التلفاز تظهر تطبيقاتك أنت.'],

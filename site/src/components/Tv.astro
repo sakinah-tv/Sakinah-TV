@@ -1,25 +1,17 @@
 ---
-// The 1920×1080 TV stage with the star lattice ground (Ui.starLattice), scaled into a 16:9 frame by the inline script below
+// The 1920×1080 TV stage, on lapis or in the hour's colours (Backdrop, painted by scripts/backdrop.ts), scaled into a 16:9 frame by the inline script below
 // (inline so the TV still fits when a cached page outlives its script bundle after a deploy).
-interface Props { mode?: string; screen: string; ground?: 'lattice' | 'black' }
-const { mode, screen, ground = 'lattice' } = Astro.props;
+import type { Ctx } from '../lib/ctx';
+import { hasSky, skyAt, skyVars } from '../lib/sky';
+
+interface Props { ctx: Ctx; screen: string; ground?: 'lapis' | 'black' }
+const { ctx, screen, ground = 'lapis' } = Astro.props;
+const sky = hasSky(screen) ? skyAt(ctx) : null;
 ---
 <div class="tv-frame">
-  <div class="tv" data-mode={mode} data-screen={screen} data-ground={ground}>
-    {ground === 'lattice' && (
-      <svg class="lattice" aria-hidden="true" width="1920" height="1080">
-        <defs>
-          <pattern id="star8" width="96" height="96" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="var(--color-pattern-line)" stroke-width="1.5">
-              <rect x="28" y="28" width="40" height="40" />
-              <rect x="28" y="28" width="40" height="40" transform="rotate(45 48 48)" />
-              <path d="M0 48h20M76 48h20M48 0v20M48 76v20" />
-            </g>
-          </pattern>
-        </defs>
-        <rect width="1920" height="1080" fill="url(#star8)" />
-      </svg>
-    )}
+  <div class="tv" data-mode={ctx.mode} data-screen={screen} data-ground={ground}
+    {...(sky ? { 'data-sky': '', style: skyVars(sky) } : {})} {...(sky?.occasion ? { 'data-festive': '' } : {})}>
+    {sky && <canvas data-backdrop width="1920" height="1080" aria-hidden="true"></canvas>}
     <slot />
   </div>
 </div>
@@ -40,6 +32,8 @@ const { mode, screen, ground = 'lattice' } = Astro.props;
 </script>
 
 <style>
-  .lattice { position: absolute; inset: 0; pointer-events: none; }
+  .tv[data-sky] { background: var(--sky-page); }
+  [data-backdrop] { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s; }
+  .tv[data-painted] [data-backdrop] { opacity: 1; }
   .tv[data-ground='black'] { background: var(--color-screensaver-ground); }
 </style>

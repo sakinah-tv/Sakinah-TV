@@ -14,7 +14,7 @@ export function loadBells(): boolean[] {
   try {
     if (typeof localStorage === 'undefined') return def;
     const saved = JSON.parse(localStorage.getItem(BELLS) ?? 'null');
-    return Array.isArray(saved) && saved.length === 6 ? saved.map(Boolean) : def;
+    return Array.isArray(saved) && saved.length === 6 ? saved.map((on, i) => Boolean(on) && i !== SUNRISE) : def;
   } catch { return def; }
 }
 export function saveBells(b: boolean[]) {
@@ -74,7 +74,7 @@ export function prayerDayModel(c: Ctx): Model {
     html['n' + i] = names[i];
     html['s' + i] = state === 'now' ? t.s('rowNow') : state === 'past' ? t.passed(i === SUNRISE) : t.in(duration(secondsUntil(time, now), false));
     html['t' + i] = clock(t, time, h24, 0.55);
-    attr['r' + i] = { 'data-state': state, 'data-bell': String(bells[i]), 'aria-label': `${names[i]} · ${t.bell(bells[i])}` };
+    attr['r' + i] = { 'data-state': state, 'data-bell': String(bells[i]), 'aria-label': i === SUNRISE ? names[i] : `${names[i]} · ${t.bell(bells[i])}` };
   });
 
   if (facing < 0) {

@@ -2,6 +2,7 @@
 // the page's [data-k] (innerHTML) and [data-a] (attributes) elements.
 import { DEFAULT_PREFS, type Prefs } from '../lib/data';
 import { makeCtx, type Ctx, type Model } from '../lib/ctx';
+import { paint } from './backdrop';
 import { shiftFor } from '../lib/prayer';
 import type { Lang } from '../lib/text';
 
@@ -47,6 +48,7 @@ export function live(model: (c: Ctx) => Model, onTick?: (c: Ctx) => void) {
     // Arabic with Western digits: the big numbers in Marcellus (Screen.marcellusDigits).
     stage.toggleAttribute('data-latin-digits', c.t.ar && !c.t.eastern);
     bind(stage, model(c));
+    paint(stage, c);
     onTick?.(c);
   };
   render();

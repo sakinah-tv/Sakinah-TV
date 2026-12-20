@@ -1,10 +1,10 @@
 ---
-// All apps (AllAppsActivity): back, title and count, the next-prayer chip, a 5-column grid of apps with the
-// favourites starred, the info bar (focused app and key hints), and the hold-OK menu to arrange favourites.
+// All apps (AllAppsActivity): back, title and count, the next-prayer chip, a 5-column grid of apps, the
+// most used first, the info bar (focused app and key hints), and the hold-OK menu to uninstall one.
 import Icon from '../components/Icon.astro';
 import type { Ctx } from '../lib/ctx';
 import { href } from '../lib/site';
-import { APPS, FAVS, appsModel, favNote } from './apps';
+import { APPS, appsModel } from './apps';
 
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
@@ -12,13 +12,11 @@ const { t, lang } = ctx;
 const m = appsModel(ctx);
 const COLS = 5, GAP = 32, TILE_H = 168, TOP = 200;
 const W = (1728 - (COLS - 1) * GAP) / COLS;
-const apps = APPS.map((a, i) => ({ name: a[lang], icon: a.icon, fav: i < FAVS ? i + 1 : 0 }));
-const favNames = apps.slice(0, FAVS).map((a) => a.name);
+const apps = APPS.map((a) => ({ name: a[lang], icon: a.icon, builtIn: !!a.builtIn }));
+const noteOf = (a: { builtIn: boolean }) => t.s(a.builtIn ? 'builtIn' : 'holdUninstall');
 const site = t.ar ? 'على التلفاز يفتح هذا' : 'On the TV this opens';
 const menuText = {
-  earlier: t.s('moveEarlier'), later: t.s('moveLater'), uninstall: t.s('uninstall'), cancel: t.s('cancel'),
-  instead: favNames.map((n) => t.s('putInPlaceOf', { app: n })),
-  done: t.ar ? 'على التلفاز يُحفظ هذا الترتيب' : 'On the TV this arranges your favourites',
+  uninstall: t.s('uninstall'), cancel: t.s('cancel'),
   removed: t.ar ? 'على التلفاز يطلب أندرويد تأكيد الحذف' : 'On the TV Android asks you to confirm the uninstall',
 };
 ---
@@ -36,13 +34,10 @@ const menuText = {
 </a>
 
 {apps.map((a, i) => (
-  <button class="ft tile" data-app={i} data-fav={a.fav} data-name={a.name} data-note={a.fav ? favNote(t, a.fav) : t.s('notFav')}
+  <button class="ft tile" data-app={i} data-built-in={String(a.builtIn)} data-name={a.name} data-note={noteOf(a)}
     {...(i === 0 ? { 'data-focus-start': '' } : {})} data-toast={`${site} ${a.name}`}
     style={`inset-inline-start:${96 + (i % COLS) * (W + GAP)}px;top:${TOP + Math.floor(i / COLS) * (TILE_H + GAP)}px;width:${W}px`}>
-    <span class="top">
-      <span class="mono"><Icon name={a.icon} size={32} /></span>
-      {a.fav ? <span class="star" aria-label={t.s('favourite')}><Icon name="star" size={26} /></span> : null}
-    </span>
+    <span class="mono"><Icon name={a.icon} size={32} /></span>
     <span class="label">{a.name}</span>
   </button>
 ))}
@@ -50,14 +45,14 @@ const menuText = {
 <div class="bar">
   <div class="who">
     <div class="who-name" data-info-name>{apps[0].name}</div>
-    <div class="who-note" data-info-note>{favNote(t, 1)}</div>
+    <div class="who-note" data-info-note>{noteOf(apps[0])}</div>
   </div>
   <div class="keys">
-    <span>{t.s('hintOpen')}</span><span>{t.s('hintHold')}</span><span>{t.s('hintBackHome')}</span>
+    <span>{t.s('hintOpen')}</span><span>{t.s('hintBackHome')}</span>
   </div>
 </div>
 
-<!-- Hold OK: arrange favourites (AllAppsActivity.openMenu). Items are filled in by the script. -->
+<!-- Hold OK: uninstall, for apps the viewer installed (AllAppsActivity.openMenu). Items are filled in by the script. -->
 <div class="menu" data-menu hidden data-text={JSON.stringify(menuText)}>
   <div class="menu-card">
     <div class="menu-title display-bold" data-menu-title></div>
@@ -69,6 +64,7 @@ const menuText = {
 
 <script>
   import { live } from '../scripts/live';
+  import { onHold } from '../scripts/hold';
   import { appsModel } from './apps';
 
   const stage = document.querySelector<HTMLElement>('.tv')!;
@@ -94,22 +90,15 @@ const menuText = {
       toastTimer = window.setTimeout(() => (toast.hidden = true), 2600);
     };
 
-    // The menu: for a favourite, move earlier/later; otherwise put it in place of one; then uninstall (on the TV
-    // only for apps the user installed) and cancel.
+    // The menu: uninstall and cancel.
     const menu = $('[data-menu]');
     const text = JSON.parse(menu.dataset.text!);
     let from: HTMLElement | null = null;
     const closeMenu = () => { menu.hidden = true; from?.focus({ preventScroll: true }); };
     const openMenu = (tile: HTMLElement) => {
       from = tile;
-      const fav = Number(tile.dataset.fav);
-      const items: string[] = [];
-      if (fav > 1) items.push(text.earlier);
-      if (fav && fav < 4) items.push(text.later);
-      if (!fav) items.push(...text.instead);
-      items.push(text.uninstall);
       $('[data-menu-title]').textContent = tile.dataset.name!;
-      $('[data-menu-items]').replaceChildren(...[...items, text.cancel].map((label, i, all) => {
+      $('[data-menu-items]').replaceChildren(...[text.uninstall, text.cancel].map((label: string, i, all) => {
         const b = document.createElement('button');
         b.className = 'ft row item';
         b.textContent = label;
@@ -122,7 +111,6 @@ const menuText = {
         b.addEventListener('click', () => {
           closeMenu();
           if (label === text.uninstall) say(text.removed);
-          else if (i < all.length - 1) say(text.done);
         });
         return b;
       }));
@@ -130,35 +118,8 @@ const menuText = {
       $<HTMLElement>('[data-menu-items] button').focus({ preventScroll: true });
     };
 
-    // OK opens (a toast here); holding OK (or a right-click / long press) opens the menu.
-    let holdTimer = 0;
-    let held = false;
-    stage.addEventListener('keydown', (e) => {
-      const tile = (e.target as HTMLElement).closest<HTMLElement>('.tile');
-      if (!tile || e.key !== 'Enter') return;
-      e.preventDefault();
-      if (e.repeat) return;
-      held = false;
-      holdTimer = window.setTimeout(() => { held = true; openMenu(tile); }, 600);
-    });
-    stage.addEventListener('keyup', (e) => {
-      const tile = (e.target as HTMLElement).closest<HTMLElement>('.tile');
-      if (e.key !== 'Enter' || !holdTimer) return;
-      clearTimeout(holdTimer);
-      holdTimer = 0;
-      if (tile && !held) say(tile.dataset.toast!);
-    });
-    stage.addEventListener('click', (e) => {
-      const tile = (e.target as HTMLElement).closest<HTMLElement>('.tile');
-      if (tile && e.detail > 0) say(tile.dataset.toast!);
-    });
-    stage.addEventListener('contextmenu', (e) => {
-      const tile = (e.target as HTMLElement).closest<HTMLElement>('.tile');
-      if (!tile) return;
-      e.preventDefault();
-      tile.focus({ preventScroll: true });
-      openMenu(tile);
-    });
+    // OK opens (a toast here); holding OK (or a right-click) opens the menu for an app that can be removed.
+    onHold(stage, '.tile', (tile) => say(tile.dataset.toast!), (tile) => { if (tile.dataset.builtIn !== 'true') openMenu(tile); });
   }
 </script>
 
@@ -172,12 +133,9 @@ const menuText = {
   .chip-time { font-size: 32px; color: var(--color-plaster-100); }
   .chip:focus .chip-time { color: inherit; }
 
-  .tile { height: 168px; padding: 22px 24px; flex-direction: column; justify-content: space-between; text-align: start; }
-  .top { display: flex; justify-content: space-between; align-items: flex-start; height: 56px; }
+  .tile { --rest-border: var(--sky-line); --rest-border-width: 1.5px; height: 168px; padding: 22px 24px; flex-direction: column; justify-content: space-between; text-align: start; }
   .mono { width: 56px; height: 56px; border-radius: 14px; background: var(--color-lapis-700); display: flex; align-items: center; justify-content: center; }
   .tile:focus .mono, :global(.tv:not(:focus-within)) .tile[data-focus-start] .mono { background: var(--color-lapis-900); color: var(--color-plaster-100); }
-  .star { color: var(--color-gold-400); line-height: 0; }
-  .tile:focus .star, :global(.tv:not(:focus-within)) .tile[data-focus-start] .star { color: var(--color-lapis-900); }
   .label { font-size: var(--font-size-body); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .bar { position: absolute; inset-inline-start: var(--space-safe-inline); top: 830px; width: 1728px; padding: 24px 32px; border-radius: var(--radius-tile); background: var(--color-lapis-800); display: flex; justify-content: space-between; align-items: center; }

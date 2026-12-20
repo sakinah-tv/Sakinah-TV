@@ -1,92 +1,129 @@
 ---
-// Home (MainActivity): arch, clock and dates, Radio / Wi-Fi / Inputs / Settings, prayer cells, favourites, more apps,
-// key hints, plus the reminder card (Reminders) and the Quran Radio card.
-import Arch from '../components/Arch.astro';
+// Home (MainActivity): a bento grid of cards under one dome. The next prayer in a window on the sky; the clock with Wi-Fi, Inputs, night
+// mode and Settings; the weather (an example here); the radio; the day's six times; the most used apps, then All apps;
+// key hints. Plus the reminder card (Reminders) and the radio's panel.
 import Icon from '../components/Icon.astro';
 import type { Ctx } from '../lib/ctx';
-import { stationOf, STATIONS } from '../lib/data';
+import { stationOf } from '../lib/data';
+import { ARCH, WIN } from '../lib/scene';
 import { href } from '../lib/site';
+import { APPS } from './apps';
 import { homeModel } from './home';
 
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 const { t, lang } = ctx;
 const m = homeModel(ctx);
-const ar = t.ar;
 const hints = (...h: string[]) => JSON.stringify(h);
 const station = stationOf(ctx.prefs);
 const cardHidden = ctx.mode !== 'reminder';
 
-// Example apps: on the TV these are your own.
-const favs: { label: string; icon: 'tv' | 'film' | 'book' | 'globe' }[] = [
-  { label: ar ? 'يوتيوب' : 'YouTube', icon: 'tv' },
-  { label: ar ? 'شاهد' : 'Shahid', icon: 'film' },
-  { label: ar ? 'القرآن الكريم' : 'Quran', icon: 'book' },
-  { label: ar ? 'المتصفح' : 'Browser', icon: 'globe' },
-];
-const more = ar ? ['يوتيوب ميوزك', 'متجر Play', 'مشغل الوسائط', 'مدير الملفات'] : ['YouTube Music', 'Play Store', 'Media Player', 'File Manager'];
-const allCount = 14;
-const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this opens' };
+// Example apps: on the TV these are your own, the most used first. Two rows of six, with All apps in the last place.
+const COLS = 6, APPS_ON_HOME = 2 * COLS - 1;
+const apps = APPS.slice(0, APPS_ON_HOME).map((a) => ({ name: a[lang], icon: a.icon }));
+const at = (i: number) =>
+  `inset-inline-start:calc(var(--space-safe-inline) + ${i % COLS} * (var(--layout-bento-app-width) + var(--layout-bento-gap)));` +
+  `top:calc(var(--layout-bento-apps-top) + ${Math.floor(i / COLS)} * (var(--layout-bento-app-height) + var(--layout-bento-gap)))`;
+const opens = t.ar ? 'على التلفاز يفتح هذا' : 'On the TV this opens';
+// The focus map (MainActivity.move). Left and Right are the screen's, so they swap in Arabic.
+const [toStart, toEnd] = t.ar ? ['data-nav-right', 'data-nav-left'] : ['data-nav-left', 'data-nav-right'];
+const appNav = (i: number) => ({
+  ...(i < COLS ? { 'data-nav-up': i < COLS / 2 ? '.day-btn' : '.radio' } : { 'data-nav-up': `.app[data-app="${i - COLS}"]` }),
+  ...(i + COLS <= apps.length ? { 'data-nav-down': `.app[data-app="${i + COLS}"]` } : {}),
+});
+const roundNav = { 'data-nav-down': '.radio' };
 ---
-<Arch ctx={ctx} infoTop={488} subSize={26} subGap={12} sub2Color="var(--color-gold-200)" sub2Gap={8} />
-<a class="ft arch-btn" href={href('prayer-day', lang) + '#tv'} {...(cardHidden ? { 'data-focus-start': '' } : {})} data-hints={hints(t.hintOk(t.s('today')), t.s('hintApps'))}>
-  <Icon name="compass" /> <span>{t.s('today')}</span>
-</a>
+<div class="next">
+  <canvas data-window width={WIN.w} height={WIN.h} aria-hidden="true"></canvas>
+  <svg class="arch" data-a="arch" data-state={m.attr!.arch['data-state']} aria-hidden="true" width={WIN.w} height={WIN.h} viewBox={`0 0 ${WIN.w} ${WIN.h}`}>
+    <path class="carved" d={ARCH} /><path class="outer" d={ARCH} />
+  </svg>
+  <div class="info">
+    <div class="label" data-k="archLabel" set:html={m.html.archLabel} />
+    <div class="name display-bold" data-k="archName" set:html={m.html.archName} />
+    <div class="count display numbers num" dir="ltr" data-k="archCount" set:html={m.html.archCount} />
+    <div class="subs"><span data-k="archSub" set:html={m.html.archSub} /><span class="sub2" data-k="archSub2" set:html={m.html.archSub2} /></div>
+    <a class="ft day-btn" href={href('prayer-day', lang) + '#tv'} {...(cardHidden ? { 'data-focus-start': '' } : {})}
+      {...{ [toEnd]: '.radio', [toStart]: '.day-btn' }} data-nav-up=".day-btn" data-nav-down='.app[data-app="0"]' data-hints={hints(t.hintOk(t.s('today')), t.s('hintApps'))}>
+      <Icon name="compass" /> <span>{t.s('today')}</span>
+    </a>
+  </div>
+</div>
 
-<div class="when">
+<div class="panel when">
   <div class="clock display numbers num" data-k="clock" set:html={m.html.clock} />
-  <div class="hdate" data-k="hdate" set:html={m.html.hdate} />
-  <div class="gdate" data-k="gdate" set:html={m.html.gdate} />
+  <div class="dates"><span data-k="hdate" set:html={m.html.hdate} /><span class="gdate" data-k="gdate" set:html={m.html.gdate} /></div>
 </div>
-
-<div class="pills">
-  <button class="ft pill radio-pill" data-open-radio data-hints={hints(t.hintOk(t.station(station)))}>
-    <span class="radio-off"><Icon name="radio" stroke={2} /></span>
-    <span class="bars mini" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="radio-label">{t.s('radio')}</span>
-  </button>
-  <button class="ft pill" data-toast={t.s('network')} data-hints={hints(t.hintOk(t.s('network')))}>
-    <Icon name="wifi" stroke={2} /> <span dir="ltr">Wi-Fi</span>
-  </button>
-</div>
-<button class="ft gear inputs" data-toast={`${W.site} ${t.s('inputs')}`} aria-label={t.s('inputs')} data-hints={hints(t.hintOk(t.s('inputs')))}>
+<button class="ft round" style="--place:3" {...roundNav} {...{ [toStart]: '.day-btn' }} data-toast={t.s('network')} aria-label={t.s('network')} data-hints={hints(t.hintOk(t.s('network')))}>
+  <Icon name="wifi" size={34} stroke={2} />
+</button>
+<button class="ft round" style="--place:2" {...roundNav} data-toast={`${opens} ${t.s('inputs')}`} aria-label={t.s('inputs')} data-hints={hints(t.hintOk(t.s('inputs')))}>
   <Icon name="input" size={34} />
 </button>
-<!-- Night mode, beside Settings: a full moon with a star while it is off, a sun while it is on. -->
-<button class="ft gear night-btn" data-night-toggle aria-label={t.s('nightOn')} data-hints={hints(t.hintOk(t.s('nightOn')))}>
+<!-- Night mode: a full moon with a star while it is off, a sun while it is on. -->
+<button class="ft round night-btn" style="--place:1" {...roundNav} data-night-toggle aria-label={t.s('nightOn')} data-hints={hints(t.hintOk(t.s('nightOn')))}>
   <span class="when-day"><Icon name="night" size={34} /></span>
   <span class="when-night"><Icon name="day" size={34} /></span>
 </button>
-<a class="ft gear" href={href('settings', lang) + '#tv'} aria-label={t.s('settings')} data-hints={hints(t.hintOk(t.s('settings')))}>
+<a class="ft round settings-btn" style="--place:0" {...roundNav} href={href('settings', lang) + '#tv'} aria-label={t.s('settings')} data-hints={hints(t.hintOk(t.s('settings')))}>
   <Icon name="gear" size={34} />
 </a>
 
+<!-- The weather: example figures, since this page asks no weather service. Information only, never focused. -->
+<div class="panel sky" data-a="sky" data-on={m.attr!.sky['data-on']} data-day={m.attr!.sky['data-day']}>
+  <div class="sky-top">
+    <span class="sky-day"><Icon name="cloudSun" size={64} stroke={1.6} /></span>
+    <span class="sky-night"><Icon name="cloudMoon" size={64} stroke={1.6} /></span>
+    <span class="sky-temp display numbers" data-k="skyTemp" set:html={m.html.skyTemp} />
+    <span class="sky-city" data-k="skyCity" set:html={m.html.skyCity} />
+  </div>
+  <div class="sky-line">
+    <span class="sky-words" data-k="skyWords" set:html={m.html.skyWords} />
+    <span class="sky-range" data-k="skyHigh" set:html={m.html.skyHigh} />
+    <span class="sky-range" data-k="skyLow" set:html={m.html.skyLow} />
+  </div>
+</div>
+
+<!-- The radio: OK plays and stops it, holding OK (or a right-click) opens its panel. -->
+<button class="ft radio" data-open-radio {...{ [toStart]: '.day-btn', [toEnd]: '.radio' }} data-nav-up=".settings-btn" data-nav-down='.app[data-app="5"]'
+  data-hints={hints(t.hintOk(t.s('radioPlay')), t.s('hintRadioMore'))}>
+  <span class="radio-top">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="radio-words"><span class="radio-name" data-radio-name>{t.station(station)}</span><span class="radio-where" data-radio-where>{t.stationWhere(station)}</span></span>
+  </span>
+  <span class="radio-line">
+    <span class="radio-off"><Icon name="play" size={32} stroke={2} /></span>
+    <span class="radio-stop"><Icon name="stop" size={32} stroke={2} /></span>
+    <span class="radio-label">{t.s('radioPlay')}</span>
+  </span>
+</button>
+
 <div class="cells" data-k="cells" set:html={m.html.cells} />
 
-<div class="label fav-label caps">{t.s('fav')}</div>
-{favs.map((f, i) => (
-  <button class="ft fav" style={`inset-inline-start:calc(var(--layout-courtyard-inset-inline-start) + ${i} * (var(--layout-tile-favourite-width) + var(--layout-gap-favourites)))`}
-    data-nav-up=".radio-pill" data-toast={`${W.site} ${f.label}`} data-hints={hints(t.hintOk(t.s('open', { app: f.label })), t.s('hintMore'))}>
-    <Icon name={f.icon} size={44} />
-    <span>{f.label}</span>
+{apps.map((a, i) => (
+  <button class="ft app" data-app={i} style={at(i)} {...appNav(i)} data-toast={`${opens} ${a.name}`} data-hints={hints(t.hintOk(t.s('open', { app: a.name })))}>
+    <Icon name={a.icon} size={48} />
+    <span class="app-name">{a.name}</span>
   </button>
 ))}
-
-<div class="label more-label caps">{t.s('more')}</div>
-{[...more, t.s('settings')].map((label, i) => {
-  const style = `inset-inline-start:calc(var(--layout-courtyard-inset-inline-start) + ${i} * ((var(--layout-courtyard-width) - 5 * var(--layout-gap-more)) / 6 + var(--layout-gap-more)))`;
-  const h = hints(t.hintOk(t.s('open', { app: label })), t.s('hintFavs'));
-  return label === t.s('settings')
-    ? <a class="ft more" style={style} href={href('settings', lang) + '#tv'} data-hints={h}>{label}</a>
-    : <button class="ft more" style={style} data-toast={`${W.site} ${label}`} data-hints={h}>{label}</button>;
-})}
-<a class="ft more all" href={href('apps', lang) + '#tv'} style="inset-inline-start:calc(var(--layout-courtyard-inset-inline-start) + 5 * ((var(--layout-courtyard-width) - 5 * var(--layout-gap-more)) / 6 + var(--layout-gap-more)))"
-  data-hints={hints(t.hintOk(t.s('allTitle')), t.s('hintFavs'))}>{t.all(allCount)}</a>
+<a class="ft app all" data-app={apps.length} href={href('apps', lang) + '#tv'} style={at(apps.length)} {...appNav(apps.length)}
+  data-hints={hints(t.hintOk(t.s('allTitle')))}>{t.all(APPS.length)}</a>
 
 <div class="hints" data-hints-out></div>
 
+<!-- The greeting that opens Ramadan and the two Eids (Greeting): shown by the script, closed by any button. -->
+<div class="greeting" data-greeting hidden tabindex="-1" role="dialog" aria-label={t.ar ? 'تهنئة' : 'Greeting'}>
+  <canvas width="1920" height="1080" aria-hidden="true"></canvas>
+  <div class="g-words">
+    <div class="g-wish display-bold" data-g-wish></div>
+    <div class="g-prayer" data-g-prayer></div>
+    <div class="g-date" data-g-date></div>
+  </div>
+  <div class="g-hint">{t.s('greetingHint')}</div>
+</div>
+
 <!-- The reminder before a prayer (MainActivity.showReminder). -->
-<div class="card on-light" data-card data-a="card" data-for={m.attr!.card['data-for']} hidden={cardHidden} role="alertdialog" aria-label={t.s('apLabel')}
+<div class="card on-light" data-modal data-card data-a="card" data-for={m.attr!.card['data-for']} hidden={cardHidden} role="alertdialog" aria-label={t.s('apLabel')}
   data-hints={hints(t.hintOk(t.s('apOk')), t.s('hintBackHome').replace(t.s('home'), t.s('dismiss')))}>
   <div class="card-label caps"><Icon name="clock" size={26} stroke={2} /> {t.s('apLabel')}</div>
   <div class="card-title display-bold" data-k="cardTitle" set:html={m.html.cardTitle} />
@@ -97,8 +134,8 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
   </div>
 </div>
 
-<!-- Quran Radio card (MainActivity.openRadio): the real stream plays here too. -->
-<div class="radio-card" data-radio-card hidden data-hints={hints(t.hintOk(t.s('radioPlay')), t.s('hintClose'))}>
+<!-- The radio's panel (MainActivity.showRadioCard): the real stream plays here too. -->
+<div class="radio-card" data-modal data-radio-card hidden data-hints={hints(t.hintOk(t.s('radioPlay')), t.s('hintClose'))}>
   <div class="rc-head">
     <div>
       <div class="rc-label caps">{t.s('radio')}</div>
@@ -110,7 +147,7 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
   <div class="rc-buttons">
     <!-- Play/Stop, Station, Screen off from the start side, each icon then label. -->
     <button class="ft rc-btn play" data-radio-toggle data-hints={hints(t.hintOk(t.s('radioPlay')), t.s('hintClose'))}>
-      <Icon name="play" size={26} /> <span data-radio-play-label>{t.s('radioPlay')}</span>
+      <span class="radio-off"><Icon name="play" size={26} /></span><span class="radio-stop"><Icon name="stop" size={26} /></span> <span data-radio-play-label>{t.s('radioPlay')}</span>
     </button>
     <button class="ft rc-btn" data-station data-hints={hints(t.hintOk(t.s('stationRow')), t.s('hintClose'))}>
       <Icon name="radio" size={26} stroke={2} /> <span>{t.s('stationRow')}</span>
@@ -136,7 +173,10 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
 
 <script>
   import { live, loadPrefs } from '../scripts/live';
+  import { onHold } from '../scripts/hold';
   import { homeModel } from './home';
+  import { greeting } from '../lib/scene';
+  import { skyAt } from '../lib/sky';
   import { stationOf } from '../lib/data';
   import { makeText, type Lang } from '../lib/text';
   import { chooserHtml, stationChoice, stationsOf } from './settings';
@@ -147,6 +187,8 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
     const card = $('[data-card]');
     const forced = stage.dataset.mode === 'reminder';
     let dismissedFor = '';
+    const greet = $('[data-greeting]');
+    let greeted = false;
     let prefs = loadPrefs();
     const t = makeText(document.documentElement.lang as Lang, prefs.digits === 'auto' ? document.documentElement.lang === 'ar' : prefs.digits === 'eastern');
 
@@ -154,8 +196,8 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
       if (card.hidden === !show) return;
       card.hidden = !show;
       // The card takes the default focus while it shows, as on the TV.
-      $(show ? '.arch-btn' : '[data-card-ok]').removeAttribute('data-focus-start');
-      $(show ? '[data-card-ok]' : '.arch-btn').setAttribute('data-focus-start', '');
+      $(show ? '.day-btn' : '[data-card-ok]').removeAttribute('data-focus-start');
+      $(show ? '[data-card-ok]' : '.day-btn').setAttribute('data-focus-start', '');
       if (show && stage.contains(document.activeElement)) $('[data-card-ok]').focus({ preventScroll: true });
     };
     const update = live(homeModel, (c) => {
@@ -163,11 +205,34 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
       const remind = c.prefs.remind * 60;
       const due = (forced || (remind > 0 && left > 0 && left <= remind)) && card.dataset.for !== dismissedFor;
       showCard(due);
+      // Ramadan and the Eids open with a greeting, once each in this browser; on its own page (mode eid), every time.
+      const sky = skyAt(c), o = sky.occasion;
+      if (!greet.hidden || due || greeted || !(o === 'ramadan' || o?.startsWith('eid'))) return;
+      const key = `${o}/${c.day.hijri.year}`;
+      greeted = true;
+      if (stage.dataset.mode ? stage.dataset.mode !== 'eid' : localStorage.getItem('afnon-greeted') === key) return;
+      if (!stage.dataset.mode) localStorage.setItem('afnon-greeted', key);
+      greeting(greet.querySelector('canvas')!.getContext('2d')!, sky);
+      $('[data-g-wish]').textContent = t.greeting(o);
+      $('[data-g-wish]').dataset.long = String(o === 'ramadan');
+      $('[data-g-prayer]').textContent = t.greetingPrayer(o);
+      $('[data-g-date]').textContent = t.d(`${c.day.hijri.day} ${t.list('hijriMonths')[c.day.hijri.month]} ${c.day.hijri.year}${t.s('hijriSuffix')}`);
+      greet.hidden = false;
     });
+    const closeGreeting = () => { greet.hidden = true; $('.day-btn').focus({ preventScroll: true }); };
+    greet.addEventListener('click', closeGreeting);
+    // Any button, from anywhere on the page but its own links: before tv.ts moves focus with it.
+    window.addEventListener('keydown', (e) => {
+      const from = document.activeElement;
+      if (greet.hidden || e.key === 'Tab' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (from && from !== document.body && !stage.contains(from))) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeGreeting();
+    }, true);
     $('[data-card-ok]').addEventListener('click', () => {
       dismissedFor = card.dataset.for ?? '';
       showCard(false);
-      $('.arch-btn').focus({ preventScroll: true });
+      $('.day-btn').focus({ preventScroll: true });
     });
 
     // Toasts stand in for launching apps.
@@ -191,29 +256,39 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
       stage.classList.toggle('radio-on', on);
       $('[data-station-where]').textContent = t.stationWhere(st) + t.sep() + t.radioStatus(on);
       $('[data-radio-play-label]').textContent = on ? t.s('radioStop') : t.s('radioPlay');
-      $('.radio-label').textContent = on ? t.radioStatus(true) : t.s('radio');
+      $('.radio-label').textContent = on ? t.radioStatus(true) : t.s('radioPlay');
+      const tile = $('[data-open-radio]');
+      tile.dataset.hints = JSON.stringify([t.hintOk(on ? t.s('radioStop') : t.s('radioPlay')), t.s('hintRadioMore')]);
+      const play = $('[data-radio-toggle]');
+      play.dataset.hints = JSON.stringify([t.hintOk(on ? t.s('radioStop') : t.s('radioPlay')), t.s('hintClose')]);
+      const focused = document.activeElement;
+      if (focused === tile || focused === play) focused.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
     };
     audio.addEventListener('playing', status);
     audio.addEventListener('pause', status);
     const showStation = () => {
       $('[data-station-name]').textContent = t.station(st);
       $('[data-screen-off-note]').innerHTML = `${t.station(st)}<br>${t.screenOffNote()}`;
-      $('[data-open-radio]').dataset.hints = JSON.stringify([t.hintOk(t.station(st))]);
+      $('[data-radio-name]').textContent = t.station(st);
+      $('[data-radio-where]').textContent = t.stationWhere(st);
       status();
     };
     showStation();
-    $('[data-open-radio]').addEventListener('click', () => {
+    const toggleRadio = () => {
+      if (audio.paused) { audio.src = st.url; audio.play().catch(() => status()); }
+      else { audio.pause(); audio.removeAttribute('src'); audio.load(); }
+    };
+    const openPanel = () => {
       rc.hidden = false;
       $('[data-radio-toggle]').focus({ preventScroll: true });
-    });
+    };
     $('[data-radio-close]').addEventListener('click', () => {
       rc.hidden = true;
       $('[data-open-radio]').focus({ preventScroll: true });
     });
-    $('[data-radio-toggle]').addEventListener('click', () => {
-      if (audio.paused) { audio.src = st.url; audio.play().catch(() => status()); }
-      else { audio.pause(); audio.removeAttribute('src'); audio.load(); }
-    });
+    $('[data-radio-toggle]').addEventListener('click', toggleRadio);
+    // The card: OK on release plays or stops; held for 600 ms it opens the panel instead.
+    onHold(stage, '[data-open-radio]', toggleRadio, openPanel);
     const off = $('[data-screen-off-view]');
     $('[data-screen-off]').addEventListener('click', () => {
       if (audio.paused) { audio.src = st.url; audio.play().catch(() => status()); }
@@ -306,49 +381,104 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
 </script>
 
 <style>
-  .arch-btn {
-    inset-inline-start: 176px; top: 904px; width: 440px; height: var(--layout-button-height);
-    border-radius: calc(var(--layout-button-height) / 2); align-items: center; justify-content: center; gap: 14px;
-    --rest-fill: transparent; --rest-border: var(--color-gold-400-60); --rest-border-width: 2px;
-  }
-  .when { position: absolute; inset-inline-start: var(--layout-courtyard-inset-inline-start); top: 56px; display: flex; flex-direction: column; gap: 6px; }
-  .clock { font-size: var(--font-size-display-l); line-height: var(--font-line-height-display); }
-  /* The Hijri date (with the city) first, then the Gregorian, smaller and in mist. */
-  .hdate { font-size: var(--font-size-body); margin-top: 4px; }
-  .gdate { font-size: 24px; color: var(--color-mist-400); margin-top: 14px; }
+  /* The cards' grounds are on the backdrop; until it is painted, a plain one. */
+  .panel { position: absolute; border-radius: var(--radius-panel); }
+  :global(.tv:not([data-painted])) :is(.panel, .app, .radio) { background: var(--sky-past); }
 
-  /* Radio and Wi-Fi end 20px before Inputs, then the night button and Settings, 20px apart. */
-  .pills { position: absolute; top: 56px; inset-inline-end: calc(1920px - var(--layout-courtyard-inset-inline-start) - var(--layout-courtyard-width) + 3 * (72px + 20px)); display: flex; gap: 20px; }
-  .pill { position: relative; height: 72px; padding: 0 28px; border-radius: 36px; align-items: center; gap: 14px; font-size: 24px; --rest-border: var(--color-line-soft); --rest-border-width: var(--border-chip-width); }
-  .gear { inset-inline-start: calc(var(--layout-courtyard-inset-inline-start) + var(--layout-courtyard-width) - 72px); top: 56px; width: 72px; height: 72px; border-radius: 36px; align-items: center; justify-content: center; --rest-border: var(--color-line-soft); --rest-border-width: var(--border-chip-width); }
-  .night-btn { inset-inline-start: calc(var(--layout-courtyard-inset-inline-start) + var(--layout-courtyard-width) - 2 * 72px - 20px); }
+  .next { position: absolute; inset-inline-start: var(--space-safe-inline); top: var(--space-safe-block); width: var(--layout-bento-half-width); height: calc(2 * var(--layout-bento-row-height) + var(--layout-bento-gap)); }
+  .next canvas, .arch { position: absolute; inset: 0; }
+  .arch { overflow: hidden; }
+  .arch path { fill: none; }
+  .carved { stroke: rgba(5, 6, 15, 0.45); stroke-width: 7; transform: translateY(2px); }
+  .outer { stroke: var(--sky-arch); stroke-width: 2.6; transition: stroke var(--motion-focus); }
+  /* Focused while the day's button has focus (or is the default focus on arrival); approaching wins. */
+  :global(.tv:has(.day-btn:focus)) .outer,
+  :global(.tv:has(.day-btn[data-focus-start]):not(:focus-within)) .outer { stroke: var(--border-arch-focused-color); stroke-width: 4; }
+  .arch[data-state='approaching'] .outer { stroke: var(--border-arch-approaching-color) !important; stroke-width: var(--border-arch-approaching-width) !important; }
+  .info { position: absolute; inset-inline: 0; top: 62px; display: flex; flex-direction: column; align-items: center; text-align: center; white-space: nowrap; }
+  .label { font-size: var(--font-size-caption); line-height: 1.25; letter-spacing: var(--caps); }
+  .name { font-size: 54px; line-height: 1.12; color: var(--color-gold-200); }
+  :global([dir='rtl']) .name { font-size: 50px; line-height: 1.25; }
+  /* An occasion's greeting takes the place of "Next prayer": a little larger, in gold, never spaced out. */
+  :global(.tv[data-festive]) .info { top: 56px; }
+  :global(.tv[data-festive]) .label { font-size: 24px; font-weight: 500; letter-spacing: 0; color: var(--color-gold-200); }
+  :global(.tv[data-festive]) .name { color: var(--color-plaster-100); }
+  .count { font-size: 104px; line-height: 1; }
+  .subs { margin-top: 4px; display: flex; gap: 24px; font-size: 24px; line-height: 1.3; }
+  .sub2 { color: var(--color-gold-200); }
+  .sub2:empty { display: none; }
+  .day-btn { position: relative; margin-top: 16px; width: 380px; height: 68px; border-radius: 34px; align-items: center; justify-content: center; gap: 14px; font-size: var(--font-size-body); --rest-fill: var(--sky-button); --rest-border: var(--color-gold-400-60); --rest-border-width: 2px; }
+
+  .when { inset-inline-start: var(--layout-bento-end-half); top: var(--space-safe-block); width: var(--layout-bento-half-width); height: var(--layout-bento-row-height); padding: 0 32px; display: flex; flex-direction: column; justify-content: center; }
+  .clock { font-size: var(--font-size-display-l); line-height: 1; }
+  .dates { margin-top: 10px; display: flex; gap: 24px; font-size: var(--font-size-label); }
+  .gdate { color: var(--color-mist-400); }
+  :global(.tv[data-festive]) .dates span:first-child { color: var(--color-gold-200); }
+  /* From the end side: Settings, night mode, Inputs and Wi-Fi, 16px apart. */
+  .round { inset-inline-end: calc(var(--space-safe-inline) + 28px + var(--place) * (72px + 16px)); top: calc(var(--space-safe-block) + 28px); width: 72px; height: 72px; border-radius: 36px; align-items: center; justify-content: center; --rest-fill: var(--sky-round); --rest-border: var(--sky-line); --rest-border-width: 1.5px; }
   .night-btn span { display: contents; }
   .night-btn .when-night, :global(.tv[data-night]) .night-btn .when-day { display: none; }
   :global(.tv[data-night]) .night-btn .when-night { display: contents; }
-  .gear.inputs { inset-inline-start: calc(var(--layout-courtyard-inset-inline-start) + var(--layout-courtyard-width) - 3 * 72px - 2 * 20px); }
-  .radio-pill .bars { display: none; }
-  :global(.tv.radio-on) .radio-pill .bars { display: inline-flex; }
-  :global(.tv.radio-on) .radio-pill .radio-off { display: none; }
-  :global(.tv.radio-on) .radio-pill:not(:focus) { --rest-border: var(--color-gold-400); }
 
-  .cells { position: absolute; inset-inline-start: var(--layout-courtyard-inset-inline-start); top: 290px; width: var(--layout-courtyard-width); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--layout-gap-prayer-cells); }
-  .cells :global(.cell) { height: var(--layout-prayer-cell-height); border-radius: var(--radius-cell); padding: 16px 20px; display: flex; flex-direction: column; background: var(--color-lapis-800); }
-  .cells :global(.tag) { flex: 1; font-size: var(--font-size-caption); }
-  .cells :global(.name) { font-size: var(--font-size-body); line-height: 1.1; }
-  .cells :global(.time) { font-size: 34px; line-height: 1.1; white-space: nowrap; }
-  :global(:lang(en)) .cells :global(.time) { font-size: 30px; }
-  .cells :global(.cell[data-state='now']) { background: var(--color-current-fill); color: var(--color-current-text); }
-  .cells :global(.cell[data-state='next']) { background: transparent; color: var(--color-gold-400); box-shadow: inset 0 0 0 var(--border-next-prayer-width) var(--border-next-prayer-color); }
-  .cells :global(.cell[data-state='past']) { background: var(--color-lapis-800-60); color: var(--color-mist-400); }
+  .sky { inset-inline-start: var(--layout-bento-end-half); top: calc(var(--space-safe-block) + var(--layout-bento-row-height) + var(--layout-bento-gap)); width: var(--layout-bento-quarter-width); height: var(--layout-bento-row-height); padding: 0 28px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .sky[data-on='false'] { display: none; }
+  .sky-top { display: flex; align-items: center; }
+  .sky-day, .sky-night { color: var(--color-gold-400); line-height: 0; }
+  .sky[data-day='true'] .sky-night, .sky[data-day='false'] .sky-day { display: none; }
+  .sky-temp { margin-inline-start: 18px; font-size: var(--font-size-title-l); line-height: 1.1; }
+  .sky-city { flex: 1; min-width: 0; margin-inline-start: 16px; text-align: end; font-size: var(--font-size-label); color: var(--color-mist-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sky-line { display: flex; align-items: center; gap: 16px; font-size: var(--font-size-label); }
+  .sky-words { flex: 1; min-width: 0; font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sky-range { color: var(--color-mist-400); }
+
+  .radio { inset-inline-end: var(--space-safe-inline); top: calc(var(--space-safe-block) + var(--layout-bento-row-height) + var(--layout-bento-gap)); width: var(--layout-bento-quarter-width); height: var(--layout-bento-row-height); padding: 0 28px; border-radius: var(--radius-panel); flex-direction: column; justify-content: center; gap: 18px; text-align: start; --rest-fill: transparent; }
+  .sky[data-on='false'] ~ .radio { width: var(--layout-bento-half-width); }
+  .radio:focus { transform: scale(1.02); }
+  .radio-top, .radio-line { display: flex; align-items: center; width: 100%; }
+  .radio-words { min-width: 0; margin-inline-start: 20px; display: flex; flex-direction: column; }
+  .radio-name, .radio-where { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .radio-name { font-size: var(--font-size-body); font-weight: 500; }
+  .radio-where { font-size: var(--font-size-caption); color: var(--color-mist-400); }
+  .radio-line { gap: 12px; font-size: 24px; }
+  .radio-off, .radio-stop { line-height: 0; }
+  .radio :is(.radio-off, .radio-stop) { color: var(--color-gold-400); }
+  .radio-stop, :global(.tv.radio-on) .radio-off { display: none; }
+  :global(.tv.radio-on) .radio-stop { display: inline; }
+  :global(.tv.radio-on) .radio:not(:focus) { --rest-border: var(--color-gold-400-60); --rest-border-width: 2px; }
+  :global(.tv.radio-on) .radio:not(:focus) .radio-label { color: var(--color-gold-400); }
+  .radio:focus :is(.radio-where, .bars, .radio-off, .radio-stop) { color: inherit; }
+
+  .cells { position: absolute; inset-inline-start: var(--space-safe-inline); top: var(--layout-bento-times-top); width: calc(2 * var(--layout-bento-half-width) + var(--layout-bento-gap)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--layout-gap-prayer-cells); }
+  .cells :global(.cell) { height: var(--layout-bento-times-height); border-radius: var(--radius-cell); padding: 0 24px; display: flex; flex-direction: column; justify-content: center; background: var(--sky-cell); box-shadow: inset 0 0 0 1.5px var(--sky-line); }
+  .cells :global(.head) { display: flex; align-items: center; justify-content: space-between; }
+  .cells :global(.tag) { font-size: var(--font-size-caption); }
+  .cells :global(.name) { font-size: var(--font-size-body); line-height: 1.2; }
+  .cells :global(.time) { font-size: 38px; line-height: 1.2; white-space: nowrap; }
+  .cells :global(.cell[data-state='now']) { background: var(--color-current-fill); color: var(--color-current-text); box-shadow: none; }
+  .cells :global(.cell[data-state='next']) { color: var(--color-gold-400); box-shadow: inset 0 0 0 var(--border-next-prayer-width) var(--border-next-prayer-color); }
+  .cells :global(.cell[data-state='past']) { background: var(--sky-past); color: var(--color-mist-400); }
   .cells :global(.cell:is([data-state='now'], [data-state='next']) :is(.name, .time)) { font-weight: 600; }
 
-  .label { position: absolute; inset-inline-start: var(--layout-courtyard-inset-inline-start); font-size: var(--font-size-label); color: var(--color-mist-400); }
-  .fav-label { top: 478px; }
-  .more-label { top: 722px; }
-  .fav { top: 520px; width: var(--layout-tile-favourite-width); height: var(--layout-tile-favourite-height); padding: 22px 24px; flex-direction: column; justify-content: space-between; align-items: flex-start; font-size: var(--font-size-body-l); font-weight: 500; text-align: start; }
-  .more { top: 764px; width: calc((var(--layout-courtyard-width) - 5 * var(--layout-gap-more)) / 6); height: var(--layout-tile-more-height); border-radius: var(--radius-cell); padding: 18px; align-items: flex-end; font-size: var(--font-size-label); text-align: start; }
-  .all { white-space: pre-line; padding: 12px; --rest-fill: transparent; --rest-border: var(--color-line-dash); --rest-border-width: 0; border: 2px dashed var(--color-line-dash); }
+  .app { width: var(--layout-bento-app-width); height: var(--layout-bento-app-height); border-radius: var(--radius-tile); padding: 22px 24px 20px; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: start; --rest-fill: transparent; }
+  .app-name { max-width: 100%; font-size: var(--font-size-body); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .all { justify-content: flex-end; font-size: 24px; white-space: pre-line; --rest-fill: transparent; --rest-border-width: 0; border: 2px dashed var(--sky-dash); }
   .all:focus { border-color: transparent; }
+
+  .hints { inset-inline-start: var(--space-safe-inline); top: var(--layout-bento-hints-top); }
+
+  .greeting { position: absolute; inset: 0; text-align: center; outline: none; animation: greet 0.4s; }
+  .greeting[hidden] { display: none; }
+  @keyframes greet { from { opacity: 0; } }
+  .greeting canvas { position: absolute; inset: 0; }
+  .g-words { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .g-wish { font-size: 102px; line-height: 1.15; }
+  .g-wish[data-long='true'] { font-size: 78px; }
+  :global([dir='rtl']) .g-wish { font-size: 142px; }
+  :global([dir='rtl']) .g-wish[data-long='true'] { font-size: 118px; }
+  .g-prayer { margin-top: 14px; font-size: 31px; font-weight: 500; }
+  :global([dir='rtl']) .g-prayer { margin-top: 4px; }
+  .g-date { margin-top: 14px; font-size: 25px; color: var(--color-gold-200); }
+  .g-hint { position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%); padding: 12px 30px; border-radius: 30px; background: var(--sky-round); font-size: 23px; }
 
   .card { position: absolute; inset-inline-end: var(--space-safe-inline); bottom: var(--space-safe-block); width: var(--layout-toast-width); padding: 32px 36px; border-radius: var(--radius-panel); background: var(--color-card-fill); color: var(--color-card-text); display: flex; flex-direction: column; gap: 10px; box-shadow: 0 0 0 6px var(--color-on-plaster-border); --spatial-navigation-contain: contain; }
   .card[hidden] { display: none; }
@@ -360,7 +490,7 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
   .card-btn.filled { --rest-fill: var(--color-lapis-900); --rest-border-width: 0; color: var(--color-plaster-100); }
   .card .card-btn:focus { background: var(--focus-fill); color: var(--focus-text); outline-color: var(--color-lapis-900); outline-offset: var(--focus-on-light-ring-offset); }
 
-  .radio-card { position: absolute; inset-inline-end: calc(1920px - var(--layout-courtyard-inset-inline-start) - var(--layout-courtyard-width)); top: 152px; width: 720px; padding: 32px 36px 28px; border-radius: var(--radius-panel); background: var(--color-lapis-800); box-shadow: inset 0 0 0 var(--border-chip-width) var(--color-line-dash); display: flex; flex-direction: column; gap: 20px; --spatial-navigation-contain: contain; }
+  .radio-card { position: absolute; inset-inline-end: var(--space-safe-inline); top: var(--layout-bento-times-top); width: 720px; padding: 32px 36px 28px; border-radius: var(--radius-panel); background: var(--color-lapis-700); box-shadow: inset 0 0 0 2px var(--color-gold-400-60); display: flex; flex-direction: column; gap: 20px; --spatial-navigation-contain: contain; }
   .radio-card[hidden] { display: none; }
   .rc-head { display: flex; justify-content: space-between; align-items: center; }
   .rc-label { font-size: var(--font-size-label); color: var(--color-mist-400); }
@@ -372,8 +502,6 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
 
   .bars { display: inline-flex; align-items: flex-end; gap: 6px; height: 48px; color: var(--color-gold-400); }
   .bars i { display: block; width: 9px; height: 30%; border-radius: 5px; background: currentColor; }
-  .bars.mini { height: 24px; gap: 4px; }
-  .bars.mini i { width: 6px; }
   :global(.tv.radio-on) .bars i { animation: bar 0.9s var(--motion-easing-standard) infinite alternate; }
   .bars i:nth-child(2) { animation-delay: -0.3s !important; }
   .bars i:nth-child(3) { animation-delay: -0.6s !important; }

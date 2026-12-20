@@ -103,6 +103,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight); li
 .tv .ch-item.chosen { --rest-fill: var(--color-lapis-700); color: var(--color-gold-400); font-weight: 500; }
 .tv .ch-item:focus { transform: none; color: var(--focus-text); }
 
+.tv[data-sky] .hints { color: var(--sky-hint); }
 .hints { position: absolute; inset-inline-start: var(--layout-courtyard-inset-inline-start); top: 962px; display: flex; gap: 40px; font-size: var(--font-size-label); color: var(--color-mist-400); white-space: pre; }
 
 @media (prefers-reduced-motion: reduce) { .ft { transition: none; } }

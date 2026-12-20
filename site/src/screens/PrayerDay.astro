@@ -1,6 +1,6 @@
 ---
 // Prayer day (PrayerDayActivity): title and dates, Home pill, the arch (method and Asr school below the
-// countdown), six rows with their status and an adhan bell each, the Qibla panel and the room-direction picker.
+// countdown), six rows with their status and an adhan bell each (Sunrise has none), the Qibla panel and the room-direction picker.
 import Arch from '../components/Arch.astro';
 import Icon from '../components/Icon.astro';
 import type { Ctx } from '../lib/ctx';
@@ -14,7 +14,9 @@ const m = prayerDayModel(ctx);
 const archM = { left: 0, html: m.html as any, attr: m.attr as any };
 const pm = pickerModel(ctx, 0);
 const hints = (...h: string[]) => JSON.stringify(h);
-const rowHints = hints(t.hintOk(t.s('bellToggle')), t.s('hintQibla'), t.s('hintBackHome'));
+// Sunrise is a marker, not a prayer: no bell.
+const SUNRISE = 1;
+const rowHints = (i: number) => hints(...(i === SUNRISE ? [] : [t.hintOk(t.s('bellToggle'))]), t.s('hintQibla'), t.s('hintBackHome'));
 // Toward the Qibla side (the end side) is Right in English and Left in Arabic.
 const toEnd = t.ar ? 'data-nav-left' : 'data-nav-right';
 const toStart = t.ar ? 'data-nav-right' : 'data-nav-left';
@@ -47,12 +49,12 @@ const dial = (needle: string, north: string, a: Record<string, Record<string, st
 
 {day.times.map((_, i) => (
   <button class="ft row day-row" data-row={i} data-a={'r' + i} data-state={m.attr!['r' + i]['data-state']} data-bell={m.attr!['r' + i]['data-bell']}
-    aria-label={m.attr!['r' + i]['aria-label']} style={`top:${236 + i * 116}px`} data-hints={rowHints}
+    aria-label={m.attr!['r' + i]['aria-label']} style={`top:${236 + i * 116}px`} data-hints={rowHints(i)}
     {...{ [toEnd]: '.room-btn', [toStart]: `[data-row="${i}"]` }} {...(i === day.times.length - 1 ? { 'data-nav-down': `[data-row="${i}"]` } : {})} {...(i === 0 ? { 'data-nav-up': '.home-pill' } : {})} {...(i === day.nextIndex ? { 'data-focus-start': '' } : {})}>
     <span class="r-name" data-k={'n' + i} set:html={m.html['n' + i]} />
     <span class="r-status" data-k={'s' + i} set:html={m.html['s' + i]} />
     <span class="r-time display numbers num" data-k={'t' + i} set:html={m.html['t' + i]} />
-    <span class="bell"><Icon name="bell" size={26} stroke={2} /></span>
+    <span class="bell" style={i === SUNRISE ? 'visibility:hidden' : undefined}><Icon name="bell" size={26} stroke={2} /></span>
   </button>
 ))}
 
@@ -112,6 +114,7 @@ const dial = (needle: string, north: string, a: Record<string, Record<string, st
     // OK on a row turns its adhan on or off. Focus on a row is remembered for Left/Right from the room button.
     rows.forEach((r, i) => {
       r.addEventListener('click', () => {
+        if (i === 1) return; // Sunrise has no bell
         const b = loadBells();
         b[i] = !b[i];
         saveBells(b);

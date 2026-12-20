@@ -61,6 +61,8 @@ export const stationChoice = (t: Text, s: Station) => (s.reciter ? t.station(s) 
 const radioRowHelp = (t: Text, s: Station) => t.stationWhere(s) + (t.ar ? ' · تحتاج إلى الإنترنت' : ' · needs the internet');
 const radioDarkHelp = (t: Text) =>
   t.d(t.ar ? 'توفير الكهرباء: تنطفئ الشاشة وتستمر الإذاعة · أي زر يعيدها' : 'Saves power: the screen goes dark, the radio keeps playing · any key brings it back');
+const weatherHelp = (t: Text) =>
+  t.d(t.ar ? 'من Open-Meteo.com · يُرسَل موقع المدينة المختارة فقط' : 'From Open-Meteo.com · sends only the chosen city\'s location');
 export const voiceName = (t: Text, id: string | undefined, fallback: string) => {
   const v = VOICES.find((x) => x.id === (id ?? fallback)) ?? VOICES[0];
   return t.ar ? v.ar : v.en;
@@ -74,6 +76,8 @@ export const REMIND = [5, 10, 15, 20, 30, 0];
 const remindIndex = (p: SPrefs) => (REMIND.indexOf(p.remind) < 0 ? 2 : REMIND.indexOf(p.remind));
 const DARK = [0, 15, -1];
 const CLOCKS = ['system', '12', '24'] as const;
+const WEATHER = ['off', 'c', 'f'] as const;
+const OCCASIONS = ['off', 'no_mawlid', 'all'] as const;
 
 export function rowsFor(c: Ctx, section: number, radioOn = false): Row[] {
   const { t } = c;
@@ -113,6 +117,8 @@ export function rowsFor(c: Ctx, section: number, radioOn = false): Row[] {
       { id: 'digits', kind: 'seg', label: t.s('digits'), help: '', segs: ['0123', '٠١٢٣'], selected: t.eastern ? 1 : 0 },
       { id: 'clock', kind: 'seg', label: t.s('clockRow'), help: t.s('clockHelp'), segs: t.list('clocks').map(t.d), selected: Math.max(0, CLOCKS.indexOf(p.clock)) },
       { id: 'night', kind: 'toggle', label: t.s('nightRow'), help: t.s('nightHelp'), on: !!p.night },
+      { id: 'weather', kind: 'seg', label: t.s('weatherRow'), help: weatherHelp(t), segs: t.list('weatherChoices'), selected: WEATHER.indexOf(p.weather ?? 'c') },
+      { id: 'occasions', kind: 'seg', label: t.s('occasionsRow'), help: t.s('occasionsHelp'), segs: t.list('occasionsChoices'), selected: OCCASIONS.indexOf(p.occasions ?? 'all') },
     ];
     case NETWORK: return [{ id: 'network', kind: 'value', label: t.s('networkRow'), help: t.s('networkHelp'), value: '' }];
     default: return [
@@ -165,6 +171,8 @@ export function pick(c: Ctx, id: string, i: number): SPrefs | null {
     case 'dark': return { ...p, radioDark: DARK[i] };
     case 'digits': return { ...p, digits: i === 1 ? 'eastern' : 'western' };
     case 'clock': return { ...p, clock: CLOCKS[i] };
+    case 'weather': return { ...p, weather: WEATHER[i] };
+    case 'occasions': return { ...p, occasions: OCCASIONS[i] };
     default: return null;
   }
 }

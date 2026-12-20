@@ -85,7 +85,10 @@ export function prayerDay(now: Date, prefs: Prefs) {
   const weekday = (now.getDay() + eve) % 7; // 0 = Sunday, as Date.getDay
   const h = hijriOf(now, prefs.hijriOffset + eve);
   return {
-    city, times, nowIndex, nextIndex: next, nextTime: times[next],
+    city, times, nowIndex,
+    // From Maghrib to midnight the evening belongs to tomorrow's Hijri day; it is dark until Fajr.
+    evening: eve === 1, dark: eve === 1 || next === FAJR,
+    nextIndex: next, nextTime: times[next],
     suhoorEnd: times[FAJR] > now ? times[FAJR] : tomorrowFajr,
     // Jumu'ah ends with Friday at its Maghrib, and doesn't start on Thursday evening.
     friday: now.getDay() === 5 && eve === 0,
@@ -141,19 +144,20 @@ export function hijri(t: Text, day: PrayerDay) {
   return t.d(`${weekday(t, day)} ${day.hijri.day} ${t.list('hijriMonths')[day.hijri.month]} ${day.hijri.year}${t.s('hijriSuffix')}`);
 }
 
-/** Test moments, as `adb … --es test friday|ramadan` on the TV: the clock jumps there and keeps ticking. */
+/** Test moments, as `adb … --es test friday|ramadan|fitr` on the TV: the clock jumps there and keeps ticking. */
 export function shiftFor(mode: string, prefs: Prefs, real = new Date()): number {
   const c = new Date(real);
   if (mode === 'friday') {
     while (c.getDay() !== 5) c.setDate(c.getDate() + 1);
     c.setHours(10, 30, 0, 0);
-  } else if (mode === 'ramadan') {
+  } else if (mode === 'ramadan' || mode === 'eid') {
+    const [month, day, hour] = mode === 'eid' ? [RAMADAN + 1, 1, 10] : [RAMADAN, 15, 16];
     for (let i = 0; i < 400; i++) {
-      const h = hijriOf(c);
-      if (h.month === RAMADAN && h.day === 15) break;
+      const h = hijriOf(c, prefs.hijriOffset);
+      if (h.month === month && h.day === day) break;
       c.setDate(c.getDate() + 1);
     }
-    c.setHours(16, 30, 0, 0);
+    c.setHours(hour, 30, 0, 0);
   } else if (mode === 'reminder' || mode === 'call') {
     const day = prayerDay(real, prefs);
     const lead = mode === 'reminder' ? prefs.remind * 60000 - 1000 : -2000;

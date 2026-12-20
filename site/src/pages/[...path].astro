@@ -32,7 +32,7 @@ const images: Record<string, string> = {
 };
 ---
 <Layout lang={lang} page={page} image={images[page.slug]}>
-  <Tv screen={page.screen} mode={page.mode} ground={page.screen === 'screensaver' ? 'black' : 'lattice'}>
+  <Tv ctx={ctx} screen={page.screen} ground={page.screen === 'screensaver' ? 'black' : 'lapis'}>
     {Screen ? <Screen ctx={ctx} /> : <p style="position:absolute;inset:0;display:grid;place-items:center;font-size:40px">…</p>}
   </Tv>
 </Layout>
