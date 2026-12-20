@@ -24,6 +24,14 @@ export const WORDS = {
     description: 'شاشة رئيسية مجانية لتلفاز أندرويد: مواقيت الصلاة والأذان في وقته والقبلة والقرآن وأذكار الصباح والمساء، بلا إعلانات ولا حساب.',
     lead: 'شاشة رئيسية هادئة لتلفاز أندرويد، يدور يومها حول الصلاة. مجانية، بلا إعلانات ولا حساب.',
     install: 'ثبّته على تلفازك', share: 'شارك الصفحة', copied: 'نُسخ الرابط',
+    compatibility: {
+      works: 'يعمل على', or: 'أو', version: 'أندرويد 8 أو أحدث', more: 'الأجهزة المجرّبة',
+      rows: [
+        ['جرّبنا سكينة تي في على', 'تلفاز TCL Smart TV Pro بنظام Google TV وإصدار أندرويد 12.'],
+        ['جُرّب أفنون على', 'تلفاز Xiaomi Mi TV وتلفاز Super General. لم نجرّب سكينة تي في عليهما بعد.'],
+        ['أنظمة غير مدعومة', 'نظام Tizen على تلفزيونات سامسونج ونظام webOS على تلفزيونات LG.'],
+      ],
+    },
     hours: 'الشاشة مع ساعات اليوم',
     hour: ['الفجر', 'الظهر', 'المغرب', 'الليل الخافت'],
     installTitle: 'التثبيت',
@@ -53,7 +61,7 @@ export const WORDS = {
     ] as Shot[],
     askTitle: 'قبل أن تبدأ',
     asks: [
-      ['على أي تلفاز يعمل؟', 'تلفاز أندرويد أو Google TV بإصدار أندرويد 8 أو أحدث. جُرّب على تلفاز TCL بنظام Google TV وأندرويد 12. لا يعمل على سامسونج ولا LG.'],
+      ['على أي تلفاز يعمل؟', 'يعمل على أجهزة Android TV وGoogle TV بإصدار أندرويد 8 أو أحدث. يعتمد التوافق على نظام التلفاز. لا يعمل على نظام Tizen من سامسونج ولا على نظام webOS من LG.'],
       ['هل يمكن الرجوع إلى الشاشة القديمة؟', 'نعم، فلا يُحذف شيء من التلفاز. اختر الشاشة السابقة من إعدادات التلفاز. وإن ثبّته من الهاتف فافتح تطبيق الهاتف مرة أخرى، وفي خطوة التنظيف اختر «أعد تشغيلها».'],
       ['كيف تصل التحديثات؟', 'يبحث التلفاز عن إصدار جديد مرة في الأسبوع ويسألك قبل تثبيته. ويمكنك إيقاف ذلك.'],
       ['ماذا يعرف عني؟', 'لا حساب ولا إحصاءات. يتصل بالإنترنت للطقس (بإحداثيات المدينة التي اخترتها فقط) وللقرآن والإذاعة حين تشغّلها وللتحديثات، لا غير.'],
@@ -69,6 +77,14 @@ export const WORDS = {
     description: 'A free home screen for Android TV: prayer times, the adhan on time, Qibla, the Quran, and the morning and evening adhkar. No ads, no account.',
     lead: 'A quiet home screen for Android TV whose day turns around prayer. Free, with no ads and no account.',
     install: 'Put it on your TV', share: 'Share this page', copied: 'Link copied',
+    compatibility: {
+      works: 'Works with', or: 'or', version: 'Android 8 or later', more: 'Tested TVs',
+      rows: [
+        ['Tested with Sakinah TV', 'TCL Smart TV Pro running Google TV on Android 12.'],
+        ['Tested with Afnon', 'Xiaomi Mi TV and Super General. We haven’t tested Sakinah TV on these sets yet.'],
+        ['Unsupported systems', 'Samsung Tizen and LG webOS.'],
+      ],
+    },
     hours: 'The screen through the day',
     hour: ['Dawn', 'Noon', 'Sunset', 'Dim night'],
     installTitle: 'Install',
@@ -98,7 +114,7 @@ export const WORDS = {
     ] as Shot[],
     askTitle: 'Before you start',
     asks: [
-      ['Which TVs does it run on?', 'Android TV or Google TV with Android 8 or later. Tried on a TCL Google TV with Android 12. It does not run on Samsung or LG TVs.'],
+      ['Which TVs does it run on?', 'Look for Android TV or Google TV with Android 8 or later. Compatibility depends on your TV’s operating system. Sakinah TV doesn’t run on Samsung Tizen or LG webOS.'],
       ['Can I go back to the old screen?', 'Yes, nothing is deleted from the TV. Choose the earlier home screen in the TV’s settings. If you installed from your phone, open the phone app again and pick “Turn them back on” in the clean-up step.'],
       ['How do updates arrive?', 'The TV looks for a new version once a week and asks before installing it. You can turn that off.'],
       ['What does it know about me?', 'No account, no analytics. It goes online for the weather (with only your chosen city’s coordinates), for Quran and radio when you play them, and for updates. Nothing else.'],

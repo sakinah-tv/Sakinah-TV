@@ -5,6 +5,9 @@ Afnon's, which Sakinah TV is built on.
 
 ## [Unreleased]
 
+### Added
+- The Arabic and English install pages show the Android version required and list TVs tested with Sakinah TV and Afnon separately.
+
 ## [1.0] - 2026-12-20
 
 Sakinah TV · سكينة تي في: the first version under its own name, built on Afnon 0.10. It installs beside Afnon (as
