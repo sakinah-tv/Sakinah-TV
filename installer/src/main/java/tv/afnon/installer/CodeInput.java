@@ -78,7 +78,7 @@ final class CodeInput extends FrameLayout {
             boolean current = focused && (i == s.length() || (s.length() == 6 && i == 5));
             GradientDrawable bg = Ui.round(Ui.LAPIS_800, 12, getContext());
             bg.setStroke(Ui.dp(getContext(), current ? 2 : 1),
-                    current ? Ui.GOLD_400 : i < s.length() ? 0x99d8b46a : Ui.LINE_SOFT);
+                    current ? Ui.GOLD_400 : i < s.length() ? 0x998fe3d6 : Ui.LINE_SOFT);
             boxes[i].setBackground(bg);
         }
     }

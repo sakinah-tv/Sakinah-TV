@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The window of the TV's Home: a lobed arch on the evening sky, a mosque and the crescent. The same file in app/ and installer/. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M 33 81 L 33 51 A 4.84 4.84 0 0 1 34.27 42.45 A 4.68 4.68 0 0 1 37.91 34.93 A 4.42 4.42 0 0 1 43.5 29.35 A 4.18 4.18 0 0 1 50.35 26.38 A 4.08 4.08 0 0 1 57.65 26.38 A 4.18 4.18 0 0 1 64.5 29.35 A 4.42 4.42 0 0 1 70.09 34.93 A 4.68 4.68 0 0 1 73.73 42.45 A 4.84 4.84 0 0 1 75 51 L 75 81 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="26" android:endX="54" android:endY="78">
+                <item android:offset="0" android:color="#FF14346B" />
+                <item android:offset="0.55" android:color="#FF2E8FA3" />
+                <item android:offset="1" android:color="#FFF2C48A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- The crescent: an outer circle and the bite's. -->
+    <path android:fillColor="#FFFFF1D6" android:pathData="M 57.6 33.2 A 6.4 6.4 0 1 0 59.9 43.5 A 5.4 5.4 0 1 1 57.6 33.2 Z" />
+    <!-- Dome, drum, hall and two minarets. -->
+    <path android:fillColor="#FF10122B" android:pathData="M 54 49 C 55.6 52.4 63 54.6 63 60.6 C 63 62.6 62.4 64 61.6 65 L 61.6 68 L 69.6 68 L 69.6 81 L 38.4 81 L 38.4 68 L 46.4 68 L 46.4 65 C 45.6 64 45 62.6 45 60.6 C 45 54.6 52.4 52.4 54 49 Z M 39.4 69 L 39.4 59.4 L 38.4 59.4 L 38.4 57.8 L 39.6 57.8 L 41 54 L 42.4 57.8 L 43.6 57.8 L 43.6 59.4 L 42.6 59.4 L 42.6 69 Z M 65.4 69 L 65.4 59.4 L 64.4 59.4 L 64.4 57.8 L 65.6 57.8 L 67 54 L 68.4 57.8 L 69.6 57.8 L 69.6 59.4 L 68.6 59.4 L 68.6 69 Z" />
+    <path android:fillColor="#FFFFC873" android:pathData="M 51.6 81 L 51.6 75.4 Q 51.6 73 54 71.8 Q 56.4 73 56.4 75.4 L 56.4 81 Z M 44.4 78.6 L 44.4 75.6 Q 44.4 74.2 45.7 73.6 Q 47 74.2 47 75.6 L 47 78.6 Z M 61 78.6 L 61 75.6 Q 61 74.2 62.3 73.6 Q 63.6 74.2 63.6 75.6 L 63.6 78.6 Z" />
+    <path android:strokeColor="#FFFFE3B3" android:strokeWidth="1.5" android:strokeLineJoin="round" android:pathData="M 33 81 L 33 51 A 4.84 4.84 0 0 1 34.27 42.45 A 4.68 4.68 0 0 1 37.91 34.93 A 4.42 4.42 0 0 1 43.5 29.35 A 4.18 4.18 0 0 1 50.35 26.38 A 4.08 4.08 0 0 1 57.65 26.38 A 4.18 4.18 0 0 1 64.5 29.35 A 4.42 4.42 0 0 1 70.09 34.93 A 4.68 4.68 0 0 1 73.73 42.45 A 4.84 4.84 0 0 1 75 51 L 75 81 Z" />
+</vector>

@@ -21,21 +21,25 @@ import java.util.List;
  */
 public class PrayerDayActivity extends Screen {
 
-    private static final int ROWS = 6, HOME = ROWS, ROOM = ROWS + 1;
-    private static final float ROW_TOP = 236, ROW_H = 104, ROW_GAP = 12;
+    /** The Qibla's card, beside the rows and as tall. */
+    private static final float QIBLA_X = 1404, QIBLA_W = 420, QIBLA_H = 6 * 126 - 18;
+    private static final int ROWS = 6, HOME = ROWS, ROOM = ROWS + 1, ADHKAR = ROWS + 2;
+    private static final float ROW_TOP = 196, ROW_H = 108, ROW_GAP = 18;
 
     private final FocusTile[] row = new FocusTile[ROWS];
-    private final TextView[] rowName = new TextView[ROWS], rowStatus = new TextView[ROWS], rowTime = new TextView[ROWS];
+    private final TextView[] rowName = new TextView[ROWS], rowStatus = new TextView[ROWS], rowSound = new TextView[ROWS], rowTime = new TextView[ROWS];
     private final FrameLayout[] bell = new FrameLayout[ROWS];
     private final Icon[] bellIcon = new Icon[ROWS];
     /** 0 past, 1 now, 2 upcoming; the row's resting look. */
     private final int[] state = new int[ROWS];
-    private FocusTile homePill;
+    private FocusTile homePill, adhkarPill;
     private TextView dates, degrees, direction, northLabel, qiblaHint, roomLabel;
     private QiblaView dial;
     private FocusTile roomButton;
     /** The row focus returns to from the Qibla side. */
     private int lastRow;
+    /** What opened the list now over the screen, where focus goes back to: ADHKAR, or a row. */
+    private int asked = -1;
     // Room-direction picker, shown over the screen while open.
     private FrameLayout picker;
     private QiblaView pickerDial;
@@ -43,6 +47,9 @@ public class PrayerDayActivity extends Screen {
     private int pickerFacing;
     // OK and Back act on release; Settings opens the picker on press, so that press's release must not close it.
     private boolean pickerPressed;
+    /** Whether the picker's number is a reading: one saved before, or turned to with the arrows. */
+    private boolean pickerTouched;
+    private TextView pickerKeys;
     private LinearLayout hints;
     private PrayerDay day;
     private long lastMinute = -1;
@@ -61,13 +68,13 @@ public class PrayerDayActivity extends Screen {
         Date now = new Date();
         sky = skyAt(new PrayerDay(this, now), now);
         Backdrop.page(root, sky, rtl);
-        buildArch(500, 24, 16, sky.quiet(), 0);
+        buildArch();
 
         LinearLayout head = new LinearLayout(this);
         head.setOrientation(LinearLayout.VERTICAL);
         TextView title = text(displayBold, 64, Tokens.PLASTER_100);
         title.setText(t.dayTitle());
-        dates = text(ui400, 26, sky.quiet());
+        dates = text(ui400, 24, sky.hint());
         head.addView(title);
         head.addView(dates);
         lineHeight(title, 1.1f);
@@ -75,7 +82,15 @@ public class PrayerDayActivity extends Screen {
         head.setClipChildren(false);
         place(head, Tokens.COURT_X, 56, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 
-        homePill = homePill();
+        homePill = pill(Icon.BACK, t.home(), () -> t.home(), v -> finish());
+        placeEnd(homePill, 1920 - (Tokens.COURT_X + Tokens.COURT_W), 56, ViewGroup.LayoutParams.WRAP_CONTENT, 72);
+        homePill.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+        int which = Adhkar.time(new PrayerDay(this, now), now);
+        String adhkar = which == Adhkar.NONE ? t.adhkarAny() : t.adhkar(which);
+        adhkarPill = pill(Icon.BOOK, adhkar, () -> t.adhkarRead(), v -> { asked = ADHKAR; openAdhkar(day, new Date()); });
+        placeEnd(adhkarPill, 1920 - (Tokens.COURT_X + Tokens.COURT_W), 56, ViewGroup.LayoutParams.WRAP_CONTENT, 72);
+        ((FrameLayout.LayoutParams) adhkarPill.getLayoutParams()).setMarginEnd(
+            ((FrameLayout.LayoutParams) homePill.getLayoutParams()).getMarginEnd() + homePill.getMeasuredWidth() + Ui.ipx(20 - 2 * FocusTile.REACH));
 
         for (int i = 0; i < ROWS; i++) row[i] = prayerRow(i);
 
@@ -83,7 +98,7 @@ public class PrayerDayActivity extends Screen {
 
         hints = new LinearLayout(this);
         hints.setOrientation(LinearLayout.HORIZONTAL);
-        place(hints, Tokens.COURT_X, 976, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        place(hints, Tokens.COURT_X, 990, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 
         setContentView(root);
         lastMinute = -1;
@@ -93,15 +108,15 @@ public class PrayerDayActivity extends Screen {
         if (fromSettings) openPicker();
     }
 
-    private FocusTile homePill() {
+    private FocusTile pill(int icon, String name, java.util.function.Supplier<String> hint, View.OnClickListener open) {
         FocusTile b = new FocusTile(this, 36);
         b.setRest(0, Tokens.LINE_SOFT, 2);
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(Ui.ipx(28), 0, Ui.ipx(28), 0);
-        Icon back = new Icon(this, Icon.BACK, 2f);
+        Icon back = new Icon(this, icon, 2f);
         TextView label = text(ui400, 24, Tokens.PLASTER_100);
-        label.setText(t.home());
+        label.setText(name);
         r.addView(back, new LinearLayout.LayoutParams(Ui.ipx(28), Ui.ipx(28)));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
         lp.setMarginStart(Ui.ipx(12));
@@ -112,15 +127,14 @@ public class PrayerDayActivity extends Screen {
             label.setTextColor(c);
             back.setColor(c);
         });
-        b.setOnClickListener(v -> finish());
-        b.setOnFocusChangeListener((v, has) -> { if (has) setHints(hints, java.util.Collections.singletonList(t.hintOk(t.home()))); });
-        placeEnd(b, 1920 - (Tokens.COURT_X + Tokens.COURT_W), 56, ViewGroup.LayoutParams.WRAP_CONTENT, 72);
+        b.setOnClickListener(open);
+        b.setOnFocusChangeListener((v, has) -> { if (has) setHints(hints, java.util.Collections.singletonList(t.hintOk(hint.get()))); });
         return b;
     }
 
     private FocusTile prayerRow(int i) {
-        FocusTile b = new FocusTile(this, 16);
-        b.setFocusScale(1.04f);
+        FocusTile b = new FocusTile(this, 20);
+        b.setFocusScale(1.02f);
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPaddingRelative(Ui.ipx(28), 0, Ui.ipx(20), 0);
@@ -132,11 +146,22 @@ public class PrayerDayActivity extends Screen {
         rowTime[i].setTextDirection(rtl ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
         rowTime[i].setMinWidth(Ui.ipx(120));
         rowTime[i].setSingleLine(true);
+        // Under the name, what will really be heard, every other setting counted.
+        rowSound[i] = text(ui400, 20, sky.quiet());
+        rowSound[i].setSingleLine(true);
+        LinearLayout words = new LinearLayout(this);
+        words.setOrientation(LinearLayout.VERTICAL);
+        words.addView(rowName[i]);
+        words.addView(rowSound[i]);
+        words.setClipChildren(false);
+        lineHeight(rowName[i], 1.2f);
+        lineHeight(rowSound[i], 1.3f);
+        ((LinearLayout.LayoutParams) rowSound[i].getLayoutParams()).topMargin += Ui.ipx(4);
         bell[i] = new FrameLayout(this);
         bellIcon[i] = new Icon(this, Icon.BELL, 2f);
         bell[i].addView(bellIcon[i], new FrameLayout.LayoutParams(Ui.ipx(26), Ui.ipx(26), Gravity.CENTER));
 
-        r.addView(rowName[i], new LinearLayout.LayoutParams(0, -2, 1));
+        r.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
         r.addView(rowStatus[i], gap(new LinearLayout.LayoutParams(-2, -2)));
         r.addView(rowTime[i], gap(new LinearLayout.LayoutParams(-2, -2)));
         r.addView(bell[i], gap(new LinearLayout.LayoutParams(Ui.ipx(56), Ui.ipx(56))));
@@ -147,22 +172,47 @@ public class PrayerDayActivity extends Screen {
         bell[i].setVisibility(hasBell ? View.VISIBLE : View.INVISIBLE);
         b.setOnClickListener(v -> {
             if (!hasBell) return;
-            String key = "bell_" + i;
-            prefs().edit().putBoolean(key, !bellOn(i)).apply();
-            paintRow(i);
+            openChooser(rowName[i].getText() + t.sep() + time(day.times[i], 1f), t.soundWhy(), t.soundChoices(), Prefs.sound(this, i), s -> {
+                Prefs.setSound(this, i, s);
+                for (int k = 0; k < ROWS; k++) paintRow(k);
+            }, null);
         });
         b.setOnFocusChangeListener((v, has) -> {
-            if (has) {
-                lastRow = i;
-                List<String> h = new ArrayList<>();
-                if (hasBell) h.add(t.hintOk(t.bellToggle()));
-                h.add(t.hintQibla());
-                h.add(t.hintBackHome());
-                setHints(hints, h);
-            }
+            if (has) rowHints(i);
         });
         placeTile(b, Tokens.COURT_X, ROW_TOP + i * (ROW_H + ROW_GAP), 620, ROW_H);
         return b;
+    }
+
+    private void rowHints(int i) {
+        lastRow = i;
+        List<String> h = new ArrayList<>();
+        if (i != PrayerDay.SUNRISE) h.add(t.hintOk(t.soundFor()));
+        h.add(t.hintQibla());
+        h.add(t.hintBackHome());
+        setHints(hints, h);
+    }
+
+    /** The list of sounds over the rows: they step aside, then take focus back where it was. */
+    @Override
+    void onChooser(boolean open) {
+        for (FocusTile b : row) b.setFocusable(!open);
+        homePill.setFocusable(!open);
+        adhkarPill.setFocusable(!open);
+        roomButton.setFocusable(!open);
+        if (open) return;
+        if (asked == ADHKAR) {
+            asked = -1;
+            adhkarPill.requestFocus();
+            return;
+        }
+        row[lastRow].requestFocus();
+        rowHints(lastRow);
+    }
+
+    @Override
+    LinearLayout hintLine() {
+        return hints;
     }
 
     private LinearLayout.LayoutParams gap(LinearLayout.LayoutParams lp) {
@@ -175,14 +225,10 @@ public class PrayerDayActivity extends Screen {
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setGravity(Gravity.CENTER_HORIZONTAL);
         panel.setPadding(Ui.ipx(32), Ui.ipx(28), Ui.ipx(32), Ui.ipx(28));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(sky.card());
-        bg.setCornerRadius(Ui.px(24));
-        panel.setBackground(bg);
+        panel.setBackground(new Glass(Glass.PANEL, Sky.alpha(sky.shade, 0.76f)));
 
         TextView label = caps(text(ui400, 22, sky.quiet()));
         label.setText(t.qibla());
-        // 260 rather than the design's 320, to make room for the room-direction button below.
         dial = new QiblaView(this);
         northLabel = text(ui400, 20, sky.quiet());
         degrees = text(numbers, 64, Tokens.GOLD_400);
@@ -195,7 +241,7 @@ public class PrayerDayActivity extends Screen {
         panel.addView(label, new LinearLayout.LayoutParams(-1, -2));
         for (View v : new View[] {dial, northLabel, degrees, direction, qiblaHint}) {
             LinearLayout.LayoutParams lp = v == dial
-                ? new LinearLayout.LayoutParams(Ui.ipx(260), Ui.ipx(260))
+                ? new LinearLayout.LayoutParams(Ui.ipx(280), Ui.ipx(280))
                 : new LinearLayout.LayoutParams(-2, -2);
             lp.topMargin = Ui.ipx(v == northLabel ? 8 : 14);
             panel.addView(v, lp);
@@ -208,10 +254,10 @@ public class PrayerDayActivity extends Screen {
         qiblaHint.setIncludeFontPadding(false);
         wrapHeight(qiblaHint, Ui.ipx(20 * 1.4f));
         panel.setClipChildren(false);
-        place(panel, 1424, 236, 400, 698);
+        place(panel, QIBLA_X, ROW_TOP, QIBLA_W, QIBLA_H);
 
-        roomButton = new FocusTile(this, 32);
-        roomButton.setRest(sky.raised(), 0, 0);
+        roomButton = new FocusTile(this, 34);
+        roomButton.setRest(sky.raised(), sky.line(), 1.5f);
         roomLabel = text(ui400, 22, Tokens.PLASTER_100);
         roomLabel.setGravity(Gravity.CENTER);
         roomButton.addView(roomLabel, new FrameLayout.LayoutParams(-1, -1));
@@ -225,7 +271,7 @@ public class PrayerDayActivity extends Screen {
                 setHints(hints, h);
             }
         });
-        placeTile(roomButton, 1424 + 32, 236 + 698 - 28 - 64, 400 - 64, 64);
+        placeTile(roomButton, QIBLA_X + 36, ROW_TOP + QIBLA_H - 32 - 68, QIBLA_W - 72, 68);
     }
 
     /** The picker: a dimmed screen with the tip, the value and a preview dial. Keys are handled in dispatchKeyEvent. */
@@ -233,6 +279,7 @@ public class PrayerDayActivity extends Screen {
         int f = facing();
         pickerFacing = f < 0 ? 0 : f;
         pickerPressed = false;
+        pickerTouched = f >= 0;
         picker = new FrameLayout(this);
         picker.setBackgroundColor(Tokens.SCRIM_MENU);
         picker.setClickable(true);
@@ -240,11 +287,7 @@ public class PrayerDayActivity extends Screen {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(Ui.ipx(56), Ui.ipx(48), Ui.ipx(56), Ui.ipx(48));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(sky.card());
-        bg.setCornerRadius(Ui.px(24));
-        bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
-        card.setBackground(bg);
+        Backdrop.panel(card, sky, rtl);
 
         TextView title = text(displayBold, 52, Tokens.GOLD_400);
         title.setText(t.roomTitle());
@@ -257,8 +300,9 @@ public class PrayerDayActivity extends Screen {
         pickerDial = new QiblaView(this);
         LinearLayout values = new LinearLayout(this);
         values.setOrientation(LinearLayout.VERTICAL);
-        pickerValue = text(display, 64, Tokens.PLASTER_100);
+        pickerValue = text(display, 56, Tokens.PLASTER_100);
         pickerWhere = text(ui400, 28, Tokens.GOLD_200);
+        values.setClipChildren(false);
         values.addView(pickerValue);
         values.addView(pickerWhere);
         body.addView(pickerDial, new LinearLayout.LayoutParams(Ui.ipx(240), Ui.ipx(240)));
@@ -266,8 +310,7 @@ public class PrayerDayActivity extends Screen {
         vlp.setMarginStart(Ui.ipx(48));
         body.addView(values, vlp);
 
-        TextView keys = text(ui400, 22, sky.quiet());
-        keys.setText(t.roomKeys());
+        TextView keys = pickerKeys = text(ui400, 24, sky.quiet());
         keys.setTextDirection(rtl ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
 
         card.addView(title);
@@ -293,8 +336,11 @@ public class PrayerDayActivity extends Screen {
         double relative = ((day.qibla - pickerFacing) % 360 + 360) % 360;
         pickerDial.setNorth((360 - pickerFacing) % 360);
         pickerDial.setBearing(relative);
-        pickerValue.setText(t.bearingLabel(pickerFacing));
-        pickerWhere.setText(t.qiblaRelative(relative));
+        // Not a reading yet: the number starts as an example until it is turned to the compass's.
+        pickerValue.setText(pickerTouched ? t.bearingLabel(pickerFacing) : t.roomPreview());
+        pickerValue.setTextColor(pickerTouched ? Tokens.PLASTER_100 : sky.quiet());
+        pickerKeys.setText(t.roomKeys(pickerTouched));
+        pickerWhere.setText(pickerTouched ? t.qiblaRelative(relative) : "");
     }
 
     private void closePicker(boolean save) {
@@ -342,13 +388,17 @@ public class PrayerDayActivity extends Screen {
 
     private void renderMinute(Date now) {
         readClockFormat();
+        Date from = day.times[PrayerDay.SUNRISE], to = day.times[PrayerDay.MAGHRIB];
+        boolean up = !now.before(from) && now.before(to);
+        ((TallWindow) arch).show(sky, up ? (float) (now.getTime() - from.getTime()) / (to.getTime() - from.getTime()) : -1,
+            day.hijriDay, Views.of(this, now));
         // The Hijri date first, as on Home.
-        dates.setText(hijri(day) + t.sep() + gregorian(now) + t.sep() + t.city());
+        dates.setText(hijri(day) + t.sep() + gregorian(now) + t.sep() + (Prefs.cityConfirmed(this) ? t.city() : t.unconfirmed(t.city())));
 
         String[] names = t.prayerNames();
         if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
         archLabel.setText(day.friday && day.nextIndex == PrayerDay.DHUHR ? t.jumuahLabel() : t.nextPrayer());
-        archName.setText(names[day.nextIndex]);
+        archName.setText(t.chip(names[day.nextIndex]));
         archSub.setText(t.methodName(Prefs.method(this)));
         archSub2.setText(t.school(Prefs.madhab(this)));
 
@@ -380,47 +430,51 @@ public class PrayerDayActivity extends Screen {
         }
     }
 
-    private boolean bellOn(int i) {
-        return prefs().getBoolean("bell_" + i, i != PrayerDay.SUNRISE);
+    /** The prayer's sound as it will be: silent when every prayer sound is. */
+    private int soundOf(int i) {
+        return Prefs.silenceAll(this) ? Prefs.SILENT : Prefs.sound(this, i);
     }
 
     /**
-     * design: now = plaster (current.fill), focused = gold (focus.fill), past = the hour's card colour at 60% with mist text,
-     * upcoming = the same, whole.
+     * Glass focus takes precedence over current, past and upcoming prayer styling.
      */
     private void paintRow(int i) {
         if (rowName[i] == null || bell[i] == null) return;
         boolean focused = row[i] != null && row[i].isFocused();
         int s = state[i];
         int fill = s == 1 ? Tokens.CURRENT_FILL : (s == 0 ? Sky.alpha(sky.card(), 0.6f) : sky.card());
-        if (row[i] != null) row[i].setRest(fill, 0, 0);
-        boolean dark = focused || s == 1;
+        if (row[i] != null) row[i].setRest(fill, s == 1 ? Tokens.CURRENT_TEXT : sky.line(), s == 1 ? 2 : 1.5f);
+        boolean highlighted = focused || s == 1;
         int ink = focused ? Tokens.FOCUS_TEXT : Tokens.CURRENT_TEXT;
-        int fg = dark ? ink : (s == 0 ? sky.quiet() : Tokens.PLASTER_100);
+        int fg = highlighted ? ink : (s == 0 ? sky.quiet() : Tokens.PLASTER_100);
         for (TextView v : new TextView[] {rowName[i], rowStatus[i], rowTime[i]}) v.setTextColor(fg);
-        rowName[i].setTypeface(dark ? ui600 : ui400);
+        rowName[i].setTypeface(highlighted ? ui600 : ui400);
 
-        boolean on = bellOn(i);
+        rowSound[i].setText(i == PrayerDay.SUNRISE ? t.sunriseNote() : !Prefs.cityConfirmed(this) ? t.soundWaits()
+            : Prefs.silenceAll(this) ? t.silencedAll() : t.sounds()[Prefs.sound(this, i)]);
+        rowSound[i].setTextColor(highlighted ? ink : sky.quiet());
+        boolean on = soundOf(i) != Prefs.SILENT;
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
         if (on) {
-            g.setColor(dark ? Tokens.LAPIS_900 : sky.raised());
-            bellIcon[i].setColor(Tokens.GOLD_400);
+            g.setColor(highlighted ? ink : sky.raised());
+            bellIcon[i].setColor(focused ? Tokens.FOCUS_FILL : s == 1 ? Tokens.CURRENT_FILL : Tokens.GOLD_400);
             bell[i].setAlpha(1f);
         } else {
             g.setColor(0);
             g.setStroke(Ui.ipx(2), Tokens.BELL_OFF_BORDER);
-            bellIcon[i].setColor(dark ? ink : sky.quiet());
+            bellIcon[i].setColor(highlighted ? ink : sky.quiet());
             bell[i].setAlpha(0.7f);
         }
         bell[i].setBackground(g);
-        bell[i].setContentDescription(t.bell(on));
+        if (row[i] != null) row[i].setContentDescription(rowName[i].getText() + t.sep() + rowTime[i].getText() + t.sep() + rowSound[i].getText());
     }
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
         if (picker != null) return pickerKey(e);
+        if (chooser != null) return chooserKey(e);
         if (k == KeyEvent.KEYCODE_BACK) {
             if (e.getAction() == KeyEvent.ACTION_UP) finish();
             return true;
@@ -435,13 +489,15 @@ public class PrayerDayActivity extends Screen {
         int from = current();
         int to;
         if (from < 0) to = day.nextIndex;
+        else if (from == ADHKAR) to = k == KeyEvent.KEYCODE_DPAD_RIGHT ? HOME : k == KeyEvent.KEYCODE_DPAD_DOWN ? 0 : -1;
         else if (from == ROOM) to = k == KeyEvent.KEYCODE_DPAD_LEFT ? lastRow : (k == KeyEvent.KEYCODE_DPAD_UP ? HOME : -1);
         else if (k == KeyEvent.KEYCODE_DPAD_RIGHT) to = from == HOME ? -1 : ROOM;
-        else if (k == KeyEvent.KEYCODE_DPAD_LEFT) to = -1;
+        else if (k == KeyEvent.KEYCODE_DPAD_LEFT) to = from == HOME ? ADHKAR : -1;
         else if (from == HOME) to = k == KeyEvent.KEYCODE_DPAD_DOWN ? 0 : -1;
-        else if (k == KeyEvent.KEYCODE_DPAD_UP) to = from == 0 ? HOME : from - 1;
+        else if (k == KeyEvent.KEYCODE_DPAD_UP) to = from == 0 ? ADHKAR : from - 1;
         else to = Math.min(ROWS - 1, from + 1);
         if (to == HOME) homePill.requestFocus();
+        else if (to == ADHKAR) adhkarPill.requestFocus();
         else if (to == ROOM) roomButton.requestFocus();
         else if (to >= 0) row[to].requestFocus();
         return true;
@@ -457,7 +513,7 @@ public class PrayerDayActivity extends Screen {
         boolean ok = k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER;
         if (k == KeyEvent.KEYCODE_BACK || ok) {
             if (!up) pickerPressed = true;
-            else if (pickerPressed) closePicker(ok);
+            else if (pickerPressed && (!ok || pickerTouched)) closePicker(ok);
             return true;
         }
         if (e.getAction() == KeyEvent.ACTION_DOWN) {
@@ -466,6 +522,7 @@ public class PrayerDayActivity extends Screen {
             else if (k == KeyEvent.KEYCODE_DPAD_LEFT) v -= 5;
             else if (k == KeyEvent.KEYCODE_DPAD_UP) v = (v / 45 + 1) * 45;
             else if (k == KeyEvent.KEYCODE_DPAD_DOWN) v = ((v + 44) / 45 - 1) * 45;
+            if (v != pickerFacing) pickerTouched = true;
             pickerFacing = ((v % 360) + 360) % 360;
             renderPicker();
         }
@@ -475,6 +532,7 @@ public class PrayerDayActivity extends Screen {
     private int current() {
         View f = getCurrentFocus();
         if (f == homePill) return HOME;
+        if (f == adhkarPill) return ADHKAR;
         if (f == roomButton) return ROOM;
         for (int i = 0; i < ROWS; i++) if (row[i] == f) return i;
         return -1;

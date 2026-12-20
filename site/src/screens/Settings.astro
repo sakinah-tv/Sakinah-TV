@@ -366,7 +366,7 @@ const { t, lang } = ctx;
   .settings .rl { font-size: var(--font-size-body); font-weight: 500; line-height: 1.3; }
   .settings .rh { font-size: var(--font-size-caption); opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
   .settings .ctl { display: flex; align-items: center; flex: none; }
-  /* Editing: a ring in the focused row's ink (lapis on the gold row) around the control. */
+  /* Editing: a ring in the focused row's ink around the control. */
   .settings .srow.editing .ctl { padding: 6px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 3px var(--focus-text); }
   .settings .val { font-size: 24px; margin-inline-end: var(--space-2); }
   .settings .chev { flex: none; }
@@ -375,9 +375,9 @@ const { t, lang } = ctx;
   .settings .track { display: flex; padding: 6px; border-radius: var(--radius-pill); background: var(--color-lapis-900); }
   .settings .srow:focus .track { background: var(--color-seg-track-focused); }
   .settings .seg { height: 52px; padding: 0 var(--space-4); display: flex; align-items: center; border-radius: var(--radius-pill); font-size: var(--font-size-label); color: var(--color-mist-400); }
-  .settings .seg.on { background: var(--color-current-fill); color: var(--color-current-text); }
+  .settings .seg.on { background: var(--color-card-fill); color: var(--color-card-text); }
   .settings .srow:focus .seg { color: var(--focus-text); }
-  .settings .srow:focus .seg.on { background: var(--color-lapis-900); color: var(--color-plaster-100); box-shadow: inset 0 0 0 3px var(--color-plaster-100); }
+  .settings .srow:focus .seg.on { background: var(--focus-text); color: var(--focus-fill); }
 
   .settings .stepb { width: 48px; height: 48px; border-radius: var(--radius-pill); background: var(--color-lapis-700); color: var(--color-plaster-100); display: grid; place-items: center; font-size: var(--font-size-body); }
   .settings .stepv { min-width: 150px; margin: 0 18px; text-align: center; font-size: var(--font-size-body); }
@@ -386,8 +386,8 @@ const { t, lang } = ctx;
   .settings .switch i { width: 36px; height: 36px; border-radius: 50%; background: var(--color-mist-400); }
   .settings .switch.on { background: var(--color-gold-400); justify-content: flex-end; }
   .settings .switch.on i { background: var(--color-lapis-900); }
-  .settings .srow:focus .switch.on { background: var(--color-lapis-900); }
-  .settings .srow:focus .switch.on i { background: var(--color-gold-400); }
+  .settings .srow:focus .switch.on { background: var(--focus-text); }
+  .settings .srow:focus .switch.on i { background: var(--focus-fill); }
 
   /* What's new: a read-only page in the rows' place (SettingsActivity.newsPage). */
   .settings .news {
@@ -396,7 +396,7 @@ const { t, lang } = ctx;
   }
   .settings .news::-webkit-scrollbar { display: none; }
   /* In the page: a soft gold outline, while the open section keeps its own ring. */
-  .settings .news:focus { box-shadow: inset 0 0 0 2px var(--color-gold-400-60); }
+  .settings .news:focus { box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color); }
   .settings .nv { font-size: var(--font-size-body); font-weight: 500; color: var(--color-gold-400); }
   .settings .nv:not(:first-child) { margin-top: 28px; }
   .settings .nl { margin-top: 10px; font-size: 24px; color: var(--color-plaster-100); white-space: pre-wrap; }

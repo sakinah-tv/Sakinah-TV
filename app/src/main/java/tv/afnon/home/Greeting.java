@@ -64,7 +64,7 @@ final class Greeting extends FrameLayout {
         new Thread(() -> {
             Bitmap b;
             try {
-                b = picture(sky);
+                b = picture(s, sky, Views.of(s, new java.util.Date()));
             } catch (OutOfMemoryError e) {
                 b = null;
             }
@@ -77,7 +77,7 @@ final class Greeting extends FrameLayout {
         }, "greeting").start();
     }
 
-    static Bitmap picture(Sky sky) {
+    static Bitmap picture(android.content.Context context, Sky sky, String view) {
         Bitmap b = Bitmap.createBitmap(Ui.ipx(1920), Ui.ipx(1080), Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(b);
         c.scale(Ui.scale, Ui.scale);
@@ -103,22 +103,24 @@ final class Greeting extends FrameLayout {
         p.setShader(new LinearGradient(0, CY - R, 0, CY + R, sky.window, new float[] {0, 0.45f, 0.74f, 0.92f}, Shader.TileMode.CLAMP));
         c.drawRect(CX - 400, CY - 400, CX + 400, CY + 400, p);
         p.setShader(null);
-        c.save();
-        c.translate(534, 480);
-        WindowView.fill(c, p, Scenes.RIDGE, Sky.mix(sky.window[2], sky.ground, 0.28f), 0.7f);
-        c.restore();
-        boolean haram = sky.occasion == Occasion.EID_ADHA;
-        p.setColor(sky.ground);
-        c.drawRect(560, haram ? 794 : 832, 1360, 940, p);
-        if (haram) {
+        if (sky.occasion == Occasion.EID_ADHA) {
+            // Eid al-Adha is the Haram's, wherever the window is that day.
+            c.save();
+            c.translate(534, 480);
+            WindowView.fill(c, p, Scenes.RIDGE, Sky.mix(sky.window[2], sky.ground, 0.28f), 0.7f);
+            c.restore();
+            p.setColor(sky.ground);
+            c.drawRect(560, 794, 1360, 940, p);
             p.setColor(Sky.mix(sky.ground, 0xFF000000, 0.2f));
             c.drawRect(560, 829, 1360, 940, p);
+            c.save();
+            c.translate(189, 407);
+            c.scale(1.1f, 1.1f);
+            WindowView.place(c, p, sky);
+            c.restore();
+        } else {
+            Vista.view(context, c, p, sky, view, CX - 341, 545, 0.8f, false);
         }
-        c.save();
-        c.translate(haram ? 189 : 696, haram ? 407 : 585);
-        c.scale(haram ? 1.1f : 0.62f, haram ? 1.1f : 0.62f);
-        WindowView.place(c, p, sky);
-        c.restore();
         c.save();
         c.translate(CX, CY);
         c.scale(330, 180);

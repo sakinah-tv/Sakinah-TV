@@ -1,7 +1,8 @@
 # Tested TVs
 
-Which TVs Afnon has run on, and what is known to work on each. Only what was checked is listed; a dash
-means the source doesn't say. Ran it on another TV? Tell us in an issue (see
+Which TVs this app has run on, and what is known to work on each. Only what was checked is listed; a dash
+means the source doesn't say. Of Sakinah TV, only trial builds have run so far, on the TCL 55P7K; the other rows were tested with Afnon, whose
+code for those brands it shares. Ran it on another TV? Tell us in an issue (see
 [CONTRIBUTING.md](../CONTRIBUTING.md#2-add-your-tv)), even if everything worked.
 
 | Brand | Model | Android | Chip / firmware | Status | Source |

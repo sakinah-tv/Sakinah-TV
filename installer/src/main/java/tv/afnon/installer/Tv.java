@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
  * Worker thread only.
  */
 final class Tv {
-    private static final String SETUP = "content://tv.afnon.home.setup/";
+    private static final String SETUP = "content://tv.sakinah.home.setup/";
     /** What the cleanup turned off, one package a line, kept on the TV so any phone can undo it. */
     static final String CLEANED = "/data/local/tmp/afnon-cleaned.txt";
 
@@ -37,6 +37,27 @@ final class Tv {
         Matcher m = Pattern.compile("versionName=(\\S+)")
                 .matcher(adb.shell("dumpsys package " + Setup.PACKAGE + " | grep -m1 versionName").out);
         return m.find() ? m.group(1) : null;
+    }
+
+    /** The TV's maker and model, as it names itself ("TCL 55P7K"). */
+    String name() throws IOException, InterruptedException {
+        return adb.shell("echo $(getprop ro.product.manufacturer) $(getprop ro.product.model)").out.trim();
+    }
+
+    /**
+     * The original Afnon (and its trial build) if it is on: it would call every prayer a second time, and both write
+     * the same remote-button table.
+     */
+    List<String> afnons() throws IOException, InterruptedException {
+        List<String> on = new ArrayList<>();
+        for (String line : adb.shell("pm list packages -e tv.afnon.home").out.split("\n"))
+            if (line.trim().matches("package:tv\\.afnon\\.home[.\\w]*")) on.add(line.trim().substring(8));
+        return on;
+    }
+
+    /** Off, not uninstalled: the TV's own app settings turn it back on, with what was set in it. */
+    void turnOff(List<String> packages) throws IOException, InterruptedException {
+        for (String p : packages) adb.shell("pm disable-user --user 0 " + p);
     }
 
     /** A query on Afnon's setup provider (its JSON), or null when this Afnon has none (0.5 and older). */

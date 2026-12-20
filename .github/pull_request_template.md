@@ -20,6 +20,6 @@
 - [ ] D-pad focus works from every edge, and Back from every screen.
 - [ ] No new dependencies, timers, services or network access.
 - [ ] Quranic text and prayer names are exact (surah:ayah given).
-- [ ] If a screen's layout changed, its component in `site/src/screens/` is updated too.
+- [ ] If a screen's look changed, its picture in `docs/screenshots/` is updated too.
 - [ ] `CHANGELOG.md` has a line under Unreleased.
 - [ ] No personal data in screenshots or logs (Wi-Fi names, IPs, serials), and no `state/` or `local.properties`.

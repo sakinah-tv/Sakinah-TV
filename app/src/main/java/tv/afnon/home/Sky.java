@@ -14,11 +14,14 @@ final class Sky {
     /** The four colours that fill the dome's stars on an occasion; null on ordinary days, when it is plain. */
     final int[] inlay;
     final int sun, ground, light, shade;
+    /** FAJR to ISHA: how much of their own colours the country views keep (Views). */
+    final int hour;
     final Occasion occasion;
     /** The same for the same colours: what is drawn from them is drawn again only when it changes. */
     final String key;
 
-    private Sky(int[] c, Occasion occasion, String key) {
+    private Sky(int[] c, int hour, Occasion occasion, String key) {
+        this.hour = hour;
         System.arraycopy(c, 0, window, 0, 4);
         sun = c[4];
         ground = c[5];
@@ -30,7 +33,7 @@ final class Sky {
         this.key = key;
     }
 
-    private static final int FAJR = 0, DAY = 1, ASR = 2, MAGHRIB = 3, ISHA = 4;
+    static final int FAJR = 0, DAY = 1, ASR = 2, MAGHRIB = 3, ISHA = 4;
 
     static Sky at(PrayerDay day, Date now, Occasion occasion) {
         int hour = day.nextIndex == PrayerDay.FAJR ? ISHA
@@ -48,7 +51,7 @@ final class Sky {
             c = o;
         }
         if (Tokens.night) for (int i = 0; i < c.length; i++) c[i] = dim(c[i]);
-        return new Sky(c, occasion, hour + "/" + occasion + "/" + Tokens.night);
+        return new Sky(c, hour, occasion, hour + "/" + occasion + "/" + Tokens.night);
     }
 
     /** The hour an occasion's colours were chosen for. */
@@ -120,6 +123,9 @@ final class Sky {
                 Tokens.OCCASION_MAWLID_INLAY_2, Tokens.OCCASION_MAWLID_INLAY_3, Tokens.OCCASION_MAWLID_INLAY_4};
         }
     }
+
+    /** The occasion has a place of its own in the window; on every other day it shows a country. */
+    boolean placed() { return occasion == Occasion.EID_ADHA || occasion == Occasion.MAWLID || occasion == Occasion.NEW_YEAR; }
 
     // ---------------------------------------------------------------- surfaces
 

@@ -1,9 +1,6 @@
 package tv.afnon.home;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
@@ -12,6 +9,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -19,24 +17,39 @@ import java.util.Date;
 import java.util.Random;
 
 /**
- * The screensaver (design/Screensaver.dc.html), as the TV's system screensaver so it starts from any app after
- * the idle timeout: black, a dim arch outline, the clock, the date and the next prayer. The whole group moves to
- * a new spot every 60 seconds, fading out and in, so nothing burns into the panel. Not interactive: any key wakes
- * the TV back to whatever was on.
+ * The screensaver, as the TV's system screensaver so it starts from any app after the idle timeout: a Muslim country's
+ * landmark across the whole screen at the hour's light, with the clock, the next prayer and a line about the place. It
+ * starts with the window's country and goes on to the next every ten minutes; the words move a little each minute, so
+ * nothing stays on the same pixels. Not interactive: any key wakes the TV back to whatever was on.
  */
 public class AfnonDream extends DreamService {
 
-    private static final float W = 440, H = 640;
-    private static final long DRIFT_MS = 60_000, FADE_MS = 800;
+    private static final long DRIFT_MS = 60_000, VIEW_MS = 10 * 60_000, FADE_MS = 1600;
 
     /** True while the screensaver is showing; the reminders wait for it, and it steps aside for the call. */
     static boolean running;
+
+    /** Whether this is the screensaver chosen on the TV: 1 yes, 0 another one, -1 where the TV won't say. */
+    static int chosen(android.content.Context c) {
+        try {
+            String s = android.provider.Settings.Secure.getString(c.getContentResolver(), "screensaver_components");
+            return s == null ? -1 : s.startsWith(c.getPackageName() + "/") ? 1 : 0;
+        } catch (SecurityException e) {
+            return -1;
+        }
+    }
 
     private final Handler tick = new Handler(Looper.getMainLooper());
     private final Random random = new Random();
     private Text t;
     private FrameLayout root, group;
-    private TextView clock, date, next, left;
+    /** The place on show, and the next one fading in over it. */
+    private ImageView front, back;
+    private TextView clock, date, next, place, fact;
+    private Typeface label;
+    private int viewStep;
+    private long lastView;
+    private boolean drawing;
     /** The clock's ص/م font where its digits are Marcellus; else null. */
     private Typeface marker;
     private PrayerDay day;
@@ -53,7 +66,8 @@ public class AfnonDream extends DreamService {
         public void run() {
             render();
             long now = System.currentTimeMillis();
-            if (now - lastDrift >= DRIFT_MS) drift(true);
+            if (now - lastDrift >= DRIFT_MS) drift();
+            if (now - lastView >= VIEW_MS && !dark) showView(false);
             tick.postDelayed(this, 1000 - (now % 1000) + 5);
         }
     };
@@ -72,6 +86,7 @@ public class AfnonDream extends DreamService {
 
         Typeface ui = getResources().getFont(R.font.alexandria_regular);
         Typeface display = getResources().getFont(t.ar ? R.font.amiri_regular : R.font.marcellus_regular);
+        label = t.ar ? getResources().getFont(R.font.amiri_bold) : display;
         // The clock in Marcellus also in Arabic with Western digits, its ص/م in Amiri (Screen.marcellusDigits).
         Typeface numbers = Screen.marcellusDigits(t) ? getResources().getFont(R.font.marcellus_regular) : display;
         marker = numbers != display ? display : null;
@@ -79,52 +94,62 @@ public class AfnonDream extends DreamService {
         root = new FrameLayout(this);
         root.setBackgroundColor(Tokens.SCREENSAVER_GROUND);
         root.setLayoutDirection(t.ar ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        front = new ImageView(this);
+        back = new ImageView(this);
+        for (ImageView v : new ImageView[] {front, back}) {
+            v.setAlpha(0f);
+            v.setScaleType(ImageView.ScaleType.FIT_XY);
+            root.addView(v, new FrameLayout.LayoutParams(-1, -1));
+        }
 
         group = new FrameLayout(this);
-        group.addView(new Outline(this), new FrameLayout.LayoutParams(-1, -1));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setGravity(Gravity.CENTER_HORIZONTAL);
-        clock = text(numbers, 128, ink);
+        col.setClipChildren(false);
+        clock = text(numbers, 210, ink);
         clock.setTextDirection(t.ar ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
-        date = text(ui, 24, dim);
-        View rule = new View(this);
-        rule.setBackgroundColor(Tokens.SCREENSAVER_ARCH_LINE);
-        next = text(ui, 28, gold);
-        next.setTextDirection(t.ar ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
-        left = text(ui, 24, dim);
+        date = text(ui, 28, dim);
+        next = text(ui, 34, gold);
         col.addView(clock, wrap(0));
-        col.addView(date, wrap(10));
-        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(Ui.ipx(80), Math.max(1, Ui.ipx(1)));
-        rlp.topMargin = Ui.ipx(10 + 18);
-        rlp.bottomMargin = Ui.ipx(18);
-        col.addView(rule, rlp);
-        col.addView(next, wrap(10));
-        col.addView(left, wrap(10));
+        col.addView(date, wrap(12));
+        col.addView(next, wrap(18));
         radioRow = new LinearLayout(this);
         radioRow.setGravity(Gravity.CENTER_VERTICAL);
         radioBars = new RadioBars(this, 3);
         radioBars.setColor(gold);
         radioRow.addView(radioBars, new LinearLayout.LayoutParams(Ui.ipx(22), Ui.ipx(20)));
-        radioText = text(ui, 22, dim);
+        radioText = text(ui, 24, dim);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(-2, -2);
         tlp.setMarginStart(Ui.ipx(12));
         radioRow.addView(radioText, tlp);
-        col.addView(radioRow, wrap(22));
+        col.addView(radioRow, wrap(26));
         Screen.lineHeight(clock, 1f);
         FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-1, -2, Gravity.TOP);
-        clp.leftMargin = Ui.ipx(20);
-        clp.rightMargin = Ui.ipx(20);
-        clp.topMargin = Ui.ipx(190);
+        clp.topMargin = Ui.ipx(170);
         group.addView(col, clp);
+
+        LinearLayout foot = new LinearLayout(this);
+        foot.setOrientation(LinearLayout.VERTICAL);
+        foot.setClipChildren(false);
+        place = text(label, 44, ink);
+        fact = text(ui, 25, dim);
+        for (TextView v : new TextView[] {place, fact}) {
+            v.setGravity(Gravity.START);
+            v.setTextDirection(t.ar ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
+            foot.addView(v, new LinearLayout.LayoutParams(-2, -2));
+        }
+        Screen.lineHeight(place, 1.2f);
+        ((LinearLayout.LayoutParams) fact.getLayoutParams()).topMargin = Ui.ipx(8);
+        FrameLayout.LayoutParams flp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
+        flp.setMarginStart(Ui.ipx(96));
+        flp.setMarginEnd(Ui.ipx(96));
+        flp.bottomMargin = Ui.ipx(72);
+        group.addView(foot, flp);
         group.setClipChildren(false);
         root.setClipChildren(false);
-        // Pinned to the physical top-left, so the drift's translation means the same in Arabic and English.
-        root.addView(group, new FrameLayout.LayoutParams(Ui.ipx(W), Ui.ipx(H), Gravity.TOP | Gravity.LEFT));
+        root.addView(group, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
-
-        // The design's own spot first; drifting starts a minute later.
-        place(1140, 250);
         lastDrift = System.currentTimeMillis();
     }
 
@@ -135,6 +160,8 @@ public class AfnonDream extends DreamService {
         day = null;
         dreamStart = System.currentTimeMillis();
         tick.removeCallbacks(everySecond);
+        viewStep = 0;
+        showView(true);
         everySecond.run();
     }
 
@@ -170,12 +197,11 @@ public class AfnonDream extends DreamService {
             boolean h24 = Prefs.clock24(this);
             clock.setText(Screen.clock(t, now, h24, 0.35f, marker));
             date.setText(t.d(Screen.weekday(t, day) + t.sep() + day.hijriDay + " " + t.hijriMonths()[day.hijriMonth]));
-            String[] names = t.prayerNames();
-            if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
-            next.setText(names[day.nextIndex] + " " + Screen.clock(t, day.nextTime, h24, 1f));
         }
         long secs = Screen.secondsUntil(day.nextTime, now);
-        left.setText(t.inMinutes((secs + 59) / 60, Screen.duration(secs, false)));
+        String[] names = t.prayerNames();
+        if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
+        next.setText(names[day.nextIndex] + " " + t.inMinutes((secs + 59) / 60, Screen.duration(secs, false)));
         renderRadio(now.getTime());
     }
 
@@ -184,7 +210,7 @@ public class AfnonDream extends DreamService {
         boolean on = Radio.on();
         radioRow.setVisibility(on ? View.VISIBLE : View.GONE);
         if (on) {
-            radioText.setText(t.station(Radio.station(this)) + t.sep() + t.radioStatus(Radio.state()));
+            radioText.setText(t.stationChoice(Radio.station(this)) + t.sep() + t.radioStatus(Radio.station(this), Radio.state()));
             radioBars.setLive(Radio.state() == Radio.PLAYING);
         }
         int minutes = Prefs.radioScreenOff(this);
@@ -200,7 +226,7 @@ public class AfnonDream extends DreamService {
         if (dark == on) return;
         dark = on;
         if (on && ScreenOffActivity.audioOnly(this)) return;
-        if (group != null) group.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
+        if (group != null) for (View v : new View[] {group, front, back}) v.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
         if (getWindow() != null) {
             android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
             lp.screenBrightness = on ? android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_OFF
@@ -209,24 +235,53 @@ public class AfnonDream extends DreamService {
         }
     }
 
-    /** Fades the group out, moves it to a random spot inside the safe area (96 inline, 56 block), fades it in. */
-    private void drift(boolean animate) {
+    /** The words step a little within the margins, each minute somewhere else. */
+    private void drift() {
         lastDrift = System.currentTimeMillis();
-        float x = 96 + random.nextFloat() * (1920 - 2 * 96 - W);
-        float y = 56 + random.nextFloat() * (1080 - 2 * 56 - H);
-        if (!animate) {
-            place(x, y);
-            return;
-        }
-        group.animate().alpha(0f).setDuration(FADE_MS).withEndAction(() -> {
-            place(x, y);
-            group.animate().alpha(1f).setDuration(FADE_MS).start();
-        }).start();
+        group.animate().translationX(Ui.px((random.nextFloat() - 0.5f) * 72)).translationY(Ui.px((random.nextFloat() - 0.5f) * 48))
+            .setDuration(FADE_MS).start();
     }
 
-    private void place(float x, float y) {
-        group.setTranslationX(Ui.px(x));
-        group.setTranslationY(Ui.px(y));
+    /** The window's country first, or the one chosen; then each in turn, drawn on a worker and faded in. */
+    private void showView(boolean first) {
+        if (drawing) return;
+        long at = System.currentTimeMillis();
+        lastView = at;
+        Date now = new Date(at);
+        PrayerDay d = new PrayerDay(this, now);
+        Sky sky = Sky.at(d, now, Occasion.of(d, Prefs.occasions(this)));
+        String[] all = Views.all(this);
+        int from = java.util.Arrays.asList(all).indexOf(Views.of(this, now));
+        if (!first && Prefs.view(this).isEmpty()) viewStep++;
+        String view = all[(from + viewStep) % all.length];
+        boolean up = !now.before(d.times[PrayerDay.SUNRISE]) && now.before(d.times[PrayerDay.MAGHRIB]);
+        drawing = true;
+        new Thread(() -> {
+            Bitmap b;
+            try {
+                b = Vista.wide(this, sky, view, d.hijriDay, up);
+            } catch (OutOfMemoryError e) {
+                b = null;   // black, with the same words
+            }
+            Bitmap done = b;
+            tick.post(() -> {
+                drawing = false;
+                if (!running) return;
+                place.setText(t.place(Views.place(this, t, view), Views.city(this, t, view)));
+                fact.setText(Views.country(this, t, view) + t.sep() + Views.fact(this, t, view));
+                ImageView old = front;
+                front = back;
+                back = old;
+                front.setImageBitmap(done);
+                front.bringToFront();
+                group.bringToFront();
+                front.setAlpha(0f);
+                front.animate().alpha(Tokens.night ? 0.6f : 1).setDuration(FADE_MS).withEndAction(() -> {
+                    old.setAlpha(0f);
+                    old.setImageBitmap(null);
+                }).start();
+            });
+        }, "screensaver").start();
     }
 
     private TextView text(Typeface tf, float size, int color) {
@@ -235,6 +290,7 @@ public class AfnonDream extends DreamService {
         v.setTextSize(TypedValue.COMPLEX_UNIT_PX, Ui.px(size));
         v.setTextColor(color);
         v.setGravity(Gravity.CENTER_HORIZONTAL);
+        v.setSingleLine(true);
         return v;
     }
 
@@ -242,30 +298,5 @@ public class AfnonDream extends DreamService {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
         lp.topMargin = Ui.ipx(top);
         return lp;
-    }
-
-    /** The arch's open outline: M2 580 L2 230 C2 120 100 52 220 2 C340 52 438 120 438 230 L438 580. */
-    private static final class Outline extends View {
-        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Path path = new Path();
-
-        Outline(Context c) {
-            super(c);
-            p.setStyle(Paint.Style.STROKE);
-            p.setColor(Tokens.SCREENSAVER_ARCH_LINE);
-        }
-
-        @Override
-        protected void onDraw(Canvas c) {
-            float k = getWidth() / W;
-            p.setStrokeWidth(2 * k);
-            path.reset();
-            path.moveTo(2 * k, 580 * k);
-            path.lineTo(2 * k, 230 * k);
-            path.cubicTo(2 * k, 120 * k, 100 * k, 52 * k, 220 * k, 2 * k);
-            path.cubicTo(340 * k, 52 * k, 438 * k, 120 * k, 438 * k, 230 * k);
-            path.lineTo(438 * k, 580 * k);
-            c.drawPath(path, p);
-        }
     }
 }

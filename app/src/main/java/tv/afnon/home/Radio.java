@@ -17,8 +17,9 @@ import java.util.List;
 
 /**
  * Quran radio, streamed live: Cairo's إذاعة القرآن الكريم (98.2 FM) by default, or another station from
- * {@link #STATIONS} (Settings → Radio). One player for the whole app: Home's pill and card start and stop it, the
- * screensaver shows it, and it keeps playing while Afnon is in the background.
+ * {@link #STATIONS} (Settings → Radio). One player for the whole app: Home's Radio and Quran cards share it,
+ * the screensaver shows it, and opening another app stops it. The Quran card also plays one surah after another
+ * ({@link Surahs}), which, unlike a live stream, keeps its place.
  *
  * <p>Sound: it takes the audio focus, so another app playing sound stops it; the call to prayer takes the focus
  * for a while, which pauses it, and it comes back afterwards (Settings → Radio). A dropped stream reconnects.
@@ -31,8 +32,18 @@ final class Radio {
         final String id, ar, en, whereAr, whereEn, url;
         /** A reciter's around-the-clock channel rather than a broadcast station. */
         final boolean reciter;
+        /** The surah this is, from {@link Surahs}; 0 for anything live. */
+        final int surah;
 
         Station(String id, String ar, String en, String whereAr, String whereEn, String url, boolean reciter) {
+            this(id, ar, en, whereAr, whereEn, url, reciter, 0);
+        }
+
+        Station(String id, String ar, String en, String whereAr, String whereEn, String url, int surah) {
+            this(id, ar, en, whereAr, whereEn, url, true, surah);
+        }
+
+        private Station(String id, String ar, String en, String whereAr, String whereEn, String url, boolean reciter, int surah) {
             this.id = id;
             this.ar = ar;
             this.en = en;
@@ -40,6 +51,7 @@ final class Radio {
             this.whereEn = whereEn;
             this.url = url;
             this.reciter = reciter;
+            this.surah = surah;
         }
 
         static Station reciter(String id, String ar, String en) {
@@ -91,27 +103,88 @@ final class Radio {
         Station.reciter("mohammad_rashad_alshareef", "محمد رشاد الشريف", "Mohammad Rashad Al-Shareef"),
     };
 
-    static int stationIndex(Context c) {
-        String id = Prefs.of(c).getString("station", "cairo");
-        for (int i = 0; i < STATIONS.length; i++) if (STATIONS[i].id.equals(id)) return i;
-        return 0;
-    }
-
     static Station station(Context c) {
-        return STATIONS[stationIndex(c)];
+        String id = Prefs.of(c).getString("station", "cairo");
+        if (id.equals(Surahs.ID)) return Surahs.chosen(c);
+        for (Station s : STATIONS) if (s.id.equals(id)) return s;
+        return STATIONS[0];
     }
 
-    /** Picks another station; if the radio is on, it moves there at once (after the adhan, if paused for it). */
-    static void switchTo(Context c, int index) {
-        Prefs.of(c).edit().putString("station", STATIONS[index].id).apply();
-        if (wanted && state != PAUSED) {
+    private static String choiceKey(boolean reciter) {
+        return reciter ? "last_reciter" : "last_broadcast";
+    }
+
+    /** The old single station preference also seeds the matching card on upgrade. */
+    static Station choice(Context c, boolean reciter) {
+        String id = Prefs.of(c).getString(choiceKey(reciter), station(c).id);
+        if (reciter && id.equals(Surahs.ID)) return Surahs.chosen(c);
+        Station first = null;
+        for (Station s : STATIONS) {
+            if (s.reciter != reciter) continue;
+            if (s.id.equals(id)) return s;
+            if (first == null) first = s;
+        }
+        return first;
+    }
+
+    static boolean active(Context c, boolean reciter) {
+        return wanted && station(c).reciter == reciter;
+    }
+
+    /** Changing the idle card's selection leaves the other card playing. */
+    static void remember(Context c, Station s) {
+        if (!active(c, !s.reciter)) {
+            switchTo(c, s);
+            return;
+        }
+        if (s.surah > 0 && !s.url.equals(Surahs.chosen(c).url)) Surahs.choose(c, s);
+        Prefs.of(c).edit().putString(choiceKey(s.reciter), s.id).apply();
+    }
+
+    /** A surah picked to be heard now, from its beginning, even when it is the one playing or left halfway. */
+    static void recite(Context c, Station s) {
+        if (wanted) release();
+        Surahs.choose(c, s);
+        setStation(c, s);
+        if (!wanted) start(c);
+        else if (state != PAUSED) {
             failures = 0;
             connect();
         }
     }
 
+    private static void setStation(Context c, Station s) {
+        Station previous = station(c);
+        Prefs.of(c).edit().putString(choiceKey(previous.reciter), previous.id)
+            .putString(choiceKey(s.reciter), s.id).putString("station", s.id).apply();
+    }
+
+    static void switchTo(Context c, Station s) {
+        boolean other = !station(c).url.equals(s.url);
+        // Before anything is written: the surah playing now keeps its place.
+        if (wanted && other) release();
+        if (s.surah > 0 && !s.url.equals(Surahs.chosen(c).url)) Surahs.choose(c, s);
+        setStation(c, s);
+        if (wanted && other && state != PAUSED) {
+            failures = 0;
+            connect();
+        }
+    }
+
+    static void play(Context c, boolean reciter) {
+        switchTo(c, choice(c, reciter));
+        start(c);
+    }
+
+    static void toggle(Context c, boolean reciter) {
+        if (active(c, reciter)) stop();
+        else play(c, reciter);
+    }
+
     static final int OFF = 0, CONNECTING = 1, PLAYING = 2, RETRYING = 3, PAUSED = 4;
     static final int BANDS = 5;
+    /** Less than this from where a surah began or ends is its beginning or its end. */
+    private static final int NEAR_MS = 4000;
 
     interface Listener {
         void onRadio(int state);
@@ -125,6 +198,8 @@ final class Radio {
     private static AudioFocusRequest focus;
     private static WifiManager.WifiLock wifiLock;
     private static int state = OFF, failures;
+    /** Where in the surah this connection began. */
+    private static int from;
     /** The listener asked for it; stays true through reconnects and the adhan's pause. */
     private static boolean wanted;
     /** Lowered under a short sound (a spoken reminder, an adhan being tried in Settings) until it ends. */
@@ -136,6 +211,22 @@ final class Radio {
     static volatile boolean measured;
 
     private static final Runnable reconnect = Radio::connect;
+
+    // Give the next in-app screen time to resume. Remote shortcuts also leave the launcher,
+    // even on TVs where the accessibility service is off and the next app never requests audio.
+    private static final Runnable stopInBackground = () -> {
+        if (!wanted || AfnonDream.running) return;
+        PowerManager power = app.getSystemService(PowerManager.class);
+        if (power == null || power.isInteractive()) stop();
+    };
+
+    static void screenResumed() {
+        handler.removeCallbacks(stopInBackground);
+    }
+
+    static void screenPaused() {
+        if (wanted) handler.postDelayed(stopInBackground, 700);
+    }
 
     private Radio() {}
 
@@ -169,6 +260,7 @@ final class Radio {
     }
 
     static void stop() {
+        handler.removeCallbacks(stopInBackground);
         wanted = false;
         ducked = false;
         release();
@@ -204,6 +296,8 @@ final class Radio {
             if (p != player) return;
             failures = 0;
             volume(p);
+            from = station(app).surah > 0 ? Surahs.place(app) : 0;
+            if (from > 0) p.seekTo(from);
             p.start();
             startVisualizer(p);
             // It has failed to attach once right after start; one more try a moment later.
@@ -214,13 +308,43 @@ final class Radio {
             if (p == player) retry();
             return true;
         });
-        // A live stream never completes; if it does, the connection dropped.
-        mp.setOnCompletionListener(p -> { if (p == player) retry(); });
+        mp.setOnCompletionListener(p -> { if (p == player) ended(p); });
         try {
             mp.setDataSource(station(app).url);
             mp.prepareAsync();
         } catch (Exception e) {
             retry();
+        }
+    }
+
+    /**
+     * A live stream never completes; if it does, the connection dropped. A surah that did end is followed by the
+     * next one, and An-Nas by silence.
+     */
+    private static void ended(MediaPlayer p) {
+        Station s = station(app);
+        int at = p.getCurrentPosition();
+        if (s.surah == 0 || (p.getDuration() - at > NEAR_MS && at - from > NEAR_MS)) {
+            retry();
+            return;
+        }
+        release();
+        Surahs.choose(app, Surahs.station(s.surah == Surahs.COUNT ? 1 : s.surah + 1, Surahs.reciter(app)));
+        if (s.surah == Surahs.COUNT) stop();
+        else {
+            failures = 0;
+            connect();
+        }
+    }
+
+    /** The surah playing is remembered with its place: as it stops, and by {@link PrayerWatch}'s timer until then. */
+    static void keepPlace() {
+        if (player == null || state != PLAYING || app == null || station(app).surah == 0) return;
+        try {
+            int at = player.getCurrentPosition();
+            if (at > NEAR_MS) Surahs.keepPlace(app, at);
+        } catch (IllegalStateException ignored) {
+            // It failed meanwhile; the last place stands.
         }
     }
 
@@ -235,6 +359,7 @@ final class Radio {
 
     private static void release() {
         handler.removeCallbacks(reconnect);
+        keepPlace();
         stopVisualizer();
         if (player != null) {
             MediaPlayer p = player;
@@ -357,9 +482,15 @@ final class Radio {
 
     // ---------------------------------------------------------------- the bars
 
-    /** The live loudness for the bars. Needs RECORD_AUDIO (granted at install); without it the bars just breathe. */
+    /** The live loudness for the bars. Needs optional RECORD_AUDIO; without it the bars just breathe. */
+    static void refreshVisualizer() {
+        if (player != null && state() == PLAYING && !measured) startVisualizer(player);
+    }
+
     private static void startVisualizer(MediaPlayer p) {
         stopVisualizer();
+        if (app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
         try {
             Visualizer v = new Visualizer(p.getAudioSessionId());
             int[] range = Visualizer.getCaptureSizeRange();

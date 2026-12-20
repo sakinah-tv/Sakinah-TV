@@ -98,6 +98,9 @@ export function makeText(lang: Lang, eastern = lang === 'ar') {
     bannerSub: (time: string, seconds: number) =>
       d((ar ? 'الأذان ' : 'Adhan ') + time + (ar ? ` · يختفي خلال ${seconds} ث` : ` · hides in ${seconds} s`)),
     station, stationWhere,
+    audioTitle: (reciter: boolean) => reciter ? (ar ? 'القرآن الكريم' : 'Quran') : (ar ? 'الإذاعة' : 'Radio'),
+    hintRadioMore: (reciter: boolean) => (ar ? 'اضغط مطولًا  ' : 'Hold OK  ')
+      + (reciter ? (ar ? 'القارئ' : 'Reciter') : s('stationRow')) + (ar ? ' وإطفاء الشاشة' : ', screen off'),
     radioStatus: (playing: boolean) => (playing ? (ar ? 'على الهواء' : 'On air') : ar ? 'متوقفة' : 'Off'),
     radioNote: () =>
       d(ar ? 'تستمر في الرئيسية وشاشة التوقف · تتوقف إذا شغّل تطبيق آخر صوتًا'

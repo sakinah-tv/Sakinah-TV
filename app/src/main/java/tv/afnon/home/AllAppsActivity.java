@@ -4,14 +4,12 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
-import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -33,8 +31,11 @@ public class AllAppsActivity extends Screen {
     private final List<FocusTile> tiles = new ArrayList<>();
     private List<String> apps = new ArrayList<>();
     private FocusTile backButton, chip;
-    private TextView chipLabel, chipTime, infoName, infoNote, count;
+    private TextView chipLabel, chipTime, infoName, infoNote, count, range;
     private int topRow;
+    /** The column Up and Down keep to, also past a shorter last row; Left and Right move it. */
+    private int column;
+    private List<String> names = new ArrayList<>(), notes = new ArrayList<>();
     private PrayerDay day;
     private long lastMinute = -1;
     /** The app to focus after a rebuild. */
@@ -57,6 +58,9 @@ public class AllAppsActivity extends Screen {
         Backdrop.page(root, sky, rtl);
         apps = Apps.sorted(this, t);
         tiles.clear();
+        names = new ArrayList<>();
+        for (String pkg : apps) names.add(Apps.name(this, t, pkg));
+        notes = Apps.twins(this, t, apps, names);
 
         backButton = new FocusTile(this, 36);
         backButton.setRest(sky.card(), Tokens.LINE_SOFT, 2);
@@ -73,7 +77,7 @@ public class AllAppsActivity extends Screen {
         TextView title = text(displayBold, 64, Tokens.PLASTER_100);
         title.setText(t.allTitle());
         count = text(ui400, 26, sky.quiet());
-        count.setText(t.d(String.valueOf(apps.size())));
+        count.setText(t.mostUsed());
         head.addView(title);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-2, -2);
         clp.setMarginStart(Ui.ipx(28));
@@ -113,17 +117,14 @@ public class AllAppsActivity extends Screen {
 
         float w = (1728 - (COLS - 1) * GAP) / COLS;
         for (int i = 0; i < apps.size(); i++) {
-            FocusTile tile = appTile(apps.get(i), i);
+            FocusTile tile = appTile(i);
             tiles.add(tile);
             placeTile(tile, 96 + (i % COLS) * (w + GAP), GRID_TOP + (i / COLS) * (TILE_H + GAP), w, TILE_H);
         }
 
         // Info bar: the focused app on the start side, key hints on the end side.
         FrameLayout bar = new FrameLayout(this);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(sky.card());
-        bg.setCornerRadius(Ui.px(18));
-        bar.setBackground(bg);
+        bar.setBackground(new Glass(Glass.PANEL, Sky.alpha(sky.shade, 0.76f)));
         bar.setPadding(Ui.ipx(32), Ui.ipx(24), Ui.ipx(32), Ui.ipx(24));
         LinearLayout who = new LinearLayout(this);
         who.setOrientation(LinearLayout.VERTICAL);
@@ -138,7 +139,7 @@ public class AllAppsActivity extends Screen {
         h.add(t.hintOpen());
         h.add(t.hintBackHome());
         for (int i = 0; i < h.size(); i++) {
-            TextView k = text(ui400, 22, sky.quiet());
+            TextView k = text(ui400, 24, sky.quiet());
             k.setText(h.get(i));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
             if (i > 0) lp.setMarginStart(Ui.ipx(36));
@@ -146,6 +147,8 @@ public class AllAppsActivity extends Screen {
         }
         bar.addView(keys, new FrameLayout.LayoutParams(-2, -2, Gravity.END | Gravity.CENTER_VERTICAL));
         place(bar, 96, 830, 1728, ViewGroup.LayoutParams.WRAP_CONTENT);
+        range = text(ui400, 22, sky.hint());
+        placeEnd(range, 96, 1000, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 
         setContentView(root);
         lastMinute = -1;
@@ -156,41 +159,13 @@ public class AllAppsActivity extends Screen {
         focusTile(start);
     }
 
-    private FocusTile appTile(String pkg, int index) {
-        FocusTile b = new FocusTile(this, Tokens.RADIUS_TILE);
-        b.setRest(sky.card(), sky.line(), 1.5f);
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(Ui.ipx(24), Ui.ipx(22), Ui.ipx(24), Ui.ipx(22));
-
-        FrameLayout top = new FrameLayout(this);
-        FrameLayout mono = new FrameLayout(this);
-        ImageView icon = new ImageView(this);
-        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        Apps.showIcon(icon, Apps.icon(this, pkg));
-        mono.addView(icon, new FrameLayout.LayoutParams(Ui.ipx(40), Ui.ipx(40), Gravity.CENTER));
-        top.addView(mono, new FrameLayout.LayoutParams(Ui.ipx(56), Ui.ipx(56), Gravity.START | Gravity.TOP));
-        String name = Apps.name(this, t, pkg);
-        TextView label = text(ui500, 26, Tokens.PLASTER_100);
-        label.setText(name);
-        label.setSingleLine(true);
-        label.setEllipsize(TextUtils.TruncateAt.END);
-        col.addView(top, new LinearLayout.LayoutParams(-1, Ui.ipx(56)));
-        col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1));
-        col.addView(label, new LinearLayout.LayoutParams(-1, -2));
-        b.addView(col, new FrameLayout.LayoutParams(-1, -1));
-
-        b.setLook(f -> {
-            int fg = f ? Tokens.FOCUS_TEXT : Tokens.PLASTER_100;
-            label.setTextColor(fg);
-            GradientDrawable g = new GradientDrawable();
-            g.setCornerRadius(Ui.px(14));
-            g.setColor(f ? Tokens.LAPIS_900 : sky.raised());
-            mono.setBackground(g);
-        });
+    private FocusTile appTile(int i) {
+        String pkg = apps.get(i), name = names.get(i), note = notes.get(i);
+        FocusTile b = appButton(name, Apps.icon(this, pkg), note);
+        b.setRest(Sky.alpha(sky.shade, 0.62f), 0, 0);
         b.setOnClickListener(v -> Apps.launch(this, pkg));
         b.setOnFocusChangeListener((v, has) -> {
-            if (has) info(name, removable(pkg) ? t.holdUninstall() : t.builtIn());
+            if (has) info(note.isEmpty() ? name : name + t.sep() + note, removable(pkg) ? t.holdUninstall() : t.builtIn());
         });
         return b;
     }
@@ -222,6 +197,11 @@ public class AllAppsActivity extends Screen {
 
     private void focusTile(int i) {
         if (i < 0 || i >= tiles.size()) return;
+        focusTile(i, i % COLS);
+    }
+
+    private void focusTile(int i, int keep) {
+        column = keep;
         int row = i / COLS;
         if (row < topRow) topRow = row;
         else if (row >= topRow + VISIBLE_ROWS) topRow = row - VISIBLE_ROWS + 1;
@@ -233,6 +213,12 @@ public class AllAppsActivity extends Screen {
             tile.setVisibility(r >= topRow && r < topRow + VISIBLE_ROWS ? View.VISIBLE : View.INVISIBLE);
         }
         tiles.get(i).requestFocus();
+        range.setText(t.range(topRow * COLS + 1, Math.min(tiles.size(), (topRow + VISIBLE_ROWS) * COLS), tiles.size()));
+    }
+
+    /** The tile in this row nearest the kept column. */
+    private void focusRow(int row) {
+        focusTile(Math.min(tiles.size() - 1, row * COLS + column), column);
     }
 
     private int current() {
@@ -268,20 +254,19 @@ public class AllAppsActivity extends Screen {
         int from = current();
         if (from == BACK_BTN) {
             if (k == KeyEvent.KEYCODE_DPAD_RIGHT) chip.requestFocus();
-            else if (k == KeyEvent.KEYCODE_DPAD_DOWN) focusTile(topRow * COLS);
+            else if (k == KeyEvent.KEYCODE_DPAD_DOWN) focusRow(topRow);
         } else if (from == CHIP) {
             if (k == KeyEvent.KEYCODE_DPAD_LEFT) backButton.requestFocus();
-            else if (k == KeyEvent.KEYCODE_DPAD_DOWN) focusTile(Math.min(tiles.size() - 1, topRow * COLS + COLS - 1));
+            else if (k == KeyEvent.KEYCODE_DPAD_DOWN) focusRow(topRow);
         } else if (from == NONE) {
             focusTile(0);
         } else {
-            int col = from % COLS;
+            int col = from % COLS, row = from / COLS;
             if (k == KeyEvent.KEYCODE_DPAD_LEFT && col > 0) focusTile(from - 1);
             else if (k == KeyEvent.KEYCODE_DPAD_RIGHT && col < COLS - 1 && from + 1 < tiles.size()) focusTile(from + 1);
-            else if (k == KeyEvent.KEYCODE_DPAD_DOWN && from + COLS < tiles.size()) focusTile(from + COLS);
-            else if (k == KeyEvent.KEYCODE_DPAD_DOWN && from / COLS < (tiles.size() - 1) / COLS) focusTile(tiles.size() - 1);
-            else if (k == KeyEvent.KEYCODE_DPAD_UP && from >= COLS) focusTile(from - COLS);
-            else if (k == KeyEvent.KEYCODE_DPAD_UP) (col < 3 ? backButton : chip).requestFocus();
+            else if (k == KeyEvent.KEYCODE_DPAD_DOWN && row < (tiles.size() - 1) / COLS) focusRow(row + 1);
+            else if (k == KeyEvent.KEYCODE_DPAD_UP && row > 0) focusRow(row - 1);
+            else if (k == KeyEvent.KEYCODE_DPAD_UP) (column < 3 ? backButton : chip).requestFocus();
         }
         return true;
     }
@@ -307,17 +292,30 @@ public class AllAppsActivity extends Screen {
         // The focused item's ring reaches past the card's padding.
         card.setClipToPadding(false);
         card.setPadding(Ui.ipx(48), Ui.ipx(40), Ui.ipx(48), Ui.ipx(40));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(sky.card());
-        bg.setCornerRadius(Ui.px(24));
-        bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
-        card.setBackground(bg);
+        Backdrop.panel(card, sky, rtl);
         TextView title = text(displayBold, 48, Tokens.GOLD_400);
-        String name = Apps.name(this, t, pkg);
-        title.setText(name);
-        title.setTextDirection(Apps.isLatin(name) ? View.TEXT_DIRECTION_LTR : View.TEXT_DIRECTION_RTL);
-        card.addView(title);
+        String name = names.get(menuFrom), twin = notes.get(menuFrom);
+        title.setText(t.uninstallAsk(name));
+        title.setSingleLine(true);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        // Which app it is, beyond doubt: its icon, and its package where the name alone could be another's.
+        LinearLayout which = new LinearLayout(this);
+        which.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.ImageView icon = new android.widget.ImageView(this);
+        Apps.showIcon(icon, Apps.icon(this, pkg));
+        which.addView(icon, new LinearLayout.LayoutParams(Ui.ipx(84), Ui.ipx(84)));
+        LinearLayout words = new LinearLayout(this);
+        words.setOrientation(LinearLayout.VERTICAL);
+        words.setClipChildren(false);
+        words.addView(title, new LinearLayout.LayoutParams(-1, -2));
         lineHeight(title, 1.2f);
+        TextView id = text(ui400, 22, sky.quiet());
+        id.setText(twin.isEmpty() ? t.uninstallNote() : twin);
+        words.addView(id);
+        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(0, -2, 1);
+        wlp.setMarginStart(Ui.ipx(28));
+        which.addView(words, wlp);
+        card.addView(which);
         for (int i = 0; i < labels.size(); i++) {
             FocusTile item = new FocusTile(this, 36);
             item.setFocusScale(1.04f);
@@ -336,7 +334,7 @@ public class AllAppsActivity extends Screen {
         }
         menu.addView(card, new FrameLayout.LayoutParams(Ui.ipx(820), -2, Gravity.CENTER));
         root.addView(menu, new FrameLayout.LayoutParams(-1, -1));
-        menuItems.get(0).requestFocus();
+        menuItems.get(menuItems.size() - 1).requestFocus();   // Cancel: one more press must not remove anything
     }
 
     private boolean menuKey(KeyEvent e) {

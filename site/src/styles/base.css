@@ -1,13 +1,7 @@
 /* Every colour, size and timing comes from tokens.css, generated from afnon-mihrab/tokens.json. */
 @import './tokens.css';
 
-@font-face { font-family: Alexandria; font-weight: 300; font-display: swap; src: url('../assets/fonts/alexandria_light.ttf'); }
-@font-face { font-family: Alexandria; font-weight: 400; font-display: swap; src: url('../assets/fonts/alexandria_regular.ttf'); }
-@font-face { font-family: Alexandria; font-weight: 500; font-display: swap; src: url('../assets/fonts/alexandria_medium.ttf'); }
-@font-face { font-family: Alexandria; font-weight: 600; font-display: swap; src: url('../assets/fonts/alexandria_semibold.ttf'); }
-@font-face { font-family: Amiri; font-weight: 400; font-display: swap; src: url('../assets/fonts/amiri_regular.ttf'); }
-@font-face { font-family: Amiri; font-weight: 700; font-display: swap; src: url('../assets/fonts/amiri_bold.ttf'); }
-@font-face { font-family: Marcellus; font-weight: 400; font-display: swap; src: url('../assets/fonts/marcellus_regular.ttf'); }
+@import './fonts.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--color-lapis-900); color: var(--color-plaster-100); color-scheme: dark; }
@@ -65,7 +59,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight); li
 .tv[data-latin-digits] .numbers { font-family: var(--font-family-display-en); font-weight: 400; }
 .tv[data-latin-digits] .numbers small { font-family: var(--font-family-display-ar); }
 
-/* A focusable tile, as FocusTile.java: rest look, then gold fill + plaster ring + scale on focus. */
+/* A focusable tile, as FocusTile.java: a translucent fill and a reflective edge on focus. */
 .ft {
   position: absolute;
   display: flex;
@@ -79,9 +73,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight); li
 }
 .ft:focus,
 .tv:not(:focus-within) [data-focus-start].ft {
-  background: var(--focus-fill);
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--focus-fill) 92%, transparent),
+    color-mix(in srgb, var(--focus-fill) 73%, transparent) 33%,
+    color-mix(in srgb, var(--focus-fill) 64%, transparent) 67%,
+    color-mix(in srgb, var(--focus-fill) 84%, transparent));
   color: var(--focus-text);
-  box-shadow: none;
+  box-shadow: inset 0 2px 6px color-mix(in srgb, var(--focus-ring-color) 45%, transparent);
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
   transform: scale(var(--focus-scale));

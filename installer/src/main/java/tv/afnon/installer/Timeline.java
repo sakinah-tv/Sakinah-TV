@@ -26,7 +26,7 @@ final class Timeline extends LinearLayout {
     Timeline(Context c, String... steps) {
         super(c);
         setOrientation(VERTICAL);
-        android.graphics.drawable.GradientDrawable bg = Ui.round(Ui.LAPIS_800, 18, c);
+        android.graphics.drawable.GradientDrawable bg = Ui.round(Ui.GLASS, 22, c);
         bg.setStroke(Ui.dp(c, 1), Ui.LINE_SOFT);
         setBackground(bg);
         int pad = Ui.dp(c, 18);
@@ -45,7 +45,7 @@ final class Timeline extends LinearLayout {
             row.addView(marks[i], mp);
             LinearLayout words = Ui.column(c);
             labels[i] = Ui.text(c, steps[i], Ui.MIST, 15, Ui.medium());
-            labels[i].setPadding(0, Ui.dp(c, 2), 0, 0);
+            labels[i].setPadding(0, Ui.dp(c, 2), 0, labels[i].getPaddingBottom());
             words.addView(labels[i]);
             notes[i] = Ui.small(c, "");
             notes[i].setVisibility(GONE);
@@ -144,7 +144,7 @@ final class Timeline extends LinearLayout {
             switch (state) {
                 case WAITING:
                     p.setStyle(Paint.Style.STROKE);
-                    p.setColor(0x669fb0cc);
+                    p.setColor(0x66a9abc9);
                     c.drawOval(r, p);
                     break;
                 case WORKING:

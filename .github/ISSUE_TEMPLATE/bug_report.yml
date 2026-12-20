@@ -33,8 +33,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Afnon version
-      description: "The release you installed, or `adb shell dumpsys package tv.afnon.home | grep versionName`."
+      label: Sakinah TV version
+      description: "The release you installed, or `adb shell dumpsys package tv.sakinah.home | grep versionName`."
       placeholder: "0.2.1"
     validations:
       required: true
@@ -47,5 +47,5 @@ body:
     id: logs
     attributes:
       label: Screenshots or logs
-      description: "Optional. `adb logcat -d | grep -i afnon` helps for crashes."
+      description: "Optional. `adb logcat -d | grep -i sakinah` helps for crashes."
       render: text

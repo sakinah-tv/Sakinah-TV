@@ -31,11 +31,11 @@ body:
   - type: textarea
     id: compare
     attributes:
-      label: Afnon's times against an official source
-      description: For one date, Afnon's six times next to the official ones. Link the source (ministry, awqaf or a local masjid's timetable).
+      label: Sakinah TV's times against an official source
+      description: For one date, Sakinah TV's six times next to the official ones. Link the source (ministry, awqaf or a local masjid's timetable).
       placeholder: |
         Date: 2026-10-22
-        Fajr  Afnon 04:31  official 04:30
+        Fajr  Sakinah TV 04:31  official 04:30
         ...
         Source: https://...
     validations:

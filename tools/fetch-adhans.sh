@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Downloads the adhan recordings into app/src/main/assets/adhan/. They come from
 # https://github.com/abodehq/Athan-MP3, which has no licence, so they are not committed to this repo.
-# Without them Afnon still works; the call screen just stays silent.
+# Without them Sakinah TV still works; the call screen just stays silent.
 set -e
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="$ROOT/app/src/main/assets/adhan"

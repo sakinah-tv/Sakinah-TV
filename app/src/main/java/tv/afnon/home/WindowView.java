@@ -25,7 +25,7 @@ final class WindowView extends View implements Screen.Arch {
     private final boolean rtl;
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG), picturePaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final Path lobes = lobes(), shown = new Path();
-    private int state = ArchView.REST;
+    private int state = REST;
     private Bitmap picture;
     private String key;
     private Sky sky;
@@ -46,9 +46,9 @@ final class WindowView extends View implements Screen.Arch {
         invalidate();
     }
 
-    /** sun: how far from sunrise (0) to Maghrib (1), or -1 when it is down; hijriDay gives the moon its phase. */
-    void show(Sky sky, float sun, int hijriDay) {
-        String k = sky.key + "/" + Math.round(sun * 600) + "/" + hijriDay;
+    /** sun: how far from sunrise (0) to Maghrib (1), or -1 when it is down; hijriDay gives the moon its phase; view: {@link Views}. */
+    void show(Sky sky, float sun, int hijriDay, String view) {
+        String k = sky.key + "/" + Math.round(sun * 600) + "/" + hijriDay + "/" + view;
         if (k.equals(key)) return;
         key = k;
         this.sky = sky;
@@ -58,7 +58,7 @@ final class WindowView extends View implements Screen.Arch {
         c.scale(Ui.scale, Ui.scale);
         if (rtl) c.scale(-1, 1, W / 2, 0);
         c.clipPath(lobes);
-        paint(c, sky, sun, hijriDay, rtl);
+        paint(getContext(), c, sky, sun, hijriDay, view, rtl);
         invalidate();
     }
 
@@ -73,9 +73,9 @@ final class WindowView extends View implements Screen.Arch {
         c.translate(0, Ui.px(2));
         c.drawPath(shown, line);
         c.translate(0, -Ui.px(2));
-        line.setColor(state == ArchView.APPROACHING ? Tokens.GOLD_200 : state == ArchView.FOCUSED ? Tokens.PLASTER_100
+        line.setColor(state == APPROACHING ? Tokens.GOLD_200 : state == FOCUSED ? Tokens.PLASTER_100
             : Sky.mix(sky.sun, Tokens.PLASTER_100, 0.2f));
-        line.setStrokeWidth(Ui.px(state == ArchView.APPROACHING ? 6 : state == ArchView.FOCUSED ? 4 : 2.6f));
+        line.setStrokeWidth(Ui.px(state == APPROACHING ? 6 : state == FOCUSED ? 4 : 2.6f));
         c.drawPath(shown, line);
         c.restore();
     }
@@ -105,13 +105,13 @@ final class WindowView extends View implements Screen.Arch {
 
     // ---------------------------------------------------------------- the view, in design px from the start edge
 
-    private static void paint(Canvas c, Sky sky, float sun, int hijriDay, boolean rtl) {
+    static void paint(Context context, Canvas c, Sky sky, float sun, int hijriDay, String view, boolean rtl) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
         p.setShader(new LinearGradient(0, 0, 0, H, sky.window, new float[] {0, 0.4f, 0.68f, 0.86f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, W, H, p);
         p.setShader(null);
         boolean night = sun < 0;
-        if (night) stars(c, p, sky);
+        if (night) stars(c, p, sky, W, 250, 70, true);
         arc(c, p, sky, sun);
         if (!night) {
             double a = Math.PI * sun;
@@ -122,19 +122,13 @@ final class WindowView extends View implements Screen.Arch {
         } else if (sky.occasion == Occasion.LAST_TEN) {
             rays(c, p);
         } else if (hijriDay <= 26) {
-            moon(c, p, sky, hijriDay, rtl);
+            moon(c, p, sky, hijriDay, 690, 140, 25, rtl);
         }
-        scene(c, p, sky, true);
-        // The words' ground: the top of the sky again, fading out, so they read over the sunset too.
-        c.save();
-        c.translate(W / 2, 222);
-        c.scale(340, 190);
-        p.setShader(new RadialGradient(0, 0, 1, new int[] {Sky.alpha(sky.window[0], 0.7f), Sky.alpha(sky.window[0], 0.52f),
-            Sky.alpha(sky.window[0], 0)}, new float[] {0, 0.55f, 1}, Shader.TileMode.CLAMP));
-        c.drawCircle(0, 0, 1, p);
-        p.setShader(null);
-        c.restore();
-        scene(c, p, sky, false);
+        scene(context, c, p, sky, view, true, rtl);
+        wordsGround(c, p, sky, W / 2, 222, 340, 190);
+        scene(context, c, p, sky, view, false, rtl);
+        // A second, lower one over the landmarks' inner edges, for the line under the countdown.
+        wordsGround(c, p, sky, W / 2, 226, 330, 84);
         if (sky.occasion == Occasion.RAMADAN) {
             float[][] at = {{128, 186, 1}, {188, 124, 1.15f}, {246, 90, 0.8f}, {W - 128, 186, 1}, {W - 188, 124, 1.15f}, {W - 246, 90, 0.8f}};
             for (float[] l : at) lantern(c, p, sky, l[0], crown(l[0]), l[1], l[2]);
@@ -179,10 +173,22 @@ final class WindowView extends View implements Screen.Arch {
         p.setShader(null);
     }
 
-    private static void stars(Canvas c, Paint p, Sky sky) {
-        for (int i = 0; i < 70; i++) {
-            float x = (i * 197 + 61) % W, y = (i * 83 + 23) % 250;
-            if (x > 250 && x < 600) continue;   // the words
+    /** The top of the sky again behind the words, fading out, so they read over the sunset too. */
+    static void wordsGround(Canvas c, Paint p, Sky sky, float x, float y, float rx, float ry) {
+        c.save();
+        c.translate(x, y);
+        c.scale(rx, ry);
+        p.setShader(new RadialGradient(0, 0, 1, new int[] {Sky.alpha(sky.window[0], 0.7f), Sky.alpha(sky.window[0], 0.52f),
+            Sky.alpha(sky.window[0], 0)}, new float[] {0, 0.55f, 1}, Shader.TileMode.CLAMP));
+        c.drawCircle(0, 0, 1, p);
+        p.setShader(null);
+        c.restore();
+    }
+
+    static void stars(Canvas c, Paint p, Sky sky, float w, float h, int n, boolean words) {
+        for (int i = 0; i < n; i++) {
+            float x = (i * 197 + 61) % w, y = (i * 83 + 23) % h;
+            if (words && x > 250 && x < 600) continue;   // the words
             p.setColor(Sky.alpha(Tokens.night ? sky.light : -1, 0.35f + 0.2f * (i % 3)));
             c.drawCircle(x, y, 1 + i % 3 * 0.5f, p);
         }
@@ -205,12 +211,12 @@ final class WindowView extends View implements Screen.Arch {
     }
 
     /** The moon as it stands on this Hijri day: lit on the right while it grows, on the left while it wanes. */
-    private static void moon(Canvas c, Paint p, Sky sky, int day, boolean rtl) {
+    static void moon(Canvas c, Paint p, Sky sky, int day, float x, float y, float r, boolean rtl) {
         double age = Math.max(2.6, day) / 29.53;
-        float r = 25, w = r * (float) Math.cos(2 * Math.PI * age);
-        glow(c, p, 690, 140, 60 + 40 * (float) Math.sin(Math.PI * age), sky.sun, 0.5f);
+        float w = r * (float) Math.cos(2 * Math.PI * age);
+        glow(c, p, x, y, r * (2.4f + 1.6f * (float) Math.sin(Math.PI * age)), sky.sun, 0.5f);
         c.save();
-        c.translate(690, 140);
+        c.translate(x, y);
         if (rtl) c.scale(-1, 1);          // the card is mirrored, the sky is not
         if (age > 0.5) c.scale(-1, 1);
         c.rotate(28);
@@ -226,7 +232,15 @@ final class WindowView extends View implements Screen.Arch {
         c.restore();
     }
 
-    private static void scene(Canvas c, Paint p, Sky sky, boolean far) {
+    /** The day's country; on an occasion with a place of its own, that place. rtl: the canvas is mirrored, and a country never is. */
+    static void scene(Context context, Canvas c, Paint p, Sky sky, String view, boolean far, boolean rtl) {
+        if (!sky.placed()) {
+            c.save();
+            if (rtl) c.scale(-1, 1, W / 2, 0);
+            Views.draw(context, c, p, sky, view, far);
+            c.restore();
+            return;
+        }
         boolean road = sky.occasion == Occasion.NEW_YEAR;
         if (far) {
             fill(c, p, road ? Scenes.DUNES_FAR : Scenes.RIDGE, Sky.mix(sky.window[2], sky.ground, road ? 0.6f : 0.28f), road ? 1 : 0.7f);
@@ -235,7 +249,7 @@ final class WindowView extends View implements Screen.Arch {
         place(c, p, sky);
     }
 
-    /** What stands on the horizon, also in the {@link Greeting}. */
+    /** What stands on an occasion's horizon, also in the {@link Greeting}. */
     static void place(Canvas c, Paint p, Sky sky) {
         Occasion o = sky.occasion;
         if (o == Occasion.EID_ADHA) {
@@ -253,10 +267,8 @@ final class WindowView extends View implements Screen.Arch {
             fill(c, p, Scenes.GREEN_DOME_RIBS, own(Tokens.SCENE_GREEN_DOME_RIB), 1);
             p.setStyle(Paint.Style.FILL);
             fill(c, p, Scenes.FINIAL, own(Tokens.SCENE_KAABA_BAND), 1);
-        } else if (o == Occasion.NEW_YEAR) {
-            fill(c, p, Scenes.DUNES, sky.ground, 1);
         } else {
-            fill(c, p, Scenes.PALACE, sky.ground, 1);
+            fill(c, p, Scenes.DUNES, sky.ground, 1);
         }
     }
 

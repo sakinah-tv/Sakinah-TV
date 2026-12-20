@@ -11,7 +11,9 @@ final class Icon extends View {
     static final int WIFI = 0, GEAR = 1, COMPASS = 2, BELL = 3, BACK = 4, STAR = 5, MIHRAB = 6, RADIO = 7, PLAY = 8, STOP = 9, MOON = 10,
         INPUT = 11, NIGHT = 12, SUN = 13,
         // The weather card; clear skies are SUN and MOON.
-        CLOUD = 14, CLOUD_SUN = 15, CLOUD_MOON = 16, FOG = 17, RAIN = 18, SNOW = 19, STORM = 20;
+        CLOUD = 14, CLOUD_SUN = 15, CLOUD_MOON = 16, FOG = 17, RAIN = 18, SNOW = 19, STORM = 20,
+        // Settings' sections, the cup beside it on Home, the Quran.
+        COFFEE = 30, CLOCK = 31, GLOBE = 32, TV = 33, DOWN = 34, SLIDERS = 35, BOOK = 36, SHARE = 37, HEART = 38, CHECK = 39, GRID = 40;
 
     private int kind;
     private final float strokeOn24;
@@ -80,15 +82,23 @@ final class Icon extends View {
             p.setStyle(Paint.Style.FILL);
             c.drawPath(path, p);
         } else if (kind == MIHRAB) {
-            // M5 21V10c0-3 3-5 7-8 4 3 7 5 7 8v11z
+            // The window: five lobes on straight jambs.
             path.reset();
-            path.moveTo(5 * k, 21 * k);
-            path.lineTo(5 * k, 10 * k);
-            path.cubicTo(5 * k, 7 * k, 8 * k, 5 * k, 12 * k, 2 * k);
-            path.cubicTo(16 * k, 5 * k, 19 * k, 7 * k, 19 * k, 10 * k);
-            path.lineTo(19 * k, 21 * k);
+            path.moveTo(5 * k, 21.5f * k);
+            path.lineTo(5 * k, 10.5f * k);
+            for (int i = 0; i < 5; i++) {
+                double a = Math.PI * i / 5, b = Math.PI * (i + 1) / 5;
+                WindowView.lobe(path, (12 - 7 * Math.cos(a)) * k, (10.5 - 7.4 * Math.sin(a)) * k, (12 - 7 * Math.cos(b)) * k, (10.5 - 7.4 * Math.sin(b)) * k);
+            }
+            path.lineTo(19 * k, 21.5f * k);
             path.close();
             c.drawPath(path, p);
+        } else if (kind == GRID) {
+            for (int i = 0; i < 4; i++) {
+                float x = 3 + (i % 2) * 10.5f, y = 3 + (i / 2) * 10.5f;
+                r.set(x * k, y * k, (x + 7.5f) * k, (y + 7.5f) * k);
+                c.drawRoundRect(r, 2.2f * k, 2.2f * k, p);
+            }
         } else if (kind == RADIO) {
             // A broadcast: a dot with two waves on each side.
             p.setStyle(Paint.Style.FILL);
@@ -142,6 +152,8 @@ final class Icon extends View {
             float[][] rays = {{12, 2.5f, 12, 5}, {12, 19, 12, 21.5f}, {2.5f, 12, 5, 12}, {19, 12, 21.5f, 12},
                     {5.3f, 5.3f, 7, 7}, {17, 17, 18.7f, 18.7f}, {5.3f, 18.7f, 7, 17}, {17, 7, 18.7f, 5.3f}};
             for (float[] s : rays) c.drawLine(s[0] * k, s[1] * k, s[2] * k, s[3] * k, p);
+        } else if (kind >= COFFEE) {
+            more(c, k);
         } else if (kind >= CLOUD) {
             weather(c, k);
         } else if (kind == INPUT) {
@@ -162,6 +174,85 @@ final class Icon extends View {
             c.drawCircle(12 * k, 12 * k, 9 * k, p);
             c.drawLine(12 * k, 12 * k, 15.5f * k, 5.5f * k, p);
             c.drawLine(12 * k, 12 * k, 8.5f * k, 18.5f * k, p);
+        }
+    }
+
+    private void more(Canvas c, float k) {
+        path.reset();
+        if (kind == COFFEE) {
+            // The cup, its handle and two threads of steam.
+            path.moveTo(4 * k, 10 * k);
+            path.lineTo(17 * k, 10 * k);
+            path.lineTo(17 * k, 15 * k);
+            path.arcTo(new RectF(7 * k, 10 * k, 17 * k, 20 * k), 0, 90);
+            path.lineTo(9 * k, 20 * k);
+            path.arcTo(new RectF(4 * k, 10 * k, 14 * k, 20 * k), 90, 90);
+            path.close();
+            path.moveTo(17 * k, 11.5f * k);
+            path.lineTo(18.2f * k, 11.5f * k);
+            path.arcTo(new RectF(15.6f * k, 11.5f * k, 20.8f * k, 16.7f * k), -90, 180);
+            path.lineTo(16.6f * k, 16.7f * k);
+            for (float x : new float[] {8.5f, 12.5f}) {
+                path.moveTo(x * k, 7.2f * k);
+                path.cubicTo((x - 1.6f) * k, 5.6f * k, (x + 1.6f) * k, 4.8f * k, x * k, 3 * k);
+            }
+            c.drawPath(path, p);
+        } else if (kind == CLOCK) {
+            c.drawCircle(12 * k, 12 * k, 9 * k, p);
+            path.moveTo(12 * k, 6.5f * k);
+            path.lineTo(12 * k, 12 * k);
+            path.lineTo(15.8f * k, 14.2f * k);
+            c.drawPath(path, p);
+        } else if (kind == GLOBE) {
+            c.drawCircle(12 * k, 12 * k, 9 * k, p);
+            r.set(8 * k, 3 * k, 16 * k, 21 * k);
+            c.drawOval(r, p);
+            c.drawLine(3 * k, 12 * k, 21 * k, 12 * k, p);
+        } else if (kind == TV) {
+            r.set(3 * k, 5 * k, 21 * k, 17.5f * k);
+            c.drawRoundRect(r, 2 * k, 2 * k, p);
+            c.drawLine(8.5f * k, 21 * k, 15.5f * k, 21 * k, p);
+        } else if (kind == DOWN) {
+            c.drawLine(12 * k, 4 * k, 12 * k, 14.5f * k, p);
+            c.drawLine(7.5f * k, 10.2f * k, 12 * k, 14.5f * k, p);
+            c.drawLine(16.5f * k, 10.2f * k, 12 * k, 14.5f * k, p);
+            c.drawLine(5 * k, 19.5f * k, 19 * k, 19.5f * k, p);
+        } else if (kind == SLIDERS) {
+            float[][] s = {{7, 15.5f}, {12, 8.5f}, {17, 13.5f}};
+            for (float[] q : s) {
+                c.drawLine(4 * k, q[0] * k, (q[1] - 2) * k, q[0] * k, p);
+                c.drawCircle(q[1] * k, q[0] * k, 2 * k, p);
+                c.drawLine((q[1] + 2) * k, q[0] * k, 20 * k, q[0] * k, p);
+            }
+        } else if (kind == BOOK) {
+            for (int side = -1; side <= 1; side += 2) {
+                path.moveTo(12 * k, 6.5f * k);
+                path.quadTo((12 + side * 4) * k, 3.8f * k, (12 + side * 9) * k, 5 * k);
+                path.lineTo((12 + side * 9) * k, 18 * k);
+                path.quadTo((12 + side * 4) * k, 16.8f * k, 12 * k, 19.5f * k);
+            }
+            path.moveTo(12 * k, 6.5f * k);
+            path.lineTo(12 * k, 19.5f * k);
+            c.drawPath(path, p);
+        } else if (kind == SHARE) {
+            c.drawLine(8 * k, 11 * k, 16 * k, 6.5f * k, p);
+            c.drawLine(8 * k, 13 * k, 16 * k, 17.5f * k, p);
+            c.drawCircle(6 * k, 12 * k, 2.4f * k, p);
+            c.drawCircle(18 * k, 5.5f * k, 2.4f * k, p);
+            c.drawCircle(18 * k, 18.5f * k, 2.4f * k, p);
+        } else if (kind == HEART) {
+            path.moveTo(12 * k, 20 * k);
+            path.cubicTo(2 * k, 13 * k, 3.5f * k, 4.5f * k, 8 * k, 4.5f * k);
+            path.cubicTo(10 * k, 4.5f * k, 11.4f * k, 6 * k, 12 * k, 7.4f * k);
+            path.cubicTo(12.6f * k, 6 * k, 14 * k, 4.5f * k, 16 * k, 4.5f * k);
+            path.cubicTo(20.5f * k, 4.5f * k, 22 * k, 13 * k, 12 * k, 20 * k);
+            path.close();
+            c.drawPath(path, p);
+        } else {
+            path.moveTo(5.5f * k, 12.5f * k);
+            path.lineTo(10 * k, 17 * k);
+            path.lineTo(18.5f * k, 7.5f * k);
+            c.drawPath(path, p);
         }
     }
 

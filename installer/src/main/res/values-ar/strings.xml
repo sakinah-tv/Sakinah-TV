@@ -2,14 +2,14 @@
 <!-- Arabic, for phones set to Arabic. English, the fallback, is in values/strings.xml; keep the two in step. -->
 <resources>
     <string name="lang" translatable="false">ar</string>
-    <string name="app_name">مثبّت أفنون</string>
+    <string name="app_name">إعداد سكينة تي في</string>
 
     <string name="stage_prepare">التجهيز</string>
     <string name="stage_connect">الاتصال</string>
     <string name="stage_install">التثبيت</string>
 
-    <string name="guide_title">أفنون على تلفازك</string>
-    <string name="guide_lead">ثبّت أفنون من هذا الهاتف في دقائق، دون حاسوب. أولًا أربع خطوات على التلفاز بجهاز التحكم.</string>
+    <string name="guide_title">سكينة تي في على تلفازك</string>
+    <string name="guide_lead">ثبّت سكينة تي في من هذا الهاتف في دقائق، دون حاسوب. أولًا أربع خطوات على التلفاز بجهاز التحكم.</string>
     <string name="g1_title">افتح «حول»</string>
     <string name="g2_title">فعّل وضع المطوّر</string>
     <string name="g2_body">اضغط عليه OK سبع مرات حتى تظهر رسالة أنك أصبحت مطوّرًا.</string>
@@ -55,25 +55,32 @@
     <string name="pair_button">إقران</string>
     <string name="pairing">جارٍ الإقران…</string>
 
-    <string name="install_title">تثبيت أفنون</string>
-    <string name="install_lead_version">أفنون %1$s · أبقِ هذه الشاشة مفتوحة. يستغرق ذلك دقيقة أو اثنتين.</string>
+    <string name="install_title">تثبيت سكينة تي في</string>
+    <string name="install_lead_version">سكينة تي في %1$s على %2$s. أبقِ هذه الشاشة مفتوحة دقيقة أو اثنتين.</string>
     <string name="install_lead">أبقِ هذه الشاشة مفتوحة. يستغرق ذلك دقيقة أو اثنتين.</string>
     <string name="t_download">التنزيل من GitHub</string>
     <string name="t_send">الإرسال إلى التلفاز</string>
     <string name="mb_of">%1$s من %2$s ميغابايت</string>
-    <string name="old_signature_title">على التلفاز نسخة أخرى من أفنون</string>
-    <string name="old_signature_body">وُقّعت بمفتاح مختلف فلا يمكن تحديثها مباشرة. حذفها يحذف إعداداتها أيضًا (المدينة والمفضلة واختيارات الأذان). أتحذفها وتثبّت أحدث إصدار؟</string>
+    <string name="old_signature_title">على التلفاز نسخة أخرى من سكينة تي في</string>
+    <string name="old_signature_body">النسخة التي على %1$s وُقّعت بمفتاح مختلف فلا يمكن تحديثها مباشرة. حذفها يحذف إعداداتها أيضًا (المدينة والمفضلة واختيارات الأذان). أتحذفها وتثبّت أحدث إصدار؟</string>
+    <string name="no_release">لم يُنشر أي إصدار من سكينة تي في بعد. حاول لاحقًا.</string>
+    <string name="afnon_title">تطبيق أفنون على هذا التلفاز أيضًا</string>
+    <string name="afnon_body">سكينة تي في مبني على أفنون. إذا بقي الاثنان مفعّلين سمعت أذان كل صلاة مرتين على %1$s. أتوقف أفنون؟ لن يُحذف، ويمكن تفعيله من إعدادات تطبيقات التلفاز.</string>
+    <string name="afnon_off">أوقفه وتابِع</string>
+    <string name="left_steps">أكمل: %1$s. على التلفاز: الإعدادات ← هذا التلفاز ← الإعداد السريع.</string>
+    <string name="left_home">اضغط زر الرئيسية في جهاز التحكم. وإن سألك التلفاز عن التطبيق فاختر سكينة تي في ثم «دائمًا».</string>
+    <string name="left_debugging">أوقف «تصحيح أخطاء USB» و«تصحيح الأخطاء اللاسلكي» من خيارات المطوّرين.</string>
     <string name="remove_and_install">احذف وثبّت</string>
     <string name="cancel">إلغاء</string>
 
 
-    <string name="done_title">أفنون على تلفازك</string>
-    <string name="done_lead">ثُبّت أفنون %1$s وأُعدّ. أمسك جهاز التحكم.</string>
-    <string name="done_lead_plain">ثُبّت أفنون وأُعدّ. أمسك جهاز التحكم.</string>
+    <string name="done_title">سكينة تي في على تلفازك</string>
+    <string name="done_lead">ثُبّت سكينة تي في %1$s وأُعدّ. أمسك جهاز التحكم.</string>
+    <string name="done_lead_plain">ثُبّت سكينة تي في وأُعدّ. أمسك جهاز التحكم.</string>
     <string name="done_partly_title">ثُبّت مع مشكلة</string>
-    <string name="done_partly_lead">أفنون على التلفاز، لكن خطوة باللون الأحمر لم تكتمل. شغّل المثبّت مرة أخرى لإعادتها.</string>
-    <string name="tip_title">أمر أخير</string>
-    <string name="tip_body">يمكنك الآن إيقاف «تصحيح أخطاء USB» و«تصحيح الأخطاء اللاسلكي» على التلفاز. وللتحديث لاحقًا فعّل التصحيح من جديد وافتح هذا التطبيق.</string>
+    <string name="done_partly_lead">سكينة تي في على التلفاز، لكن خطوة باللون الأحمر لم تكتمل. شغّل المثبّت مرة أخرى لإعادتها.</string>
+    <string name="tip_title">والآن، على التلفاز</string>
+    <string name="tip_body">تصل التحديثات إلى التلفاز وحدها، ويسألك قبل تثبيت أي منها.</string>
     <string name="finish">تم</string>
     <string name="another">التثبيت على تلفاز آخر</string>
 
@@ -84,24 +91,24 @@
     <string name="pair_failed">لم ينجح الإقران (%1$s). افتح نافذة الإقران على التلفاز من جديد؛ فهي تعرض رمزًا جديدًا كل مرة.</string>
     <string name="install_failed">رفض التلفاز التثبيت: %1$s</string>
     <string name="error_install">حدث خطأ: %1$s</string>
-    <string name="tv_too_old">يحتاج أفنون إلى أندرويد ٨ فما بعده على التلفاز.</string>
+    <string name="tv_too_old">يحتاج سكينة تي في إلى أندرويد ٨ فما بعده على التلفاز.</string>
     <string name="check_title">تحقّق من</string>
     <string name="check_body">• التلفاز يعمل وغير نائم.\n• التصحيح مفعّل في خيارات المطوّرين.\n• التلفاز وهذا الهاتف على شبكة الواي فاي نفسها.</string>
     <string name="try_again">أعد المحاولة</string>
-    <string name="steps_failed_lead">أفنون على التلفاز، لكن خطوة باللون الأحمر لم تكتمل. أعد المحاولة، أو تابِع وارجع إليها لاحقًا.</string>
+    <string name="steps_failed_lead">سكينة تي في على التلفاز، لكن خطوة باللون الأحمر لم تكتمل. أعد المحاولة، أو تابِع وارجع إليها لاحقًا.</string>
     <string name="back">رجوع</string>
 
     <!-- Make it yours -->
     <string name="stage_personal">تخصيص</string>
     <string name="found_heading">على شبكتك</string>
-    <string name="already_on_tv">أفنون %1$s مثبّت على التلفاز بالفعل</string>
+    <string name="already_on_tv">سكينة تي في %1$s مثبّت على التلفاز بالفعل</string>
     <string name="continue_">متابعة</string>
     <string name="skip">تخطٍّ</string>
     <string name="personal_title">اجعله لك</string>
     <string name="personal_loading">جارٍ قراءة تطبيقات التلفاز وإعداداته…</string>
-    <string name="personal_old">لاختيار المدينة والمفضلة من الهاتف يحتاج التلفاز إلى إصدار أفنون التالي. وإلى حينه اضبطهما من إعدادات أفنون على التلفاز.</string>
+    <string name="personal_old">لاختيار المدينة والمفضلة من الهاتف يحتاج التلفاز إلى إصدار أحدث من سكينة تي في. وإلى حينه اضبطهما من الإعدادات على التلفاز.</string>
     <string name="prayer_title">مواقيت الصلاة</string>
-    <string name="prayer_lead">يعرض أفنون مواقيت مدينتك ويرفع الأذان وحده.</string>
+    <string name="prayer_lead">يعرض سكينة تي في مواقيت مدينتك ويرفع الأذان وحده.</string>
     <string name="city_label">مدينتك</string>
     <string name="lang_label">لغة التلفاز</string>
     <string name="lang_ar">العربية</string>
@@ -114,8 +121,8 @@
     <string name="city_search">ابحث عن مدينة أو دولة</string>
     <string name="city_none">لا توجد مدينة بهذا الاسم. جرّب اسم الدولة أو مدينة قريبة.</string>
     <string name="fav_title">تطبيقاتك المفضلة الأربعة</string>
-    <string name="fav_lead">تأتي أولًا في الشاشة الرئيسية. اضغط عليها بالترتيب الذي تريده.</string>
-    <string name="fav_count">%1$d من ٤</string>
+    <string name="fav_lead">تبدأ أولًا في الشاشة الرئيسية، ثم يتبع الترتيب ما تستخدمه أكثر.</string>
+    <string name="fav_count">%1$s من 4</string>
     <string name="clean_title">نظّف تلفازك</string>
     <string name="clean_lead">أوقف الإعلانات والتتبّع والتطبيقات التي لا تستخدمها. لا يُحذف شيء، ويمكنك إعادة تشغيلها كلها.</string>
     <string name="clean_loading">جارٍ فحص ما على التلفاز…</string>
@@ -137,7 +144,7 @@
     <string name="cleaning_title">جارٍ التنظيف</string>
     <string name="cleaning">%1$s من %2$s</string>
     <string name="restoring_title">جارٍ إعادة تشغيل التطبيقات</string>
-    <string name="sum_city">مواقيت الصلاة لـ%1$s</string>
+    <string name="sum_city">مواقيت الصلاة: %1$s</string>
     <string name="sum_favourites">المفضلة: %1$s</string>
     <string name="sum_cleaned">أُوقف %1$s من التطبيقات</string>
 

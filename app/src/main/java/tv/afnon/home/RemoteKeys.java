@@ -48,17 +48,13 @@ public class RemoteKeys extends AccessibilityService {
     /** The running service, so a new button table applies at once; null while the service is off. */
     private static RemoteKeys running;
 
-    /**
-     * Pref: false once the service was turned off in Settings; {@link #ensureOn} keeps it on otherwise. Unset counts
-     * as on: setup grants WRITE_SECURE_SETTINGS and turns the service on together, and TVs set up before this pref
-     * existed had lost the service too.
-     */
+    /** Only recover a service that was previously connected and has not been switched off. */
     private static final String PREF_ON = "remote_on";
 
     @Override
     protected void onServiceConnected() {
         super.onServiceConnected();
-        Prefs.of(this).edit().putBoolean(PREF_ON, true).apply();
+        Prefs.of(this).edit().putBoolean(PREF_ON, true).remove("reconnect_offered").apply();
         running = this;
         applyKeys();
         // The radio may have left the TV's sleep timer off (a crash, a reboot mid-listen): put it back.
@@ -105,6 +101,7 @@ public class RemoteKeys extends AccessibilityService {
     /** Turned off in Settings (no longer listed there): stop {@link #ensureOn} from turning it back on. */
     @Override
     public boolean onUnbind(Intent intent) {
+        if (running == this) running = null;
         if (!listed(this)) Prefs.of(this).edit().putBoolean(PREF_ON, false).apply();
         return super.onUnbind(intent);
     }
@@ -121,7 +118,7 @@ public class RemoteKeys extends AccessibilityService {
 
     /** again: after listing a missing service, look once more a little later (it may be marked crashed meanwhile). */
     private static void ensureOn(android.content.Context c, boolean again) {
-        if (!Prefs.of(c).getBoolean(PREF_ON, true)) return;
+        if (!Prefs.of(c).getBoolean(PREF_ON, false)) return;
         android.content.ContentResolver cr = c.getContentResolver();
         boolean listed = listed(c);
         // Listed, yet Android runs no accessibility service: it was force-stopped while bound, and Android marked it
@@ -179,13 +176,24 @@ public class RemoteKeys extends AccessibilityService {
         return out.toString();
     }
 
+    /** The enabled list can outlive the actual service after an APK update. */
+    static boolean connected() {
+        return running != null;
+    }
+
     /** Whether the TV's enabled accessibility services include this one. */
-    private static boolean listed(android.content.Context c) {
+    static boolean listed(android.content.Context c) {
         String s = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
         if (s == null) return false;
         ComponentName me = new ComponentName(c, RemoteKeys.class);
         for (String entry : s.split(":")) if (me.equals(ComponentName.unflattenFromString(entry))) return true;
         return false;
+    }
+
+    /** Whether the original Afnon's service is on too: both would call every prayer. */
+    static boolean twice(android.content.Context c) {
+        String s = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+        return s != null && (":" + s).matches(".*:tv\\.afnon\\.home[.\\w]*/.*");
     }
 
     @Override

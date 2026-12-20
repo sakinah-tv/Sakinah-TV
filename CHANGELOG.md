@@ -1,37 +1,53 @@
 # Changelog
 
-All notable changes to Afnon. Versions match `versionName` in `app/build.gradle` and the `vX.Y` git tags.
+All notable changes. Versions match `versionName` in `app/build.gradle` and the `vX.Y` git tags. Versions up to 0.10 are
+Afnon's, which Sakinah TV is built on.
 
 ## [Unreleased]
 
+Sakinah TV · سكينة تي في: the first version under its own name, built on Afnon 0.10. It installs beside Afnon (as
+`tv.sakinah.home`), so Afnon's settings don't carry over, and only one of the two should be on. To be released as 1.0.
+
 ### Added
-- Home: a **weather** card with the chosen city's temperature, conditions and today's high and low, from Open-Meteo.
-  At most one request an hour, only while Home is on screen, with only the city's coordinates in it. Settings →
-  Display → **Weather on Home** turns it off or switches to °F (README, Privacy).
-- Home: the **radio** is a card. OK plays and stops it, holding OK opens Station and Screen off.
-- Home's colours follow the hour, from Fajr to the night, under one Andalusian dome of stars behind every card. The
-  next prayer is in a window on the sky: the sun crosses it from sunrise to Maghrib, and the moon is the Hijri date's.
-- **Occasions** on Home: Ramadan and its last ten nights, the two Eids, the Hijri new year and the Mawlid, each with its
-  own colours and view. Ramadan and the Eids open with a full-screen greeting, once. Arafah and Ashura get one line about
-  the fast. Settings → Display → **Islamic occasions** turns them all off, or only the Mawlid.
+- **The Quran surah by surah**, by twelve reciters. It goes on to the next surah, keeps its place, and waits for the adhan.
+- **Morning and evening adhkar**, one to a page, each with its source and its count. Home offers them at their times.
+- **A country a day** in the next prayer's window: fourteen landmarks, or one you keep. The screensaver shows the day's.
+- **A first-run guide**: the city, the home button, the reminders. Any step can be skipped and found again in Settings.
+  Until a city is confirmed, the times say so and nothing sounds.
+- **A sound for each prayer**: the full adhan, the spoken time, or silence. One switch silences everything, and a muted TV
+  stays quiet unless you choose how loud the adhan may be.
+- **Updates by themselves**: a check once a week, a note on Home, installed with one press. Can be turned off.
+- Home: a **weather** card from Open-Meteo, a **radio** card and a **Quran** card, each with its own panel on holding OK.
+- Home's colours follow the hour under one Andalusian dome, on every screen. The sun crosses the window from sunrise to
+  Maghrib, and the moon is the Hijri date's.
+- **Occasions**: Ramadan and its last ten nights, the two Eids, the Hijri new year and the Mawlid, each with its own colours.
+  Ramadan and the Eids open with a greeting, once. Arafah and Ashura get one line about the fast. Settings turns off all of
+  them, or only the Mawlid.
+- A Friday note for Surat al-Kahf, which starts it from the beginning.
+- **A page to share**, in Arabic and English, with the ways to install.
 
 ### Changed
-- Home is a grid of cards: the next prayer and its countdown in a window, the clock, the weather, the radio,
-  the six times and two rows of apps. The verse is in the arch on Prayer day.
-- Apps are in order of use, on Home and in All apps. Opens are counted on the TV and fade, by half every 14 days. The
-  favourites chosen before, or in the phone installer, are only the starting order, so arranging them in All apps is gone;
-  holding OK there offers Uninstall, for apps you installed.
-- Wi-Fi is a round button; the network's name shows in the key hints while it is focused.
+- A new look throughout: turquoise in place of gold, glass panes, and one background for every screen, the phone app's too.
+- Home is a grid of cards. The verse is in the arch on Today's prayers.
+- Apps are in order of use, on Home and in All apps. Opens are counted on the TV and fade by half every 14 days. Favourites
+  chosen in the phone app are only the starting order.
+- Settings are in nine sections, with what will be heard written at the top of Adhan & sound.
+- The phone app has the TV's look, names the TV and the version it is about to install, says what is left to do on the TV, and
+  offers to turn off Afnon if it is there, so that no adhan is called twice.
 
 ### Fixed
-- A spoken reminder talked over Afnon's radio at full volume; the radio is now lowered for it.
-- Home button: an open radio panel, station list or Inputs panel stayed open over Home.
-- Home and All apps could keep an old list after one app was swapped for another, or installed from elsewhere.
-- Prayer day: Sunrise had a bell that could be turned on but never called. It has none now.
-- Settings: an adhan voice's preview played on top of the radio.
+- Changing the country in Settings saved a city at once and reset the calculation method and the Asr school. Nothing changes
+  now until the last step, and a method you chose yourself is kept.
+- A spoken reminder talked over the radio at full volume; the radio is now lowered for it.
+- The Home button left an open panel over Home.
+- Home and All apps could keep an old list after an app was installed or swapped.
+- Sunrise had a bell that could be turned on but never called.
+- An adhan voice's preview played on top of the radio.
 - After an adhan on a muted TV the mute came back even if the volume had been changed meanwhile.
 - A banner could close early on the timer of the one before it.
-- Android 8: Home and Prayer day crashed on a text call that only exists from Android 9.
+- Android 8: Home and Today's prayers crashed on a text call that only exists from Android 9.
+- Having no release yet was reported as having no internet, on the TV and in the phone app.
+- Phone app: the dots under the last letter of an Arabic line were cut off.
 
 ## [0.10] - 2026-12-11
 
@@ -407,7 +423,7 @@ First public release.
 - Screensaver, on-TV settings and remote button mapping.
 - Arabic (RTL) first, with English.
 
-[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.10...HEAD
+[Unreleased]: https://github.com/engao2011-coder/islamic--clear-tv-launcher/commits/main
 [0.10]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.9...v0.10
 [0.9]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.2...v0.9
 [0.8.2]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.1...v0.8.2

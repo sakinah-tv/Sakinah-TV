@@ -1,8 +1,8 @@
-// Every page of the preview: one per TV screen or mode, in Arabic (default, at the root) and English (/en/).
+// Every page of the web preview (Afnon's; not published, see docs/from-afnon.md): one per TV screen or mode, in Arabic (default, at the root) and English (/en/).
 import type { Lang } from './text';
 
-export const REPO = 'https://github.com/egyjs/afnon-android-tv-launcher';
-export const APK = `${REPO}/releases/latest/download/afnon.apk`;
+export const REPO = 'https://github.com/engao2011-coder/islamic--clear-tv-launcher';
+export const APK = `${REPO}/releases/latest/download/sakinah-tv.apk`;
 
 type L = Record<Lang, string>;
 export type Page = {

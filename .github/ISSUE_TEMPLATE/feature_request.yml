@@ -1,11 +1,11 @@
 name: Idea · فكرة
-description: Suggest something new for Afnon.
+description: Suggest something new for Sakinah TV.
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        Afnon stays calm and private: no feeds, ads, telemetry, sign-ins or anything that phones home, and it
+        Sakinah TV stays calm and private: no feeds, ads, telemetry, sign-ins or anything that phones home, and it
         has to run smoothly on a TV with under 2 GB of RAM. Ideas that fit that are very welcome.
         For a ruling where scholars differ, describe the options rather than one answer.
   - type: textarea

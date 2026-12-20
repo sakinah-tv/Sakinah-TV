@@ -1,12 +1,16 @@
-# Afnon (أفنون): notes for Claude
+# Sakinah TV (سكينة تي في): notes for Claude
 
-Afnon is an Android TV home screen (HOME launcher) built around the prayer day: a bento grid with the next prayer and
-its countdown in an arched window on the sky, weather, the apps used most, offline prayer times, Qibla, the adhan at prayer time,
-reminders, Friday/Ramadan modes and Quran Radio Cairo.
-Package `tv.afnon.home`. Public repo: github.com/egyjs/afnon-android-tv-launcher (MIT).
+Sakinah TV is an Android TV home screen (HOME launcher) built around the prayer day: a bento grid with the next prayer and
+its countdown in an arched window (a different Muslim country each day), weather, Quran and radio, the apps used most,
+offline prayer times, Qibla, the adhan at prayer time, reminders, adhkar, and Friday, Ramadan and Eid modes.
+It is the maintainer's own app, built on Afnon (github.com/egyjs/afnon-android-tv-launcher, MIT), whose fixes must stay
+mergeable: `docs/from-afnon.md` says what is kept the same and how to merge. App ID `tv.sakinah.home`, phone app
+`tv.sakinah.phone`; Java packages stay `tv.afnon.home` and `tv.afnon.installer`, so write components in full
+(`tv.sakinah.home/tv.afnon.home.MainActivity`). Repo: github.com/engao2011-coder/islamic--clear-tv-launcher. Its name, repo and
+links are in `Brand.java`.
 
 Read `README.md` (features, install, TCL notes) and `CONTRIBUTING.md` (the rules below in full) before larger work.
-Releasing: `gh.md`. History: `CHANGELOG.md`. Design spec: `afnon-mihrab/HANDOFF.md` and `afnon-mihrab/design/`.
+Releasing: `gh.md`. History: `CHANGELOG.md`. Design spec: `afnon-mihrab/HANDOFF.md` (`afnon-mihrab/design/` is Afnon's old look).
 Machine- and TV-specific details (TV address, adb path) live in `CLAUDE.local.md`, which is not committed.
 
 ## Target device
@@ -19,15 +23,18 @@ real TV over ADB, never just in the build.
 - Plain Java + Android Views. One dependency (adhan-java). No AndroidX, Kotlin or Compose.
 - No blur, video or shadows; animate transform/opacity only. No new timers or background services: prayer checks
   share one 15 s timer in the accessibility service.
-- No network access except the chosen radio station's stream (hosts listed in `Radio.STATIONS` and the README's
-  Privacy section), the weather card (`Weather`: Open-Meteo over HTTPS, only the chosen city's coordinates, at most
-  hourly and only while Home is in front, nothing when it is off) and Settings → Device → Afnon updates (`Updates`),
-  which contacts GitHub only when OK is pressed on it, never on its own. No analytics, ads or feeds.
+- No network access except the stream being played (`Radio.STATIONS`, `Surahs`; hosts listed in the README's Privacy
+  section), the weather card (`Weather`: Open-Meteo over HTTPS, only the chosen city's coordinates, at most
+  hourly and only while Home is in front, nothing when it is off) and updates (`Updates`): GitHub, once a week from Home
+  (off with its switch) or when OK is pressed on the row; a download only on OK.
+  No analytics, ads or feeds.
 - Colours/sizes/timings from `afnon-mihrab/tokens.json` (generated into `Tokens.java`, `colors.xml` and the site's
   `tokens.css` by `cd site && npm run tokens`; never edit those by hand). Night mode's colours are
   `tokens.night.json`; colours are read when a view is built, so never copy one into a `static final`. Every string in Arabic and English in
   `Text.java`. Arabic (RTL) is the
   default; check RTL and LTR. No letter-spacing on Arabic. Quranic text uses Amiri and must be exact (surah:ayah).
+- One look: every screen stands on `Backdrop.page` with `Glass` panes and `Sky`'s surface colours. Token names are Afnon's
+  (`GOLD_400` is turquoise); don't rename them.
 - D-pad focus is explicit per screen, with Left/Right swapped in RTL.
 - Never commit `state/`, `local.properties`, APKs or the adhan MP3s (no licence; `tools/fetch-adhans.sh` downloads
   them). No personal data in screenshots or logs (Wi-Fi names, IPs, serials).
@@ -38,7 +45,7 @@ real TV over ADB, never just in the build.
 export TV=<ip>:5555                 # the tools refuse to run without it
 bash tools/install.sh               # fetch adhans (first time), assembleDebug, install, set HOME, grants, a11y service
 bash tools/shot.sh home             # screenshot -> state/shots/home.png (look at it)
-adb -s $TV shell am start -n tv.afnon.home/.MainActivity --es test friday   # ramadan|lastten|fitr|adha|newyear|mawlid|arafah|ashura|greeting|now|reminder|call|banner|announce|radio
+adb -s $TV shell am start -n tv.sakinah.home/tv.afnon.home.MainActivity --es test friday   # ramadan|lastten|fitr|adha|newyear|mawlid|arafah|ashura|greeting|now|reminder|call|banner|announce|radio
 ```
 
 `tools/env.sh` finds adb itself (PATH, then `local.properties` sdk.dir, ANDROID_HOME, default SDK folders);
@@ -51,13 +58,22 @@ a button sends and who handled it.
 
 ## Architecture
 
-- `MainActivity` Home · `PrayerDayActivity` today's prayers + Qibla · `AllAppsActivity` · `SettingsActivity` ·
-  `NowActivity` the call · `AfnonDream` screensaver · `ScreenOffActivity` radio with the panel off (TCL Audio Only).
+- `MainActivity` Home · `PrayerDayActivity` today's prayers + Qibla · `AdhkarActivity` · `AllAppsActivity` ·
+  `SettingsActivity` · `SetupActivity` first run · `NowActivity` the call · `AfnonDream` screensaver ·
+  `ScreenOffActivity` radio with the panel off (TCL Audio Only). `Screen` is their base (choosers, surahs, QR pages).
+- What sounds at a prayer: `Prefs.sound(prayer)` (full adhan, spoken, silent), `Prefs.silenceAll`, `AdhanVolume` for a muted TV.
+  Until `Prefs.cityConfirmed`, nothing sounds. `Text` says what will be heard from the same values: keep them together.
+- `Adhkar` reads `assets/adhkar.txt` (`@ both|am|pm times|source ar|source en`, the Arabic, the English). Morning is Fajr to
+  Dhuhr, evening Asr to Isha; the place is kept per day. Every text needs a checked source.
+- `Surahs`: a surah is a `Radio.Station` (id `surah`), so the card, screensaver and screen-off view need nothing special;
+  `Radio` keeps the place and goes on to the next.
 - `PrayerDay`, `Prefs` (cities and methods), `Reminders`, `Adhans`, `Radio`/`RadioBars`, `Apps` (launching and order),
   `Usage` (opens per app, half-life 14 days, counted from `RemoteKeys`' window events and `Apps.launch`), `Weather`.
 - Home is a bento grid (`tokens.json` `layout.bento`; layout and focus map in HANDOFF.md). The apps re-sort only when
   Home comes back to the front (`updateApps`), never while it is being looked at. Favourites (pref `favourites`, set by
   the phone installer) only give the starting order.
+- The window's view is the day's country: `Views` reads `assets/views.txt`, written by `node views/build.mjs` from the drawings
+  in `views/` (never edit the txt). The phone app copies the same file at build time (`installer/` `Window`).
 - The background is one bitmap: `Backdrop` draws the page, the `Dome` and Home's card grounds on a worker thread (a plain
   half-size one shows first), keyed by what it shows. `Sky` holds the colours of the hour and the occasion, `Occasion`
   the Hijri dates, `WindowView` Home's window (`Scenes` has its shapes), `Greeting` the full-screen wish, shown once per
@@ -70,7 +86,7 @@ a button sends and who handled it.
   lists it again unless pref `remote_on` is false (set in `onUnbind` when the service is no longer listed, i.e.
   turned off in Settings or by `restore.sh`). After a force-stop in tests, open Home before checking the service.
 - `Apps.installed` skips phone-only (`CATEGORY_LAUNCHER` without a TV entry) system apps that were never updated,
-  unless Afnon names them or they are favourites.
+  unless the app names them or they are favourites.
 
 ### Remote buttons and the volume-hold bug (fixed 2026-10-21)
 
@@ -93,7 +109,8 @@ service. So filtering is off on TCL:
 
 ## Phone installer (`installer/`)
 
-A separate phone app (plain Java, libadb-android, Conscrypt) that installs and sets up Afnon over ADB. It keeps no
+A separate phone app (plain Java, libadb-android, Conscrypt) that installs and sets up Sakinah TV over ADB, and offers to turn
+off the original Afnon (two apps would call each prayer twice and both write the remote's buttons). It keeps no
 copies of what changes: the APK and `tools/setup-steps.txt` come from the latest release's tag (so a new setup step
 goes in that file, which `tools/install.sh` also runs, with a `?|` check line that exits 0 once it is in place on
 the TV; both tools skip a step whose check passes and require it to pass after the command), the cleanup list from `tools/clean-catalog.tsv` on main, and
@@ -120,22 +137,21 @@ One Xiaomi MiTV-MOOQ0 (Android TV 10, MediaTek, 1.8 GB, low-RAM mode), debloated
 `examples/xiaomi-mitv-mooq0` list. Stock launcher `com.google.android.tvlauncher` (no launcherx, so setup leaves
 Google's setup app alone; on that TV it owns the saved Wi-Fi network and must stay enabled). Input sends
 `KEYCODE_TV_INPUT` (178); Xiaomi's `GlobalKeyReceiver` (MiTvSetupCustomizer) starts the disabled stock launcher's
-`InputsPanelActivity` on it, so `RemoteKeys` opens Afnon's Inputs panel instead (`Inputs.source`). Its channels come from the
+`InputsPanelActivity` on it, so `RemoteKeys` opens the app's own Inputs panel instead (`Inputs.source`). Its channels come from the
 built-in satellite receiver (tuner `HW0`): the panel's first row opens its channel list, since Live TV reopens on
 whatever input was last used (AV or an empty HDMI shows "No signal"). Not checked there: holding Volume (the service filters keys on
 non-TCL, non-CVTE firmware), Audio Only, the remote's buttons. Live TV/HDMI is `com.mediatek.wwtv.tvcenter`.
 
-## Web preview (`site/`)
+## The page to share (`site/`)
 
-Astro site on GitHub Pages (`.github/workflows/site.yml`), one page per screen and mode in Arabic (root) and English
-(`/en/`). `scripts/extract.mjs` reads `Text.java`, `Prefs`, `Radio.STATIONS`, the fonts and `docs/screenshots` into
-gitignored files; strings with logic are ported by hand in `src/lib/text.ts`, the colours in `src/lib/sky.ts` and the dome,
-window and greeting in `src/lib/scene.ts` (canvas). Each screen is `src/screens/<X>.astro`
-plus a model (`(ctx) => {html, attr}`) that renders at build time and every second in the browser. When a screen's
-layout changes in the app, update its component. `npm run dev` / `npm run build` in `site/`.
+One Astro page in Arabic (root) and English (`/en/`), published by `.github/workflows/site.yml`: `src/install/Page.astro` and its
+words in `words.ts`. Names and links come from `Brand.java` (`scripts/extract.mjs`), pictures from `docs/screenshots` (sample apps,
+no personal data). Also home of the token generator (`npm run tokens`). Afnon's browser preview (`src/screens`, `src/lib`,
+`src/preview-page.astro`) is kept unpublished for merges; don't update it.
 
 ## Releases
 
 Debug-signed on purpose (`restore.sh` uses `run-as`), with `~/.android/debug.keystore` on the maintainer's machine:
-releases must keep that key or installed TVs can't upgrade. Steps in `gh.md`; record changes in `CHANGELOG.md`
+releases must keep that key or installed TVs can't upgrade. Assets are `sakinah-tv.apk` and `sakinah-tv-phone.apk`, names the
+apps and the page rely on. Steps in `gh.md`; record changes in `CHANGELOG.md`
 under Unreleased as you go.

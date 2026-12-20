@@ -1,9 +1,9 @@
-# Contributing to Afnon · المساهمة في أفنون
+# Contributing to Sakinah TV · المساهمة في سكينة تي في
 
-Thank you for helping. Afnon is a home screen people look at five times a day, at prayer time, so
+Thank you for helping. Sakinah TV is a home screen people look at five times a day, at prayer time, so
 the bar is calm, correct and reliable. A wrong Fajr time matters more than a missing feature.
 
-<p dir="rtl">شكرًا لمساهمتك. أفنون شاشة ينظر إليها الناس خمس مرات في اليوم عند كل صلاة، لذلك نريدها
+<p dir="rtl">شكرًا لمساهمتك. سكينة تي في شاشة ينظر إليها الناس خمس مرات في اليوم عند كل صلاة، لذلك نريدها
 هادئة ودقيقة ويُعتمد عليها؛ خطأ في وقت الفجر أهم من أي ميزة ناقصة. يمكنك فتح المشكلات وطلبات الدمج
 بالعربية أو الإنجليزية.</p>
 
@@ -17,13 +17,13 @@ calculation method used locally.
 1. Add one `new City(...)` line next to its country's other cities.
 2. Use the method your local religious authority publishes, for example Egyptian General Authority
    of Survey for Egypt, or Umm al-Qura for Saudi Arabia.
-3. In the PR, compare Afnon's six times for one day with an official source (a ministry or awqaf
+3. In the PR, compare Sakinah TV's six times for one day with an official source (a ministry or awqaf
    site, or a local masjid's timetable) and link it. Within a minute or two is expected; say if
    anything is further off.
 
 ## 2. Add your TV
 
-Afnon is built and tested on a TCL 55P7K (Google TV, Android 12), and has also run on a Super General (CVTE,
+Sakinah TV is built and tested on a TCL 55P7K (Google TV, Android 12), and has also run on a Super General (CVTE,
 Android 9) and a Xiaomi MiTV-MOOQ0 (Android TV 10); the README has notes for each. If you run it on another TV,
 tell us how it went, even if everything worked:
 
@@ -42,37 +42,45 @@ Kotlin, no Compose. It has to stay smooth on a TV with under 2 GB of RAM, so:
 - **No blur, video backgrounds or shadows.** Animate with transform and opacity only.
 - **No new timers or background services.** Prayer checks share one 15-second timer in the
   accessibility service.
-- **No new network access.** The only connections are the radio stream, the weather card (Open-Meteo, at most hourly
-  while Home is in front, sending only the chosen city's coordinates, and off in Settings → Display) and GitHub when
-  someone presses Settings → Device → Afnon updates (never on its own). No analytics, no ads, no feeds, no "recommended" rows.
+- **No new network access.** The only connections are the ones in the README's Privacy table: the stream being played, the
+  weather (Open-Meteo, at most hourly while Home is in front, only the chosen city's coordinates) and GitHub for updates
+  (once a week, or when asked). The weather and the weekly check can be turned off. No analytics, no ads, no feeds, no
+  "recommended" rows.
 - **Design tokens.** Colours, sizes and timings live in `afnon-mihrab/tokens.json`, and night mode's colours
   in `tokens.night.json` (a colour added to one may need a night value in the other). `Tokens.java`,
-  `colors.xml` and the preview site's CSS are generated from it: edit the JSON, then run `npm run tokens`
+  `colors.xml` and the site's CSS are generated from it: edit the JSON, then run `npm run tokens`
   in `site/` (Node 24). Never edit the generated files; CI checks they match. Text comes from `Text.java`,
   in both languages.
 - **Arabic and English together.** Every string has both. Check the layout in RTL and in LTR.
   Arabic gets no letter-spacing. Quranic text uses Amiri.
 - **D-pad focus is explicit.** Each screen has a focus map, with Left and Right swapped in RTL. Test
   Up, Down, Left and Right from every edge, and Back from every screen.
+- **One look.** Every screen stands on the dome in the hour's colours (`Backdrop.page`), its panes are `Glass`, and its
+  second text takes its colour from `Sky`. `afnon-mihrab/HANDOFF.md` is the design spec.
 - **Verify on a real TV.** Use the test hooks in the README (`--es test friday|ramadan|call|…`) and
   `tools/shot.sh`. Put screenshots in the PR, one in Arabic and one in English if layout changed.
 
-**The web preview** (`site/`) is an Astro site that copies each screen for the browser. It reads
-`Text.java`, `Prefs.CITIES`, `Radio.STATIONS` and the fonts at build time (`site/scripts/extract.mjs`), so a
-new string or city shows up there by itself. If you change a screen's layout, change its component in
-`site/src/screens/` too: `cd site && npm install && npm run dev`.
+**The country views** are drawn in `views/scenes-*.mjs` and written to the app by `node views/build.mjs`. The TV app and the
+phone app read the same file. A new view needs its name, its place and one fact you can give a source for (`views/words.mjs`).
 
-Good fits: more cities and methods, an Inputs screen, accessibility of the call screen, more
-reciters with clear licences, other brands' screen-off modes.
+**The page to share** (`site/`) is one Astro page in two languages: its words are in `site/src/install/words.ts`, its names and
+links come from `Brand.java`, its pictures from `docs/screenshots/`. `cd site && npm install && npm run dev`. The other code
+in `site/src` is Afnon's browser preview, kept for merging but not published ([why](docs/from-afnon.md)).
 
-Not a fit: content feeds, ads, telemetry, account sign-ins, anything that phones home.
+**A fix that Afnon needs too** (a city, a TV brand, a crash) is best offered there first, and taken from there
+([how](docs/from-afnon.md)).
+
+Good fits: more cities and methods, accessibility of the call screen, more reciters with clear licences, other brands'
+screen-off modes.
+
+Not a fit: content feeds, ads, telemetry, account sign-ins, anything that sends data about people.
 
 ## 4. Religious content
 
 Quranic verses, adhan wording and prayer names must be exact. For a verse, give the surah and ayah
-number, and copy it from a standard mushaf text (for example from tanzil.net). If you are unsure
+number, and copy it from a standard mushaf text (for example from tanzil.net). A supplication needs its collection and number, and no chain that scholars call weak. If you are unsure
 about a ruling (Asr schools, high-latitude rules, Hijri sighting), open an issue first rather than
-choosing for everyone. Afnon gives users the choice wherever scholars differ.
+choosing for everyone. Sakinah TV gives users the choice wherever scholars differ.
 
 ## 5. Audio
 
@@ -87,7 +95,7 @@ can't be committed, add them to `tools/fetch-adhans.sh`.
 - `./gradlew :app:assembleDebug` must build with no new warnings.
 - **No personal data.** Before you push, check screenshots and logs for your Wi-Fi name, IP
   addresses, serial numbers, your home city or room direction if you'd rather keep them private,
-  and other apps' content playing behind Afnon. Never commit `state/` or `local.properties`.
+  and other apps' content playing behind Sakinah TV. Never commit `state/` or `local.properties`.
 - Be kind in reviews.
 
 By contributing you agree that your work is released under the repo's MIT licence.

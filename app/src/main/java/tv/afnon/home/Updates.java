@@ -17,10 +17,10 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * Settings → Device → Afnon updates. Afnon talks to GitHub only when someone presses OK on that row: once to read
- * the latest release's tag (where releases/latest redirects, as the phone installer does), and again to download
- * that release's afnon.apk straight into an Android install session. On Android 12+ the update installs with no
- * dialog (UPDATE_PACKAGES_WITHOUT_USER_ACTION, as Afnon updates itself); older TVs show Android's confirm. Both need
+ * Settings → Updates, and the weekly look for a new version ({@link #weekly}, which can be turned off there). A check
+ * reads the latest release's tag (where releases/latest redirects, as the phone app does); only OK on the row downloads
+ * that release's sakinah-tv.apk, straight into an Android install session. On Android 12+ the update installs with no
+ * dialog (UPDATE_PACKAGES_WITHOUT_USER_ACTION, as the app updates itself); older TVs show Android's confirm. Both need
  * the install appop (a setup step). Android itself refuses an APK with another signature or a lower versionCode.
  *
  * <p>One check or download at a time, on a plain thread; the state is kept here so Settings shows it again when it
@@ -31,14 +31,19 @@ final class Updates {
 
     static final int IDLE = 0, CHECKING = 1, LATEST = 2, AVAILABLE = 3, DOWNLOADING = 4, INSTALLING = 5,
         FAILED = 6, NOT_ALLOWED = 7;
-    /** Why the last step failed: GitHub unreachable, the download broke, or Android refused the install. */
-    static final int OFFLINE = 0, DOWNLOAD = 1, REFUSED = 2;
+    /**
+     * Why the last step failed: GitHub unreachable, the download broke, Android refused the install, nothing has been
+     * published yet, or the install was cancelled in Android's own window.
+     */
+    static final int OFFLINE = 0, DOWNLOAD = 1, REFUSED = 2, NO_RELEASE = 3, CANCELLED = 4;
 
-    private static final String REPO = "egyjs/afnon-android-tv-launcher";
+    private static final String REPO = Brand.REPO;
     private static final String LATEST_URL = "https://github.com/" + REPO + "/releases/latest";
 
     private static final Handler main = new Handler(Looper.getMainLooper());
     private static int state = IDLE, failure, percent;
+    /** Whether GitHub answered the last check at all. */
+    private static volatile boolean answered;
     /** The latest release's version ("0.9"), once a check found it. */
     private static String latest;
     private static Runnable listener;
@@ -67,11 +72,51 @@ final class Updates {
         }
     }
 
+    /** A week between checks of its own, and an hour before trying again when the TV was offline. */
+    private static final long WEEK = 7 * 86400_000L, RETRY = 3600_000L;
+
+    /**
+     * Home calls this every second while it is in front. Once a week it asks GitHub for the latest version's number,
+     * unless that is turned off in Settings; it sends nothing about the TV and never downloads anything by itself.
+     */
+    static void weekly(Context c, Runnable found) {
+        long now = System.currentTimeMillis();
+        android.content.SharedPreferences p = Prefs.of(c);
+        if (state != IDLE || !Prefs.updateCheck(c)) return;
+        long next = p.getLong("update_next", 0);
+        if (now < next && next - now <= WEEK) return;   // a clock set back must not stop it for good
+        // Never on the first day: the app was just installed.
+        p.edit().putLong("update_next", next == 0 ? now + 86400_000L : now + RETRY).apply();
+        if (next == 0) return;
+        Context app = c.getApplicationContext();
+        new Thread(() -> {
+            String tag = latestTag();
+            if (tag == null) return;
+            String version = tag.startsWith("v") ? tag.substring(1) : tag;
+            p.edit().putLong("update_next", System.currentTimeMillis() + WEEK).putString("update_found", version).apply();
+            if (newer(version, current(app))) main.post(found);
+        }, "update-weekly").start();
+    }
+
+    /** The newer version the last weekly check found, or null. */
+    static String found(Context c) {
+        String v = Prefs.updateCheck(c) ? Prefs.of(c).getString("update_found", null) : null;
+        return v != null && newer(v, current(c)) ? v : null;
+    }
+
+    /** One press on Home's note: straight to the install of the version it names. */
+    static void installFound(Context c) {
+        String v = found(c);
+        if (v == null || state == CHECKING || state == DOWNLOADING || state == INSTALLING) return;
+        latest = v;
+        install(c.getApplicationContext());
+    }
+
     /** OK on the row: what it does depends on where the last step left off. */
     static void press(Context c) {
         Context app = c.getApplicationContext();
         if (state == CHECKING || state == DOWNLOADING || state == INSTALLING) return;
-        if (state == AVAILABLE || (state == FAILED && failure != OFFLINE && latest != null)) install(app);
+        if (state == AVAILABLE || (state == NOT_ALLOWED && latest != null) || (state == FAILED && failure != OFFLINE && failure != NO_RELEASE && latest != null)) install(app);
         else check(app);
     }
 
@@ -80,7 +125,7 @@ final class Updates {
         new Thread(() -> {
             String tag = latestTag();
             if (tag == null) {
-                failure = OFFLINE;
+                failure = answered ? NO_RELEASE : OFFLINE;
                 set(FAILED);
                 return;
             }
@@ -109,6 +154,7 @@ final class Updates {
 
     /** The latest release's tag ("v0.9"), from where releases/latest redirects; null if GitHub can't be reached. */
     private static String latestTag() {
+        answered = false;
         try {
             HttpURLConnection c = (HttpURLConnection) new URL(LATEST_URL).openConnection();
             c.setInstanceFollowRedirects(false);
@@ -116,6 +162,7 @@ final class Updates {
             c.setConnectTimeout(15_000);
             c.setReadTimeout(15_000);
             String to = c.getHeaderField("Location");
+            answered = c.getResponseCode() > 0;   // reached, whatever it said: no release yet redirects to the empty list
             c.disconnect();
             if (to == null || !to.contains("/tag/")) return null;
             return to.substring(to.lastIndexOf('/') + 1);
@@ -145,7 +192,7 @@ final class Updates {
                 if (Build.VERSION.SDK_INT >= 31) p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
                 id = pi.createSession(p);
                 try (PackageInstaller.Session s = pi.openSession(id)) {
-                    download(s, "https://github.com/" + REPO + "/releases/download/" + tag + "/afnon.apk");
+                    download(s, "https://github.com/" + REPO + "/releases/download/" + tag + "/sakinah-tv.apk");
                     set(INSTALLING);
                     int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
                     PendingIntent done = PendingIntent.getBroadcast(c, id, new Intent(c, Result.class), flags);
@@ -174,7 +221,7 @@ final class Updates {
             if (c.getResponseCode() != 200) throw new IOException("GitHub answered " + c.getResponseCode());
             long total = c.getContentLengthLong(), done = 0;
             int shown = -1;
-            try (InputStream in = c.getInputStream(); OutputStream out = s.openWrite("afnon.apk", 0, total)) {
+            try (InputStream in = c.getInputStream(); OutputStream out = s.openWrite("sakinah-tv.apk", 0, total)) {
                 byte[] buf = new byte[64 * 1024];
                 int n;
                 while ((n = in.read(buf)) > 0) {
@@ -219,7 +266,8 @@ final class Updates {
                     return;
                 case PackageInstaller.STATUS_FAILURE_ABORTED:
                     // Cancelled in Android's dialog: offer the same update again.
-                    set(AVAILABLE);
+                    failure = CANCELLED;
+                    set(FAILED);
                     return;
                 default:
                     break;

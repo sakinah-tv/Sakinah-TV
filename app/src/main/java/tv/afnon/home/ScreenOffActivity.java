@@ -97,6 +97,7 @@ public class ScreenOffActivity extends Activity implements Radio.Listener {
     @Override
     protected void onResume() {
         super.onResume();
+        Radio.screenResumed();
         Radio.listen(this);
         if (!Radio.on()) finish();
     }
@@ -104,6 +105,7 @@ public class ScreenOffActivity extends Activity implements Radio.Listener {
     @Override
     protected void onPause() {
         Radio.unlisten(this);
+        Radio.screenPaused();
         super.onPause();
     }
 

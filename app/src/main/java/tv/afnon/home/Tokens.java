@@ -10,67 +10,69 @@ final class Tokens {
     private Tokens() {}
 
     /** color.lapis-950: Settings sidebar, below the ground */
-    static int LAPIS_950 = 0xFF0A1730;
+    static int LAPIS_950 = 0xFF0E0E24;
     /** color.lapis-900: Ground / page background */
-    static int LAPIS_900 = 0xFF0C1B33;
+    static int LAPIS_900 = 0xFF12132B;
     /** color.lapis-800: Surface: arch fill, tiles, cells, panels */
-    static int LAPIS_800 = 0xFF12264A;
+    static int LAPIS_800 = 0xFF1B1C3D;
     /** color.lapis-700: Raised: badges, stepper buttons, toggle off track */
-    static int LAPIS_700 = 0xFF1A3360;
-    /** color.gold-400: Accent, sacred text, focus fill, next prayer · 8.9:1 on ground */
-    static int GOLD_400 = 0xFFD8B46A;
-    /** color.gold-200: Approaching-prayer glow, pressed state */
-    static int GOLD_200 = 0xFFF0D79C;
-    /** color.plaster-100: Primary text, focus ring, current prayer · 13.9:1 on ground */
+    static int LAPIS_700 = 0xFF282A52;
+    /** color.horizon-glow: Cool edge of the daytime sky */
+    static int HORIZON_GLOW = 0xFF3FC3B4;
+    /** color.gold-400: Accent, sacred text, next prayer · 8.9:1 on ground */
+    static int GOLD_400 = 0xFF8FE3D6;
+    /** color.gold-200: Approaching-prayer glow */
+    static int GOLD_200 = 0xFFC4F5EC;
+    /** color.plaster-100: Primary text · 13.9:1 on ground */
     static int PLASTER_100 = 0xFFEFE7D6;
     /** color.mist-400: Secondary text, past prayers · 7.7:1 on ground */
-    static int MIST_400 = 0xFF9FB0CC;
+    static int MIST_400 = 0xFFA9ABC9;
     /** color.disabled-text */
-    static int DISABLED_TEXT = 0xFF6F7F9C;
+    static int DISABLED_TEXT = 0xFF74769A;
     /** color.lapis-800-60: Past prayer cells (lapis-800 at 60%) */
-    static int LAPIS_800_60 = 0x9912264A;
+    static int LAPIS_800_60 = 0x991B1C3D;
     /** color.gold-400-60: Arch foot button border at rest */
-    static int GOLD_400_60 = 0x99D8B46A;
+    static int GOLD_400_60 = 0x998FE3D6;
     /** color.line-soft: Chip borders, Qibla outer ring */
     static int LINE_SOFT = 0x40EFE7D6;
     /** color.line-dash: Dashed "All apps" border */
     static int LINE_DASH = 0x4DEFE7D6;
     /** color.arch-inner: Inner arch line */
-    static int ARCH_INNER = 0x73D8B46A;
+    static int ARCH_INNER = 0x738FE3D6;
     /** color.bell-off-border: Prayer Day: reminder bell when off (mist-400 at 40%) */
-    static int BELL_OFF_BORDER = 0x669FB0CC;
+    static int BELL_OFF_BORDER = 0x66A9ABC9;
     /** color.banner-track: Reminder banner: time-left track (gold-400 at 25%) */
-    static int BANNER_TRACK = 0x40D8B46A;
-    /** color.seg-track-focused: Settings: segmented control track on a focused gold row (lapis-900 at 15%) */
-    static int SEG_TRACK_FOCUSED = 0x260C1B33;
+    static int BANNER_TRACK = 0x408FE3D6;
+    /** color.seg-track-focused: Settings segmented control on focused glass */
+    static int SEG_TRACK_FOCUSED = 0x1F12132B;
     /** color.qibla-ring: Qibla inner ring (plaster-100 at 10%) */
     static int QIBLA_RING = 0x1AEFE7D6;
     /** color.qibla-tick: Qibla cardinal ticks (plaster-100 at 50%) */
     static int QIBLA_TICK = 0x80EFE7D6;
     /** color.scrim: Prayer-time-now overlay (no blur) */
-    static int SCRIM = 0xF0081224;
+    static int SCRIM = 0xF00A0A1C;
     /** color.scrim-menu: Behind menus, pickers and choosers (lapis-900 at 92%) */
-    static int SCRIM_MENU = 0xEB0C1B33;
+    static int SCRIM_MENU = 0xE60E0E24;
     /** color.scrim-panel: Behind side panels (Inputs) */
-    static int SCRIM_PANEL = 0xB8060D1A;
+    static int SCRIM_PANEL = 0xB8060612;
     /** color.app-icon-tint: Other apps' icons (Home's favourites, All apps) are multiplied by it in night mode; white by day, when no filter is applied */
     static int APP_ICON_TINT = 0xFFFFFFFF;
     /** color.on-plaster.label: Approaching card: caps label on plaster */
-    static int ON_PLASTER_LABEL = 0xFF5A4A22;
+    static int ON_PLASTER_LABEL = 0xFF0F5A52;
     /** color.on-plaster.secondary: Approaching card: secondary text on plaster */
-    static int ON_PLASTER_SECONDARY = 0xFF3D4A63;
+    static int ON_PLASTER_SECONDARY = 0xFF43455E;
     /** color.on-plaster.border: Approaching card border (lapis-900 at 60%) */
-    static int ON_PLASTER_BORDER = 0x990C1B33;
+    static int ON_PLASTER_BORDER = 0x9912132B;
     /** color.on-plaster.button-border: Approaching card: outlined button border (lapis-900 at 35%) */
-    static int ON_PLASTER_BUTTON_BORDER = 0x590C1B33;
+    static int ON_PLASTER_BUTTON_BORDER = 0x5912132B;
     /** color.card.fill: Approaching card (Home's reminder) ground */
     static int CARD_FILL = 0xFFEFE7D6;
     /** color.card.text: Approaching card: title and outlined button label */
-    static int CARD_TEXT = 0xFF0C1B33;
-    /** color.current.fill: The current prayer (Home's cell, Prayer day's row) and a chosen segment */
-    static int CURRENT_FILL = 0xFFEFE7D6;
+    static int CARD_TEXT = 0xFF12132B;
+    /** color.current.fill: Warm glass for the current prayer on Home and Prayer day */
+    static int CURRENT_FILL = 0xFF453447;
     /** color.current.text: Text and icons on current.fill */
-    static int CURRENT_TEXT = 0xFF0C1B33;
+    static int CURRENT_TEXT = 0xFFFFDEA8;
     /** color.sky.fajr.top */
     static int SKY_FAJR_TOP = 0xFF0B1533;
     /** color.sky.fajr.upper */
@@ -382,9 +384,9 @@ final class Tokens {
     /** color.screensaver.text-dim */
     static int SCREENSAVER_TEXT_DIM = 0xFF7D7769;
     /** color.screensaver.next */
-    static int SCREENSAVER_NEXT = 0xFFB8A578;
+    static int SCREENSAVER_NEXT = 0xFF86B5AD;
     /** color.screensaver.arch-line */
-    static int SCREENSAVER_ARCH_LINE = 0x59D8B46A;
+    static int SCREENSAVER_ARCH_LINE = 0x598FE3D6;
     /** font.size.display-xl: Countdown */
     static final float FONT_SIZE_DISPLAY_XL = 150f;
     /** font.size.display-xl-hours: Countdown when it has hours */
@@ -511,16 +513,16 @@ final class Tokens {
     static final float RADIUS_PANEL = 24f;
     /** radius.pill */
     static final float RADIUS_PILL = 999f;
-    /** focus.fill: A focused tile, row or button */
-    static int FOCUS_FILL = 0xFFD8B46A;
+    /** focus.fill: Pearl tint for focused glass */
+    static int FOCUS_FILL = 0xFFE4ECFA;
     /** focus.text: Text and icons on focus.fill */
-    static int FOCUS_TEXT = 0xFF0C1B33;
-    /** focus.ring-color: The ring round a focused tile */
-    static int FOCUS_RING_COLOR = 0xFFEFE7D6;
+    static int FOCUS_TEXT = 0xFF101326;
+    /** focus.ring-color: Reflective edge of focused glass */
+    static int FOCUS_RING_COLOR = 0xFFF8FCFF;
     /** focus.ring-width */
-    static final float FOCUS_RING_WIDTH = 4f;
+    static final float FOCUS_RING_WIDTH = 3f;
     /** focus.ring-offset */
-    static final float FOCUS_RING_OFFSET = 6f;
+    static final float FOCUS_RING_OFFSET = 0f;
     /** focus.scale */
     static final float FOCUS_SCALE = 1.06f;
     /** focus.scale-row */
@@ -528,21 +530,21 @@ final class Tokens {
     /** focus.scale-settings-row: Settings rows, which are wide */
     static final float FOCUS_SCALE_SETTINGS_ROW = 1.02f;
     /** focus.on-light.fill */
-    static int FOCUS_ON_LIGHT_FILL = 0xFF0C1B33;
+    static int FOCUS_ON_LIGHT_FILL = 0xFF12132B;
     /** focus.on-light.text */
     static int FOCUS_ON_LIGHT_TEXT = 0xFFEFE7D6;
     /** focus.on-light.ring-color */
-    static int FOCUS_ON_LIGHT_RING_COLOR = 0xFFD8B46A;
+    static int FOCUS_ON_LIGHT_RING_COLOR = 0xFFF8FCFF;
     /** focus.on-light.ring-offset */
     static final float FOCUS_ON_LIGHT_RING_OFFSET = 4f;
     /** focus.pressed.fill */
-    static int FOCUS_PRESSED_FILL = 0xFFF0D79C;
+    static int FOCUS_PRESSED_FILL = 0xFFE4ECFA;
     /** focus.pressed.scale */
     static final float FOCUS_PRESSED_SCALE = 1.02f;
     /** focus.pressed.ring-offset */
     static final float FOCUS_PRESSED_RING_OFFSET = 4f;
     /** border.arch-rest.color */
-    static int BORDER_ARCH_REST_COLOR = 0xFFD8B46A;
+    static int BORDER_ARCH_REST_COLOR = 0xFF8FE3D6;
     /** border.arch-rest.width */
     static final float BORDER_ARCH_REST_WIDTH = 3f;
     /** border.arch-focused.color */
@@ -550,11 +552,11 @@ final class Tokens {
     /** border.arch-focused.width */
     static final float BORDER_ARCH_FOCUSED_WIDTH = 5f;
     /** border.arch-approaching.color */
-    static int BORDER_ARCH_APPROACHING_COLOR = 0xFFF0D79C;
+    static int BORDER_ARCH_APPROACHING_COLOR = 0xFFC4F5EC;
     /** border.arch-approaching.width */
     static final float BORDER_ARCH_APPROACHING_WIDTH = 6f;
     /** border.next-prayer.color */
-    static int BORDER_NEXT_PRAYER_COLOR = 0xFFD8B46A;
+    static int BORDER_NEXT_PRAYER_COLOR = 0xFF8FE3D6;
     /** border.next-prayer.width */
     static final float BORDER_NEXT_PRAYER_WIDTH = 3f;
     /** border.chip.color */
@@ -592,52 +594,52 @@ final class Tokens {
     static void use(boolean night) {
         if (Tokens.night == night) return;
         Tokens.night = night;
-        LAPIS_950 = night ? 0xFF090806 : 0xFF0A1730;
-        LAPIS_900 = night ? 0xFF0B0A08 : 0xFF0C1B33;
-        LAPIS_800 = night ? 0xFF17140F : 0xFF12264A;
-        LAPIS_700 = night ? 0xFF221D16 : 0xFF1A3360;
-        GOLD_400 = night ? 0xFF84703F : 0xFFD8B46A;
-        GOLD_200 = night ? 0xFF93835C : 0xFFF0D79C;
+        LAPIS_950 = night ? 0xFF07080A : 0xFF0E0E24;
+        LAPIS_900 = night ? 0xFF090A0C : 0xFF12132B;
+        LAPIS_800 = night ? 0xFF121518 : 0xFF1B1C3D;
+        LAPIS_700 = night ? 0xFF1B2023 : 0xFF282A52;
+        GOLD_400 = night ? 0xFF4E7F76 : 0xFF8FE3D6;
+        GOLD_200 = night ? 0xFF6C948C : 0xFFC4F5EC;
         PLASTER_100 = night ? 0xFF8F877A : 0xFFEFE7D6;
-        MIST_400 = night ? 0xFF6A655C : 0xFF9FB0CC;
-        DISABLED_TEXT = night ? 0xFF57524A : 0xFF6F7F9C;
-        LAPIS_800_60 = night ? 0x9917140F : 0x9912264A;
-        GOLD_400_60 = night ? 0x9984703F : 0x99D8B46A;
+        MIST_400 = night ? 0xFF6A655C : 0xFFA9ABC9;
+        DISABLED_TEXT = night ? 0xFF57524A : 0xFF74769A;
+        LAPIS_800_60 = night ? 0x99121518 : 0x991B1C3D;
+        GOLD_400_60 = night ? 0x994E7F76 : 0x998FE3D6;
         LINE_SOFT = night ? 0x388F877A : 0x40EFE7D6;
         LINE_DASH = night ? 0x458F877A : 0x4DEFE7D6;
-        ARCH_INNER = night ? 0x7384703F : 0x73D8B46A;
-        BELL_OFF_BORDER = night ? 0x666A655C : 0x669FB0CC;
-        BANNER_TRACK = night ? 0x4084703F : 0x40D8B46A;
-        SEG_TRACK_FOCUSED = night ? 0x4D0B0A08 : 0x260C1B33;
+        ARCH_INNER = night ? 0x734E7F76 : 0x738FE3D6;
+        BELL_OFF_BORDER = night ? 0x666A655C : 0x66A9ABC9;
+        BANNER_TRACK = night ? 0x404E7F76 : 0x408FE3D6;
+        SEG_TRACK_FOCUSED = night ? 0x4D090A0C : 0x1F12132B;
         QIBLA_RING = night ? 0x1A8F877A : 0x1AEFE7D6;
         QIBLA_TICK = night ? 0x738F877A : 0x80EFE7D6;
-        SCRIM = night ? 0xF0070605 : 0xF0081224;
-        SCRIM_MENU = night ? 0xF00B0A08 : 0xEB0C1B33;
-        SCRIM_PANEL = night ? 0xB8050403 : 0xB8060D1A;
+        SCRIM = night ? 0xF0070605 : 0xF00A0A1C;
+        SCRIM_MENU = night ? 0xF00B0A08 : 0xE60E0E24;
+        SCRIM_PANEL = night ? 0xB8050403 : 0xB8060612;
         APP_ICON_TINT = night ? 0xFFA0927A : 0xFFFFFFFF;
-        ON_PLASTER_LABEL = night ? 0xFF84703F : 0xFF5A4A22;
-        ON_PLASTER_SECONDARY = night ? 0xFF6A655C : 0xFF3D4A63;
-        ON_PLASTER_BORDER = night ? 0x8084703F : 0x990C1B33;
-        ON_PLASTER_BUTTON_BORDER = night ? 0x598F877A : 0x590C1B33;
-        CARD_FILL = night ? 0xFF221D16 : 0xFFEFE7D6;
-        CARD_TEXT = night ? 0xFFA99C80 : 0xFF0C1B33;
-        CURRENT_FILL = night ? 0xFF2A241B : 0xFFEFE7D6;
-        CURRENT_TEXT = night ? 0xFFB0A27F : 0xFF0C1B33;
+        ON_PLASTER_LABEL = night ? 0xFF4E7F76 : 0xFF0F5A52;
+        ON_PLASTER_SECONDARY = night ? 0xFF6A655C : 0xFF43455E;
+        ON_PLASTER_BORDER = night ? 0x804E7F76 : 0x9912132B;
+        ON_PLASTER_BUTTON_BORDER = night ? 0x598F877A : 0x5912132B;
+        CARD_FILL = night ? 0xFF1B2023 : 0xFFEFE7D6;
+        CARD_TEXT = night ? 0xFF9FB0AB : 0xFF12132B;
+        CURRENT_FILL = night ? 0xFF2A2823 : 0xFF453447;
+        CURRENT_TEXT = night ? 0xFFA9A08F : 0xFFFFDEA8;
         SCREENSAVER_TEXT = night ? 0xFF6A655C : 0xFFA69F90;
         SCREENSAVER_TEXT_DIM = night ? 0xFF4F4B44 : 0xFF7D7769;
-        SCREENSAVER_NEXT = night ? 0xFF75684A : 0xFFB8A578;
-        SCREENSAVER_ARCH_LINE = night ? 0x4784703F : 0x59D8B46A;
-        FOCUS_FILL = night ? 0xFF3A3022 : 0xFFD8B46A;
-        FOCUS_TEXT = night ? 0xFFCDB68A : 0xFF0C1B33;
-        FOCUS_RING_COLOR = night ? 0xFFA8987A : 0xFFEFE7D6;
-        FOCUS_ON_LIGHT_FILL = night ? 0xFF0B0A08 : 0xFF0C1B33;
+        SCREENSAVER_NEXT = night ? 0xFF5A756F : 0xFF86B5AD;
+        SCREENSAVER_ARCH_LINE = night ? 0x474E7F76 : 0x598FE3D6;
+        FOCUS_FILL = night ? 0xFF353945 : 0xFFE4ECFA;
+        FOCUS_TEXT = night ? 0xFFD4D5DB : 0xFF101326;
+        FOCUS_RING_COLOR = night ? 0xFFA7ADBC : 0xFFF8FCFF;
+        FOCUS_ON_LIGHT_FILL = night ? 0xFF090A0C : 0xFF12132B;
         FOCUS_ON_LIGHT_TEXT = night ? 0xFF8F877A : 0xFFEFE7D6;
-        FOCUS_ON_LIGHT_RING_COLOR = night ? 0xFF84703F : 0xFFD8B46A;
-        FOCUS_PRESSED_FILL = night ? 0xFF93835C : 0xFFF0D79C;
-        BORDER_ARCH_REST_COLOR = night ? 0xFF84703F : 0xFFD8B46A;
+        FOCUS_ON_LIGHT_RING_COLOR = night ? 0xFFA7ADBC : 0xFFF8FCFF;
+        FOCUS_PRESSED_FILL = night ? 0xFF353945 : 0xFFE4ECFA;
+        BORDER_ARCH_REST_COLOR = night ? 0xFF4E7F76 : 0xFF8FE3D6;
         BORDER_ARCH_FOCUSED_COLOR = night ? 0xFF8F877A : 0xFFEFE7D6;
-        BORDER_ARCH_APPROACHING_COLOR = night ? 0xFF93835C : 0xFFF0D79C;
-        BORDER_NEXT_PRAYER_COLOR = night ? 0xFF84703F : 0xFFD8B46A;
+        BORDER_ARCH_APPROACHING_COLOR = night ? 0xFF6C948C : 0xFFC4F5EC;
+        BORDER_NEXT_PRAYER_COLOR = night ? 0xFF4E7F76 : 0xFF8FE3D6;
         BORDER_CHIP_COLOR = night ? 0x388F877A : 0x40EFE7D6;
     }
 }

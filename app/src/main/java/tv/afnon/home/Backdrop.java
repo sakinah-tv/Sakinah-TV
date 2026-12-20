@@ -8,14 +8,17 @@ import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.TransitionDrawable;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Gravity;
 import android.view.View;
 
 import java.util.HashMap;
@@ -67,6 +70,53 @@ final class Backdrop {
     /** Without cards, at half the size: only the faint dome is on it. */
     static void page(View root, Sky sky, boolean rtl) {
         new Backdrop(sky, rtl, false, false, 0).show(root);
+    }
+
+    /** Densely tinted above other apps, with the same light, edge and fading lattice as Home's cards. */
+    static void panel(View view, Sky sky, boolean rtl) {
+        Glass base = new Glass(Glass.PANEL, Sky.alpha(sky.card(), 0.96f));
+        view.setBackground(base);
+        float scale = Ui.scale;
+        worker.execute(() -> {
+            String key = sky.key + "/" + scale;
+            if (!key.equals(cornerKey)) {
+                corner = corner(sky, scale);
+                cornerKey = key;
+            }
+            Bitmap image = corner;
+            main.post(() -> {
+                if (view.getBackground() != base) return;
+                BitmapDrawable pattern = new BitmapDrawable(view.getResources(), image);
+                pattern.setGravity(Gravity.TOP | Gravity.RIGHT);
+                pattern.setAutoMirrored(true);
+                LayerDrawable panel = new LayerDrawable(new Drawable[] {base, pattern});
+                panel.setLayerSize(1, image.getWidth(), image.getHeight());
+                panel.setLayerGravity(1, Gravity.TOP | Gravity.END);
+                view.setBackground(panel);
+            });
+        });
+    }
+
+    // Only the backdrop worker touches the cache. The ornament never extends behind the body text.
+    private static Bitmap corner;
+    private static String cornerKey;
+
+    private static Bitmap corner(Sky sky, float scale) {
+        int w = 248, h = 156;
+        Bitmap image = Bitmap.createBitmap(Math.round(w * scale), Math.round(h * scale), Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(image);
+        c.scale(scale, scale);
+        android.graphics.Path clip = new android.graphics.Path();
+        clip.addRoundRect(new RectF(-40, 2, w - 2, h + 40), Glass.PANEL, Glass.PANEL,
+            android.graphics.Path.Direction.CW);
+        c.clipPath(clip);
+        Dome.Zone inner = new Dome.Zone(32, 12, 2);
+        Dome.draw(c, w, 0, new Dome.Zone[] {inner, inner.next(12, 24, 4)}, sky, new RectF(0, 0, w, h));
+        Paint mask = new Paint();
+        mask.setShader(fade(w, 0, h, 0.6f, 0.32f, 0.55f, 0f));
+        mask.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        c.drawRect(0, 0, w, h, mask);
+        return image;
     }
 
     private void show(View root) {
@@ -121,6 +171,14 @@ final class Backdrop {
         paint(p, new LinearGradient(0, 0, 0, H, sky.page, new float[] {0, 0.45f, 1}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, W, H, p);
 
+        // Broad pools of light come from the hour's horizon and the cool accent of the controls.
+        if (!Tokens.night) {
+            glow(c, p, 1650, 60, 890, sky.window[1], 0.62f);
+            glow(c, p, 80, 890, 920, sky.window[2], 0.44f);
+            glow(c, p, 1220, 1060, 830, sky.window[3], 0.24f);
+            glow(c, p, 1910, 650, 740, Tokens.HORIZON_GLOW, 0.24f);
+        }
+
         Shader lattice = null;
         Bitmap stars = null;
         if (dome) {
@@ -139,12 +197,28 @@ final class Backdrop {
             paint(p, new ComposeShader(lattice, fade(cx, cy, 1500, 0.34f, 0.2f, 0.5f, 0.07f), PorterDuff.Mode.DST_IN));
             c.drawRect(0, 0, W, H, p);
         }
-        if (home) cards(c, p, lattice);
+        if (home) {
+            // A small, filtered snapshot diffuses the underlying pattern. Only the cached picture
+            // needs it, so neither the clock nor moving focus triggers a blur or a screen capture.
+            Bitmap frost = null;
+            if (dome) {
+                Bitmap half = Bitmap.createScaledBitmap(b, b.getWidth() / 2, b.getHeight() / 2, true);
+                frost = Bitmap.createScaledBitmap(half, 240, 135, true);
+                half.recycle();
+            }
+            cards(c, p, lattice, frost);
+            if (frost != null) frost.recycle();
+        }
         if (stars != null) stars.recycle();
         return b;
     }
 
-    private void cards(Canvas c, Paint p, Shader lattice) {
+    private static void glow(Canvas c, Paint p, float x, float y, float radius, int light, float alpha) {
+        paint(p, new RadialGradient(x, y, radius, Sky.alpha(light, alpha), Sky.alpha(light, 0), Shader.TileMode.CLAMP));
+        c.drawCircle(x, y, radius, p);
+    }
+
+    private void cards(Canvas c, Paint p, Shader lattice, Bitmap frost) {
         float x = Tokens.SPACE_SAFE_INLINE, y = Tokens.SPACE_SAFE_BLOCK, gap = Tokens.LAYOUT_BENTO_GAP, half = Tokens.LAYOUT_BENTO_HALF_WIDTH,
             quarter = Tokens.LAYOUT_BENTO_QUARTER_WIDTH, row = Tokens.LAYOUT_BENTO_ROW_HEIGHT, end = Tokens.LAYOUT_BENTO_END_HALF;
         // The wall round the window: the skyline's colour, caught by the light at its corners, the dome at full strength.
@@ -160,43 +234,57 @@ final class Backdrop {
         }
         hairline(c, p, wall, r);
 
-        card(c, p, lattice, end, y, half, row, r, half, row, 0.52f * half, 0.72f);
+        BitmapShader blur = frost == null ? null : new BitmapShader(frost, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+        card(c, p, lattice, blur, end, y, half, row, Glass.PANEL, half, row, 0.52f * half, 0.72f);
         float y2 = y + row + gap;
-        if (weather) {
-            card(c, p, lattice, end, y2, quarter, row, r, 0.66f * quarter, 0, 0.66f * quarter, 0.45f);
-            card(c, p, lattice, end + quarter + gap, y2, quarter, row, r, quarter, row, 0.68f * quarter, 0.72f);
-        } else {
-            card(c, p, lattice, end, y2, half, row, r, half, row, 0.66f * half, 0.72f);
+        float width = weather ? Tokens.LAYOUT_BENTO_APP_WIDTH : quarter;
+        if (weather) card(c, p, lattice, blur, end, y2, width, row, Glass.PANEL, 0.66f * width, 0, 0.66f * width, 0.45f);
+        for (int i = 0; i < 2; i++) {
+            card(c, p, lattice, blur, end + half - width - i * (width + gap), y2, width, row, Glass.PANEL,
+                width, row, 0.68f * width, 0.72f);
         }
         float w = Tokens.LAYOUT_BENTO_APP_WIDTH, h = Tokens.LAYOUT_BENTO_APP_HEIGHT;
         for (int i = 0; i <= apps; i++) {
             float ax = x + i % 6 * (w + gap), ay = Tokens.LAYOUT_BENTO_APPS_TOP + i / 6 * (h + gap);
-            if (i < apps) {
-                card(c, p, lattice, ax, ay, w, h, Tokens.RADIUS_TILE, w, 0, 0.95f * w, 0.72f);
-            } else {   // All apps: its dashed border is the tile's own
-                p.setShader(null);
-                p.setColor(Sky.alpha(sky.shade, 0.5f));
-                c.drawRoundRect(new RectF(ax, ay, ax + w, ay + h), Tokens.RADIUS_TILE, Tokens.RADIUS_TILE, p);
-            }
+            card(c, p, lattice, blur, ax, ay, w, h, Glass.TILE, w, 0, 0.95f * w, 0.72f);
         }
     }
 
-    /** A card; the dome is strongest at (ox, oy) from its corner and gone within reach, where the words are. */
-    private void card(Canvas c, Paint p, Shader lattice, float x, float y, float w, float h, float r, float ox, float oy, float reach, float most) {
+    private void card(Canvas c, Paint p, Shader lattice, BitmapShader blur, float x, float y, float w, float h,
+                      float r, float ox, float oy, float reach, float most) {
         RectF box = new RectF(x, y, x + w, y + h);
-        p.setShader(null);
-        p.setColor(Sky.alpha(sky.shade, 0.5f));
-        c.drawRoundRect(box, r, r, p);
-        float lean = h * 0.55f;
-        paint(p, new LinearGradient(x + w / 2 - lean, y, x + w / 2 + lean, y + h,
-            new int[] {Sky.alpha(sky.light, 0.12f), Sky.alpha(sky.shade, 0.7f), Sky.alpha(sky.shade, 0.7f)},
-            new float[] {0, 0.55f, 1}, Shader.TileMode.CLAMP));
-        c.drawRoundRect(box, r, r, p);
+        if (blur != null) {
+            // Lift the pane and magnify a little of the scene underneath it, around its own centre.
+            p.setShader(null);
+            p.setColor(Sky.alpha(sky.shade, 0.30f));
+            p.setShadowLayer(10, 0, 6, 0x66030919);
+            c.drawRoundRect(box, r, r, p);
+            p.clearShadowLayer();
+            Matrix lens = new Matrix();
+            lens.setScale(rtl ? -8f : 8f, 8f);
+            if (rtl) lens.postTranslate(W, 0);
+            lens.postScale(1.07f, 1.07f, box.centerX(), box.centerY());
+            blur.setLocalMatrix(lens);
+            paint(p, blur);
+            p.setFilterBitmap(true);
+            c.drawRoundRect(box, r, r, p);
+            p.setFilterBitmap(false);
+        }
+        Glass pane = Glass.card(r, sky);
+        pane.setBounds(Math.round(x), Math.round(y), Math.round(x + w), Math.round(y + h));
+        pane.draw(c);
         if (lattice != null) {
             paint(p, new ComposeShader(lattice, fade(x + ox, y + oy, reach, most, most * 0.72f, 0.4f, 0.06f), PorterDuff.Mode.DST_IN));
+            // Soften the pattern behind labels and icons. The prayer window draws its own full-strength lattice.
+            p.setAlpha(Math.round(255 * 0.64f));
             c.drawRoundRect(box, r, r, p);
+            // Give the app name a quiet strip of shade where the horizon is brightest.
+            if (y >= Tokens.LAYOUT_BENTO_APPS_TOP) {
+                paint(p, new LinearGradient(x, y + h * 0.47f, x, y + h,
+                    Sky.alpha(sky.shade, 0), Sky.alpha(sky.shade, 0.38f), Shader.TileMode.CLAMP));
+                c.drawRoundRect(box, r, r, p);
+            }
         }
-        hairline(c, p, box, r);
     }
 
     private void hairline(Canvas c, Paint p, RectF box, float r) {

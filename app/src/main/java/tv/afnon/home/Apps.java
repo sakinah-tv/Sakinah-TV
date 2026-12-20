@@ -35,11 +35,11 @@ final class Apps {
         "com.google.android.youtube.tvmusic", "com.android.vending", "com.tcl.ui_mediaCenter",
         "com.alphainventor.filemanager", "com.sami.salaty_tv"};
     /**
-     * Never listed: this launcher, the previous one, the TV's own input/Live TV plumbing, and TCL's remote pairing
+     * Never listed: this launcher (by its own package), a previous one, the TV's own input/Live TV plumbing, and TCL's remote pairing
      * service, whose launcher entry is only a test screen ("TCL_BT_RCU_Service").
      */
     private static final Set<String> HIDDEN = new HashSet<>(Arrays.asList(
-        "tv.afnon.home", "com.gathin.tvhome", "com.tcl.suspension", "com.tcl.tv", "com.tcl.tcl_bt_rcu_service"));
+        "com.gathin.tvhome", "com.tcl.suspension", "com.tcl.tv", "com.tcl.tcl_bt_rcu_service"));
 
     private static final Map<String, String> AR_NAMES = new HashMap<>();
     private static final Map<String, String> EN_NAMES = new HashMap<>();
@@ -85,11 +85,11 @@ final class Apps {
         for (ResolveInfo r : pm.queryIntentActivities(
                 new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0)) {
             String p = r.activityInfo.packageName;
-            if (!HIDDEN.contains(p)) found.add(p);
+            if (!HIDDEN.contains(p) && !p.equals(c.getPackageName())) found.add(p);
         }
         for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
             String p = r.activityInfo.packageName;
-            if (HIDDEN.contains(p) || found.contains(p)) continue;
+            if (HIDDEN.contains(p) || p.equals(c.getPackageName()) || found.contains(p)) continue;
             int flags = r.activityInfo.applicationInfo.flags;
             boolean stock = (flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0
                 && (flags & android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0;
@@ -182,6 +182,37 @@ final class Apps {
         }
     }
 
+    /**
+     * For each app, what tells it from another with the same name: "From the TV's maker" or the end of its package; empty
+     * for a name that is its alone.
+     */
+    static List<String> twins(Context c, Text t, List<String> pkgs, List<String> names) {
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i < pkgs.size(); i++) {
+            boolean twin = false;
+            for (int k = 0; k < names.size(); k++) twin |= k != i && names.get(k).equalsIgnoreCase(names.get(i));
+            if (!twin) {
+                out.add("");
+                continue;
+            }
+            boolean stock = false;
+            try {
+                stock = (c.getPackageManager().getApplicationInfo(pkgs.get(i), 0).flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0;
+            } catch (PackageManager.NameNotFoundException ignored) {
+                // Going as it is being listed.
+            }
+            out.add(stock ? t.appOfTv() : pkgs.get(i));
+        }
+        // Two of them from the TV: their packages after all.
+        for (int i = 0; i < out.size(); i++) for (int k = 0; k < i; k++) {
+            if (!out.get(i).isEmpty() && out.get(i).equals(out.get(k)) && names.get(i).equalsIgnoreCase(names.get(k))) {
+                out.set(i, pkgs.get(i));
+                out.set(k, pkgs.get(k));
+            }
+        }
+        return out;
+    }
+
     static Drawable icon(Context c, String pkg) {
         if (pkg == null) return null;
         try {
@@ -215,6 +246,7 @@ final class Apps {
         if (i == null) return;
         try {
             c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));
+            if (Radio.on() && !pkg.equals(c.getPackageName())) Radio.stop();
             Usage.opened(c, pkg);
         } catch (ActivityNotFoundException | SecurityException ignored) {
             // The app went away or refuses outside launches; stay where we are.

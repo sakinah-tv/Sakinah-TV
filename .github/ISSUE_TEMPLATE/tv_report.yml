@@ -1,11 +1,11 @@
 name: My TV · تلفازي
-description: How Afnon runs on a TV other than the TCL 55P7K, even if everything worked.
+description: How Sakinah TV runs on a TV other than the TCL 55P7K, even if everything worked.
 labels: [tv-report]
 body:
   - type: markdown
     attributes:
       value: |
-        Afnon is tested on one TCL 55P7K. Reports from other TVs are how it gets better on yours.
+        Sakinah TV is tested on one TCL 55P7K. Reports from other TVs are how it gets better on yours.
         Leave out your Wi-Fi name, IP addresses and serial numbers.
   - type: input
     id: tv
@@ -17,7 +17,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Afnon version
+      label: Sakinah TV version
       placeholder: "0.2.1"
     validations:
       required: true
@@ -26,8 +26,8 @@ body:
     attributes:
       label: What works after a reboot
       options:
-        - label: Afnon stays as Home
-        - label: The Afnon remote buttons service stays on
+        - label: Sakinah TV stays as Home
+        - label: The Sakinah TV remote buttons service stays on
         - label: The call to prayer comes up by itself with the adhan
         - label: The screensaver
         - label: The radio, and the radio with the screen off

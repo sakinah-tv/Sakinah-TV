@@ -51,7 +51,7 @@ final class Adb extends AbsAdbConnectionManager {
             g.initialize(2048);
             KeyPair pair = g.generateKeyPair();
             key = pair.getPrivate();
-            cert = Cert.selfSigned(pair, "Afnon Installer");
+            cert = Cert.selfSigned(pair, "Sakinah TV Setup");
             Files.write(keyFile.toPath(), key.getEncoded());
             Files.write(certFile.toPath(), cert.getEncoded());
         }
@@ -60,7 +60,7 @@ final class Adb extends AbsAdbConnectionManager {
     @Override protected PrivateKey getPrivateKey() { return key; }
     @Override protected Certificate getCertificate() { return cert; }
     /** What the TV shows in "Allow debugging?" and its paired devices list. */
-    @Override protected String getDeviceName() { return "Afnon Installer (" + Build.MODEL + ")"; }
+    @Override protected String getDeviceName() { return "Sakinah TV Setup (" + Build.MODEL + ")"; }
 
     /** Result of one shell command. */
     static final class Result {

@@ -1,98 +1,75 @@
-# Afnon — Mihrab home screen · implementation handoff
+# Sakinah TV: design spec
 
-Paste this into Claude Code with the `design/` folder in the repo.
-
-> Home has changed since: it is now the grid in "Home: the bento grid" at the end of this file, which replaces
-> `design/Home.dc.html`'s layout, Home's part of `FocusMap.dc.html` and the favourites below.
+What the screens look like and why, for anyone changing one. Numbers and colours live in `tokens.json` (night mode's in
+`tokens.night.json`); this file says how they are used. `design/` holds the boards of Afnon's original design, kept for
+reference and for merges; they are not this app's look.
 
 ## Target
-Android TV launcher (HOME intent) for a TCL 55P7K: 1920×1080, ~1.8 GB RAM, weak GPU, D-pad remote only
-(Up/Down/Left/Right/OK/Back/Home). Fully offline. Arabic (RTL, default) and English (LTR).
+A TCL 55P7K: 1920 × 1080, about 1.8 GB of memory, a weak GPU, and a remote with arrows, OK, Back and Home. Arabic (right to
+left) is the default, English the mirror image. All sizes are px at 1080p, start edge first, scaled for other screens.
 
-## Source of truth
-`design/*.dc.html` are the screens, written in a templating format (`{{holes}}`, `<sc-for>`, `<sc-if>`,
-`<dc-import>`) that needs the design canvas runtime, so they won't render on their own in a browser. Read them
-as spec: layout and inline styles are in the markup; data, strings (tables `t`) and focus states are in the
-`renderVals()` block at the bottom of each file. The rendered canvas is the visual reference.
-- Core screens (both languages via a `locale` prop): `Home`, `AllApps`, `PrayerDay`, `ApproachVideo`,
-  `Screensaver`, `Inputs`, `Settings`.
-- `Home` also takes `mode` = normal | approach | now | friday | ramadan and `focus` = panel | app.
-- `*_EN.dc.html` / `*_AR.dc.html` are thin wrappers that set those props.
-- Spec boards: `Tokens`, `Components`, `FocusMap`, `RTLNotes`. `canvas.json` is the board index.
-- `Main`, `B-Mihrab`, `C-DayLine` are the early exploration directions — ignore for implementation.
+## The idea
+One room. Its ceiling is an Andalusian dome of eight-pointed stars, the same on every screen. Its window looks out on the
+Muslim world: the sky is the hour's, the place is the day's. Everything else is glass, so the room shows through it. Nothing
+moves by itself except the countdown.
 
-## Tokens (px at 1080p)
-Colours: lapis-900 #0C1B33 ground · lapis-800 #12264A surface · lapis-700 #1A3360 raised ·
-gold-400 #D8B46A accent/focus fill · gold-200 #F0D79C approaching · plaster-100 #EFE7D6 text/ring/now ·
-mist-400 #9FB0CC secondary. Screensaver: #000, text #A69F90.
-Type: Marcellus (EN display), Amiri 700 (AR display), Amiri 400 (sacred text, gold), Alexandria 300–600 (UI).
-Sizes 150/96/88/64/52/40/30/26/22/20; minimum 20. No letter-spacing on Arabic.
-Spacing 8·12·16·24·32·48·64·96. Safe area 96 inline / 56 block. Radii 8/14/18/24/pill.
-Focus: gold fill + 4 px plaster ring, 6 px gap, scale 1.06 (rows 1.04). 120 ms cubic-bezier(.2,.8,.2,1).
-Motion: transform/opacity only; no blur, no video, no shadows beyond a solid ring.
+## Colour and type
+- The names of the tokens are Afnon's, kept for merging: `gold-400` is turquoise (#8FE3D6), the accent; `gold-200` its light
+  step; `lapis-*` the night blues; `plaster-100` the main text; `mist-400` the second text off the dome.
+- On the dome, surfaces and second text come from `Sky` (`card`, `raised`, `quiet`, `hint`), so they stay readable in each
+  hour's colours. Warm amber (`current.*`) means now, turquoise means next, and only that.
+- `color.sky` has the five hours (Fajr, day, Asr, Maghrib, Isha; they change at those times and at sunrise) and
+  `color.occasion` the occasions. Night mode dims all of it to about a third of the light.
+- Marcellus for English display, Amiri bold for Arabic display, Amiri regular for sacred text, Alexandria for the rest.
+  Nothing under 20 px. No letter-spacing on Arabic.
 
-## Behaviour
-- Arch (600×900, start side) always shows the next prayer + countdown; its crown holds Qur'an 4:103 and
-  is never covered or focusable. OK on the arch → Prayer day.
-- Focus map and Back/Home/hold-OK rules: see `FocusMap.dc.html`. In RTL all Left/Right swap.
-- Reminder N min before (10/15/off): toast on Home (takes focus); over other apps a non-focusable
-  overlay banner top-end, 12 s, hold Home opens Afnon (needs SYSTEM_ALERT_WINDOW / overlay permission).
-- At prayer time: full call screen, "Play adhan" focused, Back dismisses, auto-close after 10 min.
-- Friday: Dhuhr becomes Jumu'ah + Al-Kahf line. Ramadan: Iftar countdown in arch, Suhoor line.
-- Screensaver after idle: black, dim arch outline + clock + next prayer, drifts every 60 s.
-- Prayer times computed on-device (e.g. Adhan library): location, method (default Egyptian General
-  Authority of Survey), Asr school, Hijri adjustment, digits (Western/Eastern) independent of language, 12/24 h.
-- Example data: Fajr 04:38 · Sunrise 06:03 · Dhuhr 11:38 · Asr 14:48 · Maghrib 17:13 · Isha 18:31 · Cairo · Qibla 136°.
+## Surfaces
+- **The page** (`Backdrop.page`): the hour's gradient and the dome, drawn once into one bitmap on a worker thread.
+- **Glass** (`Glass`): a tint, one soft reflection and a thin light edge. Radius 34 for panels, 30 for tiles, 22 for rows and
+  cells. No blur: the dome is drawn into the cards, a little deeper.
+- **Focus**: the pane turns to bright pearl with dark text, a 3 px light rim, and grows by 2 to 6 % depending on its size, in
+  120 ms. It must read from across a room, so focus is never only a change of colour.
 
-## Apps
-Favourites in order: YouTube, Shahid, Claude Code TV, BrowseHere. Others: YouTube Music, Beach Buggy
-Racing, Google Play Games, Google Play Store, File Manager +, MagiConnect, Media Player, Salaty, Settings.
-Tiles show the app's own banner/icon at runtime; the mock uses neutral glyphs.
+## Motion
+Transform and opacity only. Focus 120 ms, panels 240 ms, overlays 200 ms. No blur, video or shadows.
 
-## Home: the bento grid
-Sizes in px at 1080p, start edge first (Arabic mirrors it); in `tokens.json` as `layout.bento`. Cards are radius 24,
-24 apart, inside the safe area; their ground is in "The dome and the sky of the hour" below.
+## Home
 
-| Card | x, y, w × h | Content | OK |
+| Card | x, y, w × h | What | OK |
 |---|---|---|---|
-| Next prayer | 96, 56, 852 × 408 | The window (below): one centred column with the label or the occasion, the prayer's name, the countdown, the adhan's time with a second line when there is one (Friday, Ramadan, a fast), and the Today & Qibla button | The button: Prayer day |
-| Clock | 972, 56, 852 × 192 | Clock, Hijri then Gregorian date; from the end edge Settings, night mode, Inputs (if the TV has any), Wi-Fi, 72 round, 16 apart | Each button |
-| Weather | 972, 272, 414 × 192 | Sky icon, temperature, city; condition, high and low. "—" when there is none newer than 3 h | Not focusable |
-| Radio | 1410, 272, 414 × 192 | Level bars, station, where it is, state. Gold outline while on. 852 wide from 972 when the weather is off | Play/stop; hold OK: the panel (Play/Stop, Station, Screen off) |
-| Prayer times | 96, 488, 1728 × 120 | Six cells, 12 apart | Not focusable |
-| Apps | 96, 632, rows of six 268 × 160 | The 11 most used, then All apps right after the last one | Open |
-| Key hints | 96, 990 | | |
+| Next prayer | 96, 56, 852 × 408 | The window: the label or the occasion, the prayer, the countdown, the adhan's time and a second line (a fast, iftar and suhoor), and the Today & Qibla button | Today's prayers |
+| Clock | 972, 56, 852 × 192 | Clock, Hijri then Gregorian date. Round buttons: Wi-Fi, Inputs, Night mode, Coffee, Settings; those the TV or `Brand` lacks are left out | Each button |
+| Weather | 972, 272 | Sky, temperature, city, high and low; "—" when older than 3 h | Not focusable |
+| Radio, Quran | Beside it, 192 high | The station or reciter, and Play or Stop. They share the width when the weather is off | Play or stop; hold: the panel |
+| Prayer times | 96, 488, 1728 × 120 | Six cells on one rail: now in amber, next in turquoise | Not focusable |
+| Apps | 96, 632, rows of six 268 × 160 | The 11 most used, then All apps | Open |
+| Foot | 96, 990 | Key hints; at the end side the window's place, and one note when there is one: an update, adhkar, Al-Kahf | The note |
 
-The verse (4:103) stays in the full arch on Prayer day. The window's outline turns plaster when its button has
-focus and gold-200 in the last 15 minutes. The wide radio card scales 1.02 so its ring stays inside the gap. The radio
-panel hangs from y 488 at the end side; the reminder card and the Inputs panel are as before.
-
-Focus map (LTR; Left and Right swap in Arabic). Moves not listed do nothing.
+The focus map, English; Left and Right swap in Arabic. Moves not listed do nothing.
 
 | From | Left | Right | Up | Down |
 |---|---|---|---|---|
 | Today & Qibla | | Radio | | First app |
-| Wi-Fi · Inputs · Night · Settings | The one before; from Wi-Fi, Today & Qibla | The next one | | Radio |
-| Radio | Today & Qibla | | Settings | Last app of the first row |
-| Apps, first row | The one before | The next one | Columns 1–3 Today & Qibla, 4–6 Radio | The app below, or the last one |
-| Apps, second row | The one before | The next one | The app above | |
+| The clock's buttons | The one before; from the first, Today & Qibla | The next | | Radio from the first two, Quran from the rest |
+| Radio | Today & Qibla | Quran | Wi-Fi | Fifth app |
+| Quran | Radio | | Settings | Sixth app |
+| Apps, first row | The one before | The next | Columns 1–3 Today & Qibla, 4–5 Radio, 6 Quran | The app below, or the last |
+| Apps, second row | The one before | The next | The app above | The note, if there is one |
 
-Back closes what is open and returns to where it was opened from (the reminder card: Today & Qibla); with nothing
-open it goes to Today & Qibla. The Home button closes any panel and goes to Today & Qibla. The apps change places only when Home
-comes back to the front, and focus stays on the app it was on.
+Back closes what is open and goes back to where it was opened from; with nothing open it goes to Today & Qibla, as the Home
+button does. The apps change places only when Home comes back to the front, never while it is being looked at.
 
-## The dome and the sky of the hour
-Home, All apps and Prayer day stand on one picture: the page in the hour's colours, under one cupola of the eight-pointed
-star-and-cross lattice. On Home it is centred on the window (522, 318 from the start edge) and the cards are part of the
-picture: the same dome, carved deeper, with light falling from their top start corner. It stays quiet under words. Settings,
-the call and the screensaver keep plain lapis.
+## The window
+852 × 408: straight jambs and 21 lobes. From back to front: the hour's sky, stars at night, the sun or the moon, the far
+layer, the near layer, the ground, and a soft shade behind the words.
+- The sun goes from sunrise at the start edge to Maghrib at the end edge on a dotted arc. The moon is the Hijri date's, lit on
+  its true side in both languages; none from the 27th on.
+- **Fourteen countries**, one a day (`views/`, written to `assets/views.txt`): a landmark at one side, its land or a second
+  building at the other, the middle left quiet for the words. Two layers of flat shapes in the hour's own colours, so that each
+  view suits each hour. Only the view changes with the day; the wall round the window is always the page's dome.
+- The phone app's header and the app's icon are the same window.
 
-Colours are `color.sky` (Fajr · day · Asr · Maghrib · Isha) and `color.occasion` in `tokens.json`, dimmed by
-`tokens.night.json` at night. The hours change at Fajr, sunrise, Asr, Maghrib and Isha.
-
-The window, on the 852 × 408 card: straight jambs and 21 lobes; a palace on its hill with mountains behind. The sun goes
-from sunrise at the start edge to Maghrib at the end edge on a dotted arc. At night there are stars and the moon of the
-Hijri date, lit on its true side in both directions of reading; none from the 27th on.
+## Occasions
 
 | Occasion | Days (from the Maghrib before, with the Hijri adjustment) | Window | Greeting |
 |---|---|---|---|
@@ -104,6 +81,22 @@ Hijri date, lit on its true side in both directions of reading; none from the 27
 | Mawlid | 12 Rabi' al-Awwal; can be turned off alone | The Prophet's Mosque and palms | |
 | Arafah, Ashura | 9 Dhu al-Hijjah, 10 Muharram | Nothing changes but one line: the day, and that fasting it is Sunnah | |
 
-On an occasion the dome's stars are filled with four colours; on other days it is plain. Any button closes the greeting,
-and a reminder or the call comes before it. Nothing in the dome or the window moves by itself: the picture is drawn once
-on a worker thread and fades in over 500 ms; the window is drawn again as the sun moves.
+On an occasion the dome's stars are filled with four colours; on other days it is plain. Any button closes the greeting, and
+a reminder or the call comes before it. `sky.placed()` says that the occasion brings its own place, so the day's country waits.
+
+## The other screens
+- **Today's prayers**: the arch (600 × 900) with the verse 4:103 and the countdown, six rows with what will be heard for each,
+  and the Qibla. OK on a row chooses its sound: full adhan, spoken time, silent.
+- **Adhkar**: one to a page, the Arabic in Amiri, then the meaning in English, the source, and one large button that counts.
+- **The call**: a round window over whatever is playing, with Stop adhan and Close. It closes after ten minutes, or when Settings
+  says. If nothing is heard, it says why.
+- **Settings**: nine sections at the start side, rows at the end side. A row says what it does under its name.
+- **Choosers** (cities, reciters, sounds): full-width rows, one level at a time; Back goes up a level. Nothing is saved before
+  the last step.
+- **First run**: three rows (city, home button, reminders) and Done. Each says where it stands.
+- **Screensaver**: the day's view across the screen at night, very dim, with the clock and the next prayer; it shifts every minute.
+- **The phone app**: the same window, glass and fonts, with the step it is at drawn in the window's sky.
+
+## Words
+Short, plain, and the same in both languages. A setting says what will happen, not how. When something fails, the screen says
+what happened and what to press. Quranic text is exact, with its surah and ayah; a hadith has its collection and number.

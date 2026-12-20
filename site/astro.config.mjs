@@ -6,8 +6,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://egyjs.github.io',
-  base: '/afnon-android-tv-launcher',
+  site: 'https://engao2011-coder.github.io',
+  base: '/islamic--clear-tv-launcher',
   trailingSlash: 'always',
   integrations: [sitemap({ i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } } })],
 });

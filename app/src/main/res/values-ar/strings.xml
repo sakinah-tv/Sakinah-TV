@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سكينة تي في</string>
+    <string name="remote_keys">تنبيهات سكينة تي في وأزرار التحكّم</string>
+    <string name="remote_keys_description">تعرض تنبيهات الصلاة والأذان، وتتعامل مع اختصارات التحكّم وتلاحظ فتح التطبيقات لإيقاف الصوت وترتيبها على هذا التلفاز.</string>
+</resources>

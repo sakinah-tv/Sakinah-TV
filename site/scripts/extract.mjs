@@ -173,6 +173,16 @@ const stations = calls(block, 'new Station(').map((args) => {
 if (!stations.length) throw new Error('Radio.STATIONS not found');
 write('stations.json', stations);
 
+// ---------------------------------------------------------------- Brand: the app's names, its repo and the links it shows
+
+{
+  const brand = src('Brand.java');
+  const pairs = [...brand.matchAll(new RegExp(String.raw`\b([A-Z_]+) = ${STR}`, 'g'))].map((m) => [m[1], unescape(m[2])]);
+  const b = Object.fromEntries(pairs);
+  if (!b.NAME || !b.REPO) throw new Error('Brand.java not found');
+  write('brand.json', b);
+}
+
 // ---------------------------------------------------------------- Scenes
 
 const scenes = Object.fromEntries(

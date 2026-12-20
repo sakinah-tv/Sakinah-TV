@@ -3,6 +3,7 @@
 import SCENES from '../data/scenes.json';
 import tokens from '../../../afnon-mihrab/tokens.json';
 import { css, mix, rgb, type Rgb, type Sky } from './sky';
+import { drawView } from './views';
 
 type G = CanvasRenderingContext2D;
 type Zone = { radius: number; stars: number; rings: number };
@@ -199,8 +200,11 @@ function wordsGround(g: G, s: Sky, x: number, y: number, rx: number, ry: number,
   g.restore();
 }
 
-/** sun: from sunrise (0) to Maghrib (1), or -1 while it is down; hijriDay gives the moon its phase. */
-export function windowView(g: G, s: Sky, rtl: boolean, sun: number, hijriDay: number) {
+/** Occasions with a place of their own; every other day shows a country. */
+const placed = (s: Sky) => s.occasion === 'eid-adha' || s.occasion === 'mawlid' || s.occasion === 'new-year';
+
+/** sun: from sunrise (0) to Maghrib (1), or -1 while it is down; hijriDay gives the moon its phase; view is a country. */
+export function windowView(g: G, s: Sky, rtl: boolean, sun: number, hijriDay: number, view: string) {
   const { w: W, h: H } = WIN, CX = W / 2, CY = 336, RX = 352, RY = 300;
   const white: Rgb = s.dark ? s.light : [255, 255, 255];
   g.setTransform(1, 0, 0, 1, 0, 0);
@@ -241,9 +245,18 @@ export function windowView(g: G, s: Sky, rtl: boolean, sun: number, hijriDay: nu
     }
   } else if (hijriDay <= 26) moon(g, s, hijriDay, rtl);
   const road = s.occasion === 'new-year';
-  shape(g, road ? 'DUNES_FAR' : 'RIDGE', mix(s.window[2], s.ground, road ? 0.6 : 0.28), road ? 1 : 0.7);
+  /** A country is never mirrored: its buildings are real. */
+  const country = (layer: 'far' | 'near') => {
+    g.save();
+    if (rtl) { g.translate(W, 0); g.scale(-1, 1); }
+    drawView(g, s, view, layer);
+    g.restore();
+  };
+  if (placed(s)) shape(g, road ? 'DUNES_FAR' : 'RIDGE', mix(s.window[2], s.ground, road ? 0.6 : 0.28), road ? 1 : 0.7);
+  else country('far');
   wordsGround(g, s, CX, 222, 340, 190, [0.55, 0.52]);
-  place(g, s);
+  if (placed(s)) place(g, s);
+  else country('near');
   const crown = (x: number) => 258 - 244 * sin(acos((CX - x) / 398));
   if (s.occasion === 'ramadan') {
     for (const [x, y, k] of [[128, 186, 1], [188, 124, 1.15], [246, 90, 0.8]]) for (const at of [x, W - x]) lantern(g, s, at, crown(at), y, k);

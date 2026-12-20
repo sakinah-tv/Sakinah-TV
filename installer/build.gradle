@@ -1,4 +1,4 @@
-// The phone app that installs Afnon on a TV over ADB: no computer, no adb binary. Separate from :app, which keeps
+// The phone app that installs Sakinah TV over ADB: no computer, no adb binary. Separate from :app, which keeps
 // its one-dependency rule; this one needs an ADB client and a TLS provider for Wireless debugging.
 plugins {
     id 'com.android.application'
@@ -9,17 +9,20 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId 'tv.afnon.installer'
+        applicationId 'tv.sakinah.phone'
         minSdk 26
         targetSdk 34
-        versionCode 2
-        versionName '1.0.1'
+        versionCode 100
+        versionName '1.0'
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
+    // The TV app's views of the Muslim world (Window.java), without the recordings beside them.
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('views')
 
     packaging {
         resources {
@@ -34,3 +37,9 @@ dependencies {
     // TLS 1.3 for Wireless debugging to another device; the library finds it on its own.
     implementation 'org.conscrypt:conscrypt-android:2.5.3'
 }
+
+tasks.register('views', Copy) {
+    from '../app/src/main/assets/views.txt'
+    into layout.buildDirectory.dir('views')
+}
+preBuild.dependsOn 'views'

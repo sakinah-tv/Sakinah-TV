@@ -70,11 +70,11 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         Ui.init(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        getWindow().setStatusBarColor(Ui.LAPIS_900);
-        getWindow().setNavigationBarColor(Ui.LAPIS_900);
+        getWindow().setStatusBarColor(0xff0e0e24);
+        getWindow().setNavigationBarColor(0xff1c3a56);
 
         LinearLayout root = Ui.column(this);
-        root.setBackgroundColor(Ui.LAPIS_900);
+        root.setBackground(Ui.page());
         stages = Ui.row(this);
         stages.setPadding(dp(20), dp(18), dp(20), dp(6));
         root.addView(stages, Ui.wide(this, 0));
@@ -211,9 +211,9 @@ public final class MainActivity extends Activity {
 
     private View tvCard(Finder.Tv t) {
         LinearLayout card = Ui.row(this);
-        GradientDrawable bg = Ui.round(Ui.LAPIS_800, 18, this);
-        bg.setStroke(dp(1), 0x66d8b46a);
-        Ui.pressable(card, bg, 0x33d8b46a);
+        GradientDrawable bg = Ui.round(Ui.GLASS, 22, this);
+        bg.setStroke(dp(1), 0x668fe3d6);
+        Ui.pressable(card, bg, 0x338fe3d6);
         card.setPadding(dp(14), dp(14), dp(14), dp(14));
         card.addView(new TvGlyph(this), new LinearLayout.LayoutParams(dp(48), dp(48)));
 
@@ -234,7 +234,7 @@ public final class MainActivity extends Activity {
         return card;
     }
 
-    /** "● Wireless debugging · 41234": a way into the TV and its port. */
+    /** "● Wireless debugging 41234": a way into the TV and its port. */
     private View door(int name, int port, boolean accent) {
         LinearLayout row = Ui.row(this);
         View dot = new View(this);
@@ -246,7 +246,7 @@ public final class MainActivity extends Activity {
         lp.setMarginEnd(dp(8));
         row.addView(dot, lp);
         row.addView(Ui.text(this, getString(name), accent ? Ui.GOLD_200 : Ui.MIST, 13, Ui.medium()));
-        TextView p = Ui.latin(Ui.text(this, "·  " + number(port), Ui.MIST, 13, Ui.medium()));
+        TextView p = Ui.latin(Ui.text(this, number(port), Ui.MIST, 13, Ui.medium()));
         LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         pp.setMarginStart(dp(8));
@@ -265,7 +265,7 @@ public final class MainActivity extends Activity {
         LinearLayout row = Ui.row(this);
         EditText field = new EditText(this);
         field.setHint(R.string.manual_hint);
-        field.setHintTextColor(0x809fb0cc);
+        field.setHintTextColor(0x80a9abc9);
         field.setTextColor(Ui.PLASTER);
         field.setTextSize(16);
         field.setTypeface(Ui.medium());
@@ -527,6 +527,9 @@ public final class MainActivity extends Activity {
     /** The address of the TV this run is working on, remembered for next time. */
     private String host;
     private Tv tv;
+    private String tvName = "";
+    /** Setup steps that did not take, for the last screen. */
+    private final List<String> unfinished = new ArrayList<>();
 
     private void install() {
         stopFinders();
@@ -545,39 +548,69 @@ public final class MainActivity extends Activity {
                     fail(g, getString(R.string.tv_too_old));
                     return;
                 }
+                tvName = tv.name();
                 String tag = Setup.latestTag();
-                version = tag == null ? "" : tag.replaceFirst("^v", "");
-                steps = Setup.steps(tag);
-                String onTv = tv.afnonVersion();
-                // Already the latest: nothing to download, but the setup runs again (it is safe to repeat).
-                boolean current = onTv != null && onTv.equals(version);
-                post(g, () -> {
-                    if (!version.isEmpty()) leadView.setText(getString(R.string.install_lead_version, version));
-                    timeline = timeline();
-                    add(timeline, 20);
-                    add(Timeline.legend(this), 12);
-                    if (current) {
-                        timeline.set(0, Timeline.State.CHECKED);
-                        timeline.set(1, Timeline.State.CHECKED);
-                        timeline.note(1, getString(R.string.already_on_tv, version));
-                    } else {
-                        timeline.set(0, Timeline.State.WORKING);
-                    }
-                });
-                if (current) {
-                    runSteps(g, a);
+                if (tag != null && tag.isEmpty()) {
+                    fail(g, getString(R.string.no_release));
                     return;
                 }
-                File apk = Setup.download(getCacheDir(), (done, total) -> post(g, () -> {
-                    if (total <= 0) return;
-                    hero.progress(0.45f * done / total);
-                    timeline.note(0, getString(R.string.mb_of, mb(done), mb(total)));
-                }));
-                send(g, a, apk, false);
+                version = tag == null ? "" : tag.replaceFirst("^v", "");
+                steps = Setup.steps(tag);
+                List<String> afnons = tv.afnons();
+                if (afnons.isEmpty()) put(g, a);
+                else post(g, () -> askAfnon(g, a, afnons));
             } catch (Exception e) {
                 fail(g, getString(R.string.error_install, message(e)));
             }
         });
+    }
+
+    /** Two apps calling the same prayer: the original is turned off first, if the user agrees. */
+    private void askAfnon(int g, Adb a, List<String> afnons) {
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(R.string.afnon_title)
+                .setMessage(getString(R.string.afnon_body, tvName))
+                .setPositiveButton(R.string.afnon_off, (d, w) -> work.execute(() -> {
+                    try {
+                        tv.turnOff(afnons);
+                        put(g, a);
+                    } catch (Exception e) {
+                        fail(g, getString(R.string.error_install, message(e)));
+                    }
+                }))
+                .setNegativeButton(R.string.cancel, (d, w) -> go(this::showGuide))
+                .setCancelable(false)
+                .show();
+    }
+
+    /** On the worker thread: the latest release onto the TV, unless it is there already, then its setup. */
+    private void put(int g, Adb a) throws IOException, InterruptedException {
+        String onTv = tv.afnonVersion();
+        // Already the latest: nothing to download, but the setup runs again (it is safe to repeat).
+        boolean current = onTv != null && onTv.equals(version);
+        post(g, () -> {
+            if (!version.isEmpty()) leadView.setText(getString(R.string.install_lead_version, version, tvName));
+            timeline = timeline();
+            add(timeline, 20);
+            add(Timeline.legend(this), 12);
+            if (current) {
+                timeline.set(0, Timeline.State.CHECKED);
+                timeline.set(1, Timeline.State.CHECKED);
+                timeline.note(1, getString(R.string.already_on_tv, version));
+            } else {
+                timeline.set(0, Timeline.State.WORKING);
+            }
+        });
+        if (current) {
+            runSteps(g, a);
+            return;
+        }
+        File apk = Setup.download(getCacheDir(), (done, total) -> post(g, () -> {
+            if (total <= 0) return;
+            hero.progress(0.45f * done / total);
+            timeline.note(0, getString(R.string.mb_of, mb(done), mb(total)));
+        }));
+        send(g, a, apk, false);
     }
 
     private Timeline timeline() {
@@ -623,6 +656,7 @@ public final class MainActivity extends Activity {
      */
     private void runSteps(int g, Adb a) throws IOException, InterruptedException {
         boolean allRequired = true;
+        unfinished.clear();
         for (int i = 0; i < steps.size(); i++) {
             Setup.Step s = steps.get(i);
             int row = i + 2;
@@ -642,7 +676,10 @@ public final class MainActivity extends Activity {
                             : s.required ? Timeline.State.FAILED : Timeline.State.SKIPPED;
                 }
             }
-            if (end == Timeline.State.FAILED) allRequired = false;
+            if (end == Timeline.State.FAILED) {
+                allRequired = false;
+                unfinished.add(s.label(Ui.arabic(this)));
+            }
             Timeline.State shown = end;
             post(g, () -> {
                 boolean keepNote = shown == Timeline.State.CHECKED && timeline.hasNote(row);
@@ -673,7 +710,7 @@ public final class MainActivity extends Activity {
     private void askReplace(int g, Adb a, File apk) {
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.old_signature_title)
-                .setMessage(R.string.old_signature_body)
+                .setMessage(getString(R.string.old_signature_body, tvName))
                 .setPositiveButton(R.string.remove_and_install, (d, w) -> work.execute(() -> {
                     try {
                         send(g, a, apk, true);
@@ -686,7 +723,7 @@ public final class MainActivity extends Activity {
                 .show();
     }
 
-    /** The end: what was set, and the tip about debugging. */
+    /** The end: what was set, and what is left to do on the TV. */
     void showDone(List<String> summary, boolean oldAfnon) {
         Timeline steps = timeline;
         if (steps != null && steps.getParent() != null) ((ViewGroup) steps.getParent()).removeView(steps);
@@ -702,7 +739,7 @@ public final class MainActivity extends Activity {
                 LinearLayout row = Ui.row(this);
                 row.setGravity(Gravity.TOP);
                 TextView tick = Ui.text(this, "✓", Ui.GOLD_400, 15, Ui.semibold());
-                tick.setPadding(0, 0, dp(10), 0);
+                tick.setPaddingRelative(0, 0, dp(10), 0);
                 row.addView(tick);
                 row.addView(Ui.text(this, summary.get(i), Ui.PLASTER, 15, Ui.medium()), Ui.fill(this));
                 card.addView(row, Ui.wide(this, i == 0 ? 0 : 10));
@@ -716,7 +753,13 @@ public final class MainActivity extends Activity {
         }
         LinearLayout tip = Ui.card(this);
         tip.addView(Ui.label(this, getString(R.string.tip_title)));
-        tip.addView(Ui.small(this, getString(R.string.tip_body)), Ui.wide(this, 8));
+        // What is left for the remote, in order: what did not take, Home, then debugging off again.
+        List<String> left = new ArrayList<>();
+        if (!unfinished.isEmpty()) left.add(getString(R.string.left_steps, String.join(Ui.arabic(this) ? "، " : ", ", unfinished)));
+        left.add(getString(R.string.left_home));
+        left.add(getString(R.string.left_debugging));
+        for (int i = 0; i < left.size(); i++) tip.addView(numbered(i + 1, left.get(i), null), Ui.wide(this, 12));
+        tip.addView(Ui.small(this, getString(R.string.tip_body)), Ui.wide(this, 12));
         add(tip, 12);
         foot(Ui.primary(this, getString(R.string.finish), v -> finish()));
         foot(Ui.secondary(this, getString(R.string.another), v -> go(this::showGuide)));
@@ -750,7 +793,7 @@ public final class MainActivity extends Activity {
     }
 
     // Debug builds only: one screen with sample data, for screenshots and checking layouts without a TV.
-    // adb shell am start -n tv.afnon.installer/.MainActivity --es screen find|allow|pair|install|done|partly|problem
+    // adb shell am start -n tv.sakinah.phone/tv.afnon.installer.MainActivity --es screen find|allow|pair|install|done|partly|problem
 
     private void showDemo(String screen) {
         switch (screen) {
@@ -777,7 +820,7 @@ public final class MainActivity extends Activity {
                 break;
             case "install": {
                 frame(INSTALL, Hero.Mode.PROGRESS, getString(R.string.install_title),
-                        getString(R.string.install_lead_version, "0.5"));
+                        getString(R.string.install_lead_version, "1.0", "TCL 55P7K"));
                 timeline = timeline();
                 add(timeline, 20);
                 add(Timeline.legend(this), 12);
@@ -794,7 +837,9 @@ public final class MainActivity extends Activity {
             case "done":
             case "partly": {
                 installedOk = screen.equals("done");
-                version = "0.5";
+                version = "1.0";
+                unfinished.clear();
+                if (!installedOk) unfinished.add(getString(R.string.sample_step));
                 timeline = timeline();
                 for (int i = 0; i < steps.size() + 2; i++) timeline.set(i, Timeline.State.CHECKED);
                 if (!installedOk) timeline.set(3, Timeline.State.FAILED);
@@ -929,7 +974,7 @@ public final class MainActivity extends Activity {
         return Ui.dp(this, v);
     }
 
-    /** A TV outline with Afnon's small arch on it, for the found-TV cards. */
+    /** A TV outline with a small arch on it, for the found-TV cards. */
     private static final class TvGlyph extends View {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF r = new RectF();

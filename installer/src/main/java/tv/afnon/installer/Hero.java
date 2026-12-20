@@ -2,18 +2,17 @@ package tv.afnon.installer;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 
 /**
- * The arch at the top of every screen: Afnon's mihrab (the TV app's ArchView shape), with what is happening drawn
- * inside it. Search sends arch-shaped rings outward; progress fills a ring; done and problem show a mark.
+ * The window at the top of every screen, as on the TV's Home ({@link Window}), with what is happening drawn in its sky.
+ * Search sends its outline outward; progress fills a ring; done and problem show a mark.
  */
 final class Hero extends View {
     enum Mode { TV, SEARCH, ALLOW, PAIR, PROGRESS, DONE, PROBLEM, CITY, APPS, CLEAN }
@@ -24,21 +23,20 @@ final class Hero extends View {
     private float t;
     private final ValueAnimator clock = ValueAnimator.ofFloat(0, 1);
 
-    private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint label = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Path arch = new Path(), inner = new Path(), ring = new Path();
+    private final Path arch = new Path(), ring = new Path();
     private final RectF r = new RectF();
-    private float k, ox, oy;
+    /** k scales the marks, which are drawn on a 500-unit field; cy is the middle of the sky they stand in. */
+    private float k, left, top, cy;
+    private Bitmap picture;
 
     Hero(Context c) {
         super(c);
-        fill.setColor(Ui.LAPIS_800);
         stroke.setStyle(Paint.Style.STROKE);
-        stroke.setColor(Ui.GOLD_400);
+        stroke.setColor(Window.LINE);
         line.setStyle(Paint.Style.STROKE);
         ink.setStyle(Paint.Style.STROKE);
         ink.setStrokeCap(Paint.Cap.ROUND);
@@ -77,44 +75,33 @@ final class Hero extends View {
     }
 
     @Override protected void onMeasure(int w, int h) {
-        setMeasuredDimension(MeasureSpec.getSize(w), Ui.dp(getContext(), 196));
+        setMeasuredDimension(MeasureSpec.getSize(w), Ui.dp(getContext(), 186));
     }
 
     @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
-        // The arch is 600×900 in the TV app; here 2/3 of the view's height wide, with room for rings around it.
-        float archH = h * 0.86f;
-        k = archH / 900f;
-        ox = (w - 600 * k) / 2f;
-        oy = h - archH;
+        if (w == 0 || h == 0) return;
+        // The window is 852×408 in the TV app; here as wide as the column, up to what the height holds.
+        float s = Math.min(w / Window.W, (h - Ui.dp(getContext(), 16)) / Window.H);
+        left = (w - Window.W * s) / 2f;
+        top = h - Window.H * s;
+        k = Ui.dp(getContext(), 100) / 500f;
+        android.graphics.Matrix m = new android.graphics.Matrix();
+        m.setScale(s, s);
+        m.postTranslate(left, top);
         arch.reset();
-        shape(arch, 0);
-        inner.reset();
-        shape(inner, 18);
-        stroke.setStrokeWidth(Math.max(2f, 8 * k));
-        line.setStrokeWidth(Math.max(1f, 3 * k));
-        line.setColor(0x73d8b46a);
-        glow.setShader(new RadialGradient(w / 2f, oy + 480 * k, 560 * k, 0x33d8b46a, 0x00d8b46a,
-                Shader.TileMode.CLAMP));
+        Window.lobes().transform(m, arch);
+        picture = Window.picture(getContext(), s);
+        stroke.setStrokeWidth(Ui.dp(getContext(), 2));
+        line.setStrokeWidth(Ui.dp(getContext(), 1));
+        line.setColor(Window.LINE);
+        cy = top + 186 * s;
     }
-
-    /** The arch outline, inset by {@code in} (TV-app units). */
-    private void shape(Path p, float in) {
-        p.moveTo(x(in), y(900));
-        p.lineTo(x(in), y(330 + in * 0.2f));
-        p.cubicTo(x(in), y(170 + in * 0.8f), x(140 + in * 0.6f), y(70 + in * 1.2f), x(300), y(in * 1.2f));
-        p.cubicTo(x(460 - in * 0.6f), y(70 + in * 1.2f), x(600 - in), y(170 + in * 0.8f), x(600 - in), y(330 + in * 0.2f));
-        p.lineTo(x(600 - in), y(900));
-    }
-
-    private float x(float v) { return ox + v * k; }
-    private float y(float v) { return oy + v * k; }
 
     @Override protected void onDraw(Canvas c) {
-        float cx = x(300), cy = y(560);
-        c.drawCircle(cx, cy, 560 * k, glow);
+        float cx = getWidth() / 2f;
+        if (picture == null) return;
         if (mode == Mode.SEARCH) rings(c);
-        c.drawPath(arch, fill);
-        c.drawPath(inner, line);
+        c.drawBitmap(picture, left, top, null);
         c.drawPath(arch, stroke);
         switch (mode) {
             case TV: tv(c, cx, cy, false); break;
@@ -134,16 +121,15 @@ final class Hero extends View {
     private void rings(Canvas c) {
         for (int i = 0; i < 3; i++) {
             float f = (t + i / 3f) % 1f;
-            float s = 1f + f * 0.55f;
+            float s = 1f + f * 0.1f;
             ring.reset();
             ring.addPath(arch);
             c.save();
-            c.scale(s, s, x(300), y(900));
+            c.scale(s, s, getWidth() / 2f, getHeight());
             line.setAlpha((int) (140 * (1 - f)));
             c.drawPath(ring, line);
             c.restore();
         }
-        line.setAlpha(0x73);
     }
 
     private void tv(Canvas c, float cx, float cy, boolean dialog) {
@@ -155,7 +141,7 @@ final class Hero extends View {
         c.drawLine(cx - 60 * k, r.bottom + 50 * k, cx + 60 * k, r.bottom + 50 * k, ink);
         c.drawLine(cx, r.bottom, cx, r.bottom + 50 * k, ink);
         if (!dialog) {
-            // A small arch on the TV: Afnon, waiting.
+            // A small arch on the TV: the app, waiting.
             ink.setColor(Ui.GOLD_400);
             ink.setStrokeWidth(8 * k);
             Path p = new Path();

@@ -14,16 +14,19 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * Afnon's Mihrab look (afnon-mihrab/tokens.json) for a phone: lapis ground, gold accent, plaster text, Alexandria
+ * The TV app's look (afnon-mihrab/tokens.json, whose names these are) for a phone: the night dome, turquoise, plaster text, Alexandria
  * for the interface and Amiri (Arabic) or Marcellus (English) for titles. Small factories, so the screens in
  * MainActivity read as layout.
  */
 final class Ui {
     private Ui() {}
 
-    static final int LAPIS_900 = 0xff0c1b33, LAPIS_800 = 0xff12264a, LAPIS_700 = 0xff1a3360,
-            GOLD_400 = 0xffd8b46a, GOLD_200 = 0xfff0d79c, PLASTER = 0xffefe7d6, MIST = 0xff9fb0cc,
-            LINE_SOFT = 0x40efe7d6, GOLD_SOFT = 0x26d8b46a, CORAL = 0xffe39a86, CORAL_SOFT = 0x26e39a86;
+    static final int LAPIS_900 = 0xff12132b, LAPIS_800 = 0xff1b1c3d, LAPIS_700 = 0xff282a52,
+            GOLD_400 = 0xff8fe3d6, GOLD_200 = 0xffc4f5ec, PLASTER = 0xffefe7d6, MIST = 0xffa9abc9,
+            LINE_SOFT = 0x40efe7d6, GOLD_SOFT = 0x268fe3d6, CORAL = 0xffe39a86, CORAL_SOFT = 0x26e39a86;
+
+    /** Cards: the TV's glass, without its reflection. */
+    static final int GLASS = 0xb3171833;
 
     private static Typeface light, regular, medium, semibold, display;
 
@@ -56,11 +59,13 @@ final class Ui {
         t.setTypeface(face);
         t.setLineSpacing(0, 1.3f);
         t.setIncludeFontPadding(false);
+        // Without the font's own padding the dots under a last ي are cut off.
+        if (arabic(c)) t.setPadding(0, 0, 0, dp(c, 4));
         return t;
     }
 
     static TextView title(Context c, CharSequence s) {
-        TextView t = text(c, s, GOLD_400, arabic(c) ? 30 : 28, display);
+        TextView t = text(c, s, PLASTER, arabic(c) ? 30 : 28, display);
         t.setGravity(Gravity.CENTER);
         t.setLineSpacing(0, 1.1f);
         return t;
@@ -90,10 +95,15 @@ final class Ui {
         return g;
     }
 
-    /** A lapis-800 card with a soft line, radius 18. */
+    /** The page: the dome's night, lighter and greener towards the foot. */
+    static GradientDrawable page() {
+        return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] {0xff0e0e24, 0xff1a1c44, 0xff1c3a56});
+    }
+
+    /** A pane of dark glass with a light edge, radius 22. */
     static LinearLayout card(Context c) {
         LinearLayout l = column(c);
-        GradientDrawable bg = round(LAPIS_800, 18, c);
+        GradientDrawable bg = round(GLASS, 22, c);
         bg.setStroke(dp(c, 1), LINE_SOFT);
         l.setBackground(bg);
         int p = dp(c, 16);
@@ -126,7 +136,7 @@ final class Ui {
         b.setGravity(Gravity.CENTER);
         b.setMinHeight(dp(c, 54));
         b.setPadding(dp(c, 20), dp(c, 14), dp(c, 20), dp(c, 14));
-        pressable(b, round(GOLD_400, 27, c), 0x400c1b33);
+        pressable(b, round(GOLD_400, 27, c), 0x4012132b);
         b.setOnClickListener(click);
         return b;
     }
@@ -190,6 +200,7 @@ final class Ui {
     /** A gold disc with a number, for numbered steps. */
     static TextView badge(Context c, String number) {
         TextView t = text(c, number, LAPIS_900, 14, semibold);
+        t.setPadding(0, 0, 0, 0);
         t.setGravity(Gravity.CENTER);
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);

@@ -1,0 +1,224 @@
+---
+// The page to share: what Sakinah TV is, and how to put it on a TV. Pictures come from the app (docs/screenshots).
+import QRCode from 'qrcode-svg';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import { CODE, LINKS, WORDS, type Lang } from './words';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = WORDS[lang];
+const ar = lang === 'ar';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const pathOf = (l: Lang) => base + (l === 'en' ? 'en/' : '');
+const abs = (p: string) => new URL(p, Astro.site!).href;
+const pic = (name: string) => `${base}screenshots/${name}-${lang}.webp`;
+const hours = ['dawn', 'noon', 'home', 'night'];
+const tvAddress = LINKS.tv.replace('https://', '');
+const [open, code, address, finish] = w.tv.steps;
+const tvSteps = [open, CODE ? code : address, finish];
+const modules = new QRCode({ content: abs(pathOf(lang)), padding: 0, ecl: 'M' }).qrcode.modules as boolean[][];
+const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h-1z` : ''))).join('');
+---
+<!doctype html>
+<html lang={lang} dir={ar ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{w.title}</title>
+    <meta name="description" content={w.description} />
+    <meta name="theme-color" content="#0e0e24" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="canonical" href={abs(pathOf(lang))} />
+    <link rel="alternate" hreflang="ar" href={abs(pathOf('ar'))} />
+    <link rel="alternate" hreflang="en" href={abs(pathOf('en'))} />
+    <link rel="alternate" hreflang="x-default" href={abs(pathOf('ar'))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={w.title} />
+    <meta property="og:description" content={w.description} />
+    <meta property="og:url" content={abs(pathOf(lang))} />
+    <meta property="og:image" content={abs(`${base}screenshots/share-${lang}.jpg`)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href={pathOf(lang)}><img src={`${base}favicon.svg`} alt="" width="40" height="40" />{w.name}</a>
+      <a class="lang" href={pathOf(ar ? 'en' : 'ar')} lang={ar ? 'en' : 'ar'}>{w.other}</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>{w.name}</h1>
+        <p class="lead">{w.lead}</p>
+        <div class="go">
+          <a class="btn" href="#install">{w.install}</a>
+          <button class="btn quiet" type="button" data-share data-copied={w.copied}>{w.share}</button>
+        </div>
+
+        <fieldset class="day">
+          <legend class="sr">{w.hours}</legend>
+          {hours.map((h, i) => <input type="radio" name="hour" id={`h${i}`} checked={i === 2} class="sr" />)}
+          <div class="screen">
+            {hours.map((h, i) => <img class={`s${i}`} src={pic(h)} alt={`${w.name}: ${w.hour[i]}`} width="1280" height="720" loading={i === 2 ? 'eager' : 'lazy'} />)}
+          </div>
+          <div class="hours">{hours.map((h, i) => <label for={`h${i}`}>{w.hour[i]}</label>)}</div>
+        </fieldset>
+      </section>
+
+      <section id="install">
+        <h2>{w.installTitle}</h2>
+        <div class="ways">
+          <article class="way first">
+            <p class="tag">{w.phone.tag}</p>
+            <h3>{w.phone.title}</h3>
+            <p class="need">{w.phone.need}</p>
+            <ol>{w.phone.steps.map((s) => <li>{s}</li>)}</ol>
+            <a class="btn" href={LINKS.phone}>{w.phone.button}</a>
+            <div class="scan">
+              <svg viewBox={`-3 -3 ${modules.length + 6} ${modules.length + 6}`} role="img" aria-label={abs(pathOf(lang))}>
+                <rect x="-3" y="-3" width="100%" height="100%" rx="3" fill="#efe7d6" /><path d={qr} fill="#12132b" />
+              </svg>
+              <p>{w.phone.scan}</p>
+            </div>
+          </article>
+          <article class="way">
+            <p class="tag">{w.tv.tag}</p>
+            <h3>{w.tv.title}</h3>
+            <p class="need">{w.tv.need}</p>
+            <ol>
+              {tvSteps.map((s, i) => (
+                <li>{s}{i === 1 && (CODE ? <b class="code" dir="ltr">{CODE}</b> : <span class="address" dir="ltr">{tvAddress}</span>)}</li>
+              ))}
+            </ol>
+            <p class="note">{w.tv.note}</p>
+            <a class="btn quiet" href={LINKS.tv}>{w.tv.button}</a>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>{w.seeTitle}</h2>
+        <div class="shots">
+          {w.shots.map((s) => (
+            <figure>
+              <div class="screen"><img src={pic(s.file)} alt="" width="1280" height="720" loading="lazy" /></div>
+              <figcaption><b>{s.title}</b>{s.text}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="demo">{w.demo}</p>
+      </section>
+
+      <section class="asks">
+        <h2>{w.askTitle}</h2>
+        <div>{w.asks.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </section>
+    </main>
+
+    <footer>
+      <span>{w.foot}</span>
+      <a href={LINKS.origin}>{w.origin}</a>
+      <a href={LINKS.repo}>{w.code}</a>
+      {LINKS.coffee && <a href={LINKS.coffee}>{w.coffee}</a>}
+    </footer>
+
+    <script>
+      const b = document.querySelector<HTMLButtonElement>('[data-share]')!;
+      const label = b.textContent!;
+      b.addEventListener('click', async () => {
+        const url = document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href;
+        try {
+          if (navigator.share) await navigator.share({ title: document.title, url });
+          else {
+            await navigator.clipboard.writeText(url);
+            b.textContent = b.dataset.copied!;
+            setTimeout(() => (b.textContent = label), 2000);
+          }
+        } catch { /* closed without sharing */ }
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 24px; background: #0e0e24; }
+  body {
+    margin: 0; color: var(--color-plaster-100); font: 400 17px/1.7 Alexandria, system-ui, sans-serif;
+    background: linear-gradient(180deg, #0e0e24 0, #1a1c44 1100px, #17264b 60%, #1c3a56 100%);
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; padding: 0; }
+  h1, h2, h3, p, ol, figure, fieldset { margin: 0; padding: 0; border: 0; }
+  h1, h2, h3, .brand { font-family: Marcellus, serif; font-weight: 400; line-height: 1.25; text-wrap: balance; }
+  :lang(ar) :is(h1, h2, h3), :lang(ar) .brand { font-family: Amiri, serif; font-weight: 700; }
+  a { color: var(--color-gold-200); text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--color-gold-400); outline-offset: 3px; }
+  .bar, main, footer { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 24px; color: inherit; text-decoration: none; }
+  .brand img { border-radius: 10px; }
+  .lang { font-family: Alexandria, sans-serif; padding: 8px 4px; }
+
+  .hero { text-align: center; padding-top: 40px; }
+  h1 { font-size: clamp(48px, 9vw, 96px); }
+  .lead { max-width: 42ch; margin: 12px auto 0; font-size: clamp(18px, 2.4vw, 22px); color: var(--color-plaster-100); text-wrap: balance; }
+  .go { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 32px 0 48px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 28px; border-radius: 26px;
+    border: 0; background: var(--color-gold-400); color: var(--color-lapis-900); font: 600 17px/1.4 Alexandria, sans-serif; text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--color-gold-200); }
+  .btn.quiet { background: transparent; color: var(--color-plaster-100); box-shadow: inset 0 0 0 1.5px var(--color-line-soft); font-weight: 500; }
+  .btn.quiet:hover { box-shadow: inset 0 0 0 1.5px var(--color-gold-400); }
+
+  /* A TV: a thin dark bezel, nothing else. */
+  .screen { position: relative; aspect-ratio: 16 / 9; padding: 0; border-radius: 12px; overflow: hidden; background: #05050f; box-shadow: 0 0 0 6px #05050f, 0 0 0 7px rgba(239, 231, 214, 0.16); }
+  .screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .day { min-width: 0; }
+  .day .screen img { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s; }
+  #h0:checked ~ .screen .s0, #h1:checked ~ .screen .s1, #h2:checked ~ .screen .s2, #h3:checked ~ .screen .s3 { opacity: 1; }
+  .hours { display: inline-flex; gap: 4px; margin-top: 24px; padding: 5px; border-radius: 26px; background: rgba(14, 14, 36, 0.7); }
+  .hours label { padding: 8px clamp(12px, 3vw, 22px); border-radius: 21px; cursor: pointer; color: var(--color-mist-400); font-size: 15px; white-space: nowrap; }
+  .hours label:hover { color: var(--color-plaster-100); }
+  #h0:checked ~ .hours [for='h0'], #h1:checked ~ .hours [for='h1'], #h2:checked ~ .hours [for='h2'], #h3:checked ~ .hours [for='h3'] { background: var(--color-plaster-100); color: var(--color-lapis-900); }
+  .day input:focus-visible ~ .hours { outline: 3px solid var(--color-gold-400); outline-offset: 3px; }
+
+  main > section + section { margin-top: clamp(72px, 10vw, 120px); }
+  h2 { font-size: clamp(34px, 5vw, 48px); margin-bottom: 28px; }
+  h3 { font-size: 30px; }
+  .ways { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: start; }
+  .way { padding: 32px; border-radius: 28px; background: rgba(18, 19, 43, 0.62); box-shadow: inset 0 0 0 1px var(--color-line-soft); }
+  .way.first { box-shadow: inset 0 0 0 1.5px var(--color-gold-400-60); }
+  .tag { color: var(--color-gold-400); font-weight: 500; font-size: 15px; }
+  .need, .note, .demo { color: var(--color-mist-400); }
+  .note { font-size: 15px; margin-bottom: 24px; }
+  ol { list-style: none; counter-reset: n; display: grid; gap: 16px; margin: 24px 0 28px; }
+  li { counter-increment: n; position: relative; padding-inline-start: 46px; }
+  li::before { content: counter(n); position: absolute; inset-inline-start: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--color-lapis-700); color: var(--color-gold-200); font-weight: 600; font-size: 15px; }
+  .code { display: block; margin-top: 8px; font: 400 44px/1.2 Marcellus, serif; letter-spacing: 0.08em; color: var(--color-gold-200); }
+  .address { display: block; margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: var(--color-lapis-700); color: var(--color-gold-200); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; text-align: left; }
+  .scan { display: flex; align-items: center; gap: 18px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--color-line-soft); color: var(--color-mist-400); }
+  .scan svg { width: 112px; flex: none; }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 36px; }
+  figcaption { margin-top: 22px; color: var(--color-mist-400); }
+  figcaption b { display: block; font-weight: 600; font-size: 19px; color: var(--color-plaster-100); }
+  .demo { margin-top: 36px; font-size: 15px; }
+
+  .asks { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+  details { border-bottom: 1px solid var(--color-line-soft); }
+  summary { padding: 18px 0; cursor: pointer; font-weight: 500; font-size: 18px; }
+  summary:hover { color: var(--color-gold-200); }
+  details p { padding: 0 0 22px; color: var(--color-mist-400); max-width: 62ch; }
+  footer { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 110px; padding: 28px 0 44px; border-top: 1px solid var(--color-line-soft); color: var(--color-mist-400); font-size: 15px; }
+
+  @media (max-width: 820px) {
+    .ways, .shots, .asks { grid-template-columns: 1fr; }
+    .scan { display: none; }
+    .way { padding: 24px; }
+    .hero { padding-top: 20px; }
+    .hours { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; }
+    .hours label { padding: 8px 10px; font-size: clamp(12px, 3.6vw, 14px); flex: 1 1 auto; }
+  }
+</style>

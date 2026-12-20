@@ -34,20 +34,129 @@ final class Text {
     String ref() { return ar ? d("النساء 103") : d("An-Nisa 4:103"); }
     String nextPrayer() { return ar ? "الصلاة القادمة" : "NEXT PRAYER"; }
     String today() { return ar ? "مواقيت اليوم والقبلة" : "Today & Qibla"; }
-    String settings() { return ar ? "الإعدادات" : "Settings"; }
+    String settings() { return ar ? "إعدادات سكينة" : "Sakinah settings"; }
+    String settingsTitle() { return ar ? "الإعدادات" : "Settings"; }
+    String welcome() { return ar ? "مرحبًا بك في سكينة تي في" : "Welcome to Sakinah TV"; }
+    String setupIntro() { return ar ? "ثلاث خطوات قصيرة. تنقّل بالأسهم واختر بزر OK." : "Three short steps. Move with the arrows, choose with OK."; }
+    String setupCity() { return ar ? "مدينة مواقيت الصلاة" : "Prayer city"; }
+    String cityReason() { return ar ? "اختر أقرب مدينة لمواقيت الصلاة والقبلة والطقس." : "Choose the nearest city for prayer times, Qibla and weather."; }
+    String setupHome() { return ar ? "الشاشة الرئيسية" : "Home button"; }
+    String homeReason() { return ar ? "اختر سكينة تي في ليفتح عند ضغط زر الرئيسية." : "Choose Sakinah TV to open when you press Home."; }
+    String setupAlerts() { return ar ? "التنبيهات وأزرار التحكّم" : "Reminders & remote buttons"; }
+    String alertReason() { return ar ? "للتنبيهات والأذان أثناء مشاهدة التطبيقات الأخرى." : "Get prayer alerts and the adhan while watching other apps."; }
+    /** What the service does, then the steps; the service's name is the exact label in the TV's list. */
+    String alertConsent(String service) {
+        return ar ? "خدمة تسهيل الاستخدام هذه تعرض التنبيهات وشاشة الأذان فوق التطبيقات الأخرى، وتشغّل اختصارات جهاز التحكّم. وتلاحظ أي تطبيق يُفتح لتوقف الصوت وترتّب تطبيقاتك. لا يغادر شيء هذا التلفاز.\n\n"
+                + d("1") + ".  افتح تسهيل الاستخدام\n" + d("2") + ".  اختر «" + service + "»\n" + d("3") + ".  فعّلها، ثم اضغط رجوع حتى تعود إلى هنا"
+            : "This accessibility service shows prayer alerts and the adhan over other apps, and runs your remote shortcuts. It notices which app opens, to stop playback and sort your apps. Nothing leaves this TV.\n\n"
+                + "1.  Open Accessibility\n2.  Choose “" + service + "”\n3.  Switch it on, then press Back until you are here again";
+    }
+    String reconnect(String service) {
+        return ar ? "الخدمة مفعّلة في إعدادات التلفاز، لكنها لا تعمل الآن.\n\n"
+                + d("1") + ".  افتح تسهيل الاستخدام\n" + d("2") + ".  اختر «" + service + "»\n" + d("3") + ".  أوقفها ثم فعّلها مجددًا، واضغط رجوع"
+            : "The service is on in the TV’s settings, but it is not running.\n\n"
+                + "1.  Open Accessibility\n2.  Choose “" + service + "”\n3.  Switch it off and on again, then press Back";
+    }
+    String alertsStopped() { return ar ? "توقّفت التنبيهات" : "Reminders have stopped"; }
+    String alertsOn() { return ar ? "✓ متصلة" : "✓ Connected"; }
+    String alertsBroken() { return ar ? "تحتاج إلى انتباه" : "Needs attention"; }
+    String alertsSkipped() { return ar ? "تم تخطّيها" : "Skipped"; }
+    String alertsRow() { return ar ? "فوق التطبيقات الأخرى" : "Over other apps"; }
+    String alertsHelp() { return ar ? "خدمة التنبيهات والأذان واختصارات جهاز التحكّم" : "The service behind alerts, the adhan and remote shortcuts"; }
+    String openAccess() { return ar ? "فتح تسهيل الاستخدام" : "Open Accessibility"; }
+    String accessHelp() { return ar ? "الخدمة متوقفة. إن كانت مقيّدة، راجع معلومات التطبيق في إعدادات التلفاز." : "Service off. If the TV restricts access, check Sakinah TV’s App info in TV settings."; }
+    String homeSkipped() { return ar ? "لم تتغيّر الرئيسية. يمكنك فتح سكينة تي في من التطبيقات." : "Home is unchanged. You can still open Sakinah TV from Apps."; }
+    String setupDone() { return ar ? "تم" : "Done"; }
+    String setupLater() { return ar ? "للعودة لاحقًا، افتح الإعدادات ثم هذا التلفاز ثم الإعداد السريع." : "Come back anytime from Settings → This TV → Quick setup."; }
+    String twice() { return ar ? "خدمة أفنون مفعّلة أيضًا، فستسمع كل أذان مرتين. أوقفها من إعدادات تسهيل الاستخدام في التلفاز." : "Afnon’s service is on too, so each prayer would be called twice. Turn it off in the TV’s Accessibility settings."; }
+    String setupEnable() { return ar ? "تفعيل" : "Set up"; }
+    String homeCurrent() { return ar ? "✓ الحالية · إدارة" : "✓ Current · Manage"; }
+    // Which city's times: asked before setup ends, and shown until it is answered.
+    String cityAsk() { return ar ? "لأي مدينة هذه المواقيت؟" : "Which city are these times for?"; }
+    String cityAskWhy(String city) {
+        return ar ? "إلى أن تختار، تُعرض مواقيت " + city + " ولا يعمل الأذان ولا التنبيهات، حتى لا تُنبَّه في غير وقتك."
+            : "Until you choose, " + city + "’s times are shown and the adhan and reminders wait, so nothing calls at the wrong time for you.";
+    }
+    String cityUse(String city) { return ar ? "اعتماد " + city : "Use " + city; }
+    String cityKeep(String city) { return ar ? "إبقاء " + city : "Keep " + city; }
+    String cityUseMine(String city) { return ar ? "اعتماد " + city + " مع طريقتي الحالية" : "Use " + city + ", keep my method"; }
+    String cityChoose() { return ar ? "اختيار مدينة" : "Choose a city"; }
+    String cityOther() { return ar ? "مدينة أخرى" : "Choose another city"; }
+    String cityLater() { return ar ? "لاحقًا" : "Decide later"; }
+    String cityCheck() { return ar ? "مواقيت اليوم هناك بساعة هذا التلفاز. قارنها بمواقيت مسجدك." : "Today’s times there, by this TV’s clock. Compare them with your mosque’s."; }
+    String cityCheckShifted() {
+        return ar ? "مواقيت اليوم هناك بساعة هذا التلفاز، ومعها الدقائق التي أضفتها في «تعديل المواقيت». قارنها بمواقيت مسجدك."
+            : "Today’s times there, by this TV’s clock, with the minutes you added in Adjust the times. Compare them with your mosque’s.";
+    }
+    String cityUnsure() { return ar ? "لم تُختر بعد · الأذان والتنبيهات متوقفة" : d("Not chosen yet · the adhan and reminders wait"); }
+    String unconfirmed(String city) { return city + (ar ? "، غير مؤكدة" : ", not confirmed"); }
+    String finishSetup() { return ar ? "أكمل الإعداد: اختر مدينتك" : "Finish setup: choose your city"; }
+    String chosen() { return ar ? "المختار" : "chosen"; }
+    /** "3 of 14". */
+    String position(int at, int of) { return d(at + (ar ? " من " : " of ") + of); }
+    String range(int from, int to, int of) { return d(ar ? from + "–" + to + " من " + of : from + "–" + to + " of " + of); }
+    String hintBackStep() { return ar ? "رجوع  السابق" : "Back  Previous"; }
+    String hintListen() { return ar ? "◀  استماع" : "▶  Listen"; }
+    String listenPlay() { return ar ? "استماع ◀" : "Listen ▶"; }
+    String listenStop() { return ar ? "إيقاف ■" : "Stop ■"; }
+    String holdOptions() { return ar ? "اضغط مطولًا للخيارات" : "Hold OK: options"; }
+    String quickSetup() { return ar ? "الإعداد السريع" : "Quick setup"; }
+    String setupHelp() { return ar ? "المدينة والشاشة الرئيسية والتنبيهات وأزرار التحكّم" : "Prayer city, Home button, reminders and remote shortcuts"; }
+    String accessOff() { return ar ? "متوقف · اختياري" : "Off · optional"; }
+    String accessOn() { return ar ? "مسموح · إدارة" : "Allowed · manage"; }
+    String accessBlocked() { return ar ? "من إعدادات التطبيق" : "Open app settings"; }
+    String askAndroid() { return ar ? "متابعة" : "Continue"; }
+    String appInfo() { return ar ? "معلومات التطبيق" : "App info"; }
+    String permissionHelp() { return ar ? "يمكنك تغيير الأذونات من معلومات التطبيق على التلفاز." : "You can change permissions in Sakinah TV’s App info on this TV."; }
+    String barsTitle() { return ar ? "مؤشّر الصوت المباشر" : "Live audio bars"; }
+    String barsHelp() { return ar ? "حركة مع الصوت في القرآن والإذاعة، ويعملان بدونها" : "Moves with the sound; Radio and Quran work without it"; }
+    String barsReason() { return ar ? "يطلب أندرويد إذن الميكروفون لتحريك المؤشّر مع الصوت. يحلّل التطبيق صوت المشغّل فقط ولا يسجّل صوت الغرفة أو يحفظه." : "Android asks for microphone access to animate the bars in time with playback. Sakinah TV analyzes only its own player audio. It does not record room sounds or save audio."; }
+    String wifiTitle() { return ar ? "اسم شبكة الواي فاي" : "Wi-Fi name"; }
+    String wifiHelp() { return ar ? "يعرض اسم الشبكة هنا وفي الرئيسية" : "Shows the network’s name here and on Home"; }
+    String wifiReason() { return ar ? "يتطلّب عرض اسم الشبكة إذن الموقع الدقيق. اختر المدينة يدويًا لمواقيت الصلاة والطقس، فلا حاجة للإذن لذلك." : "Android requires precise location to show the Wi-Fi name. Your prayer times and weather use the city you choose and work without this permission."; }
+    String saverTitle() { return ar ? "شاشة التوقّف" : "Screensaver"; }
+    String saverHelp() { return ar ? "معالم العالم الإسلامي مع الساعة والصلاة القادمة" : "Landmarks, with the clock and the next prayer"; }
+    /** Which screensaver the TV uses: 1 this one, 0 another, -1 it won't say. */
+    String saverChosen(int which) { return which == 1 ? (ar ? "✓ سكينة تي في" : "✓ Sakinah TV") : which == 0 ? (ar ? "غيرها مختارة" : "Another is chosen") : ""; }
+    String saverChoose() { return ar ? "اختيارها من إعدادات التلفاز" : "Choose it in the TV’s settings"; }
+    String saverTry() { return ar ? "تشغيلها الآن" : "Start it now"; }
+    String installReason() { return ar ? "للتحديث من داخل التطبيق، اسمح لسكينة تي في بتثبيت التطبيقات ثم اضغط رجوع. يمكنك أيضًا تثبيت التحديث يدويًا." : "To install this update, allow Sakinah TV to install apps, then press Back. You can also install an update manually."; }
+    String openSettings() { return ar ? "فتح الإعدادات" : "Open settings"; }
+    String settingMissing() { return ar ? "هذا الخيار غير متاح على هذا التلفاز." : "This setting is unavailable on this TV."; }
+    String setDefault() { return ar ? "تعيين كتطبيق افتراضي" : "Set as default"; }
+    String notNow() { return ar ? "ليس الآن" : "Not now"; }
+    String homeUnavailable() {
+        return ar ? "يتعذّر فتح إعدادات الشاشة الرئيسية على هذا التلفزيون." : "This TV can’t open Home app settings.";
+    }
     /** The saved city in this language; set by {@link Screen#loadText}. */
     String cityName = "";
     String city() { return cityName; }
     /** Home's tile: the label over the count. */
-    String all(int n) { return d((ar ? "كل التطبيقات" : "All apps") + "\n" + n); }
+    String all(int n) { return allTitle() + sep() + d(String.valueOf(n)); }
     String ampm(boolean am) { return ar ? (am ? "ص" : "م") : (am ? "AM" : "PM"); }
     String adhanAt() { return ar ? "الأذان" : "Adhan at"; }
     String nowTag() { return ar ? "الآن" : "NOW"; }
     String nextTag() { return ar ? "التالية" : "NEXT"; }
     String jumuahLabel() { return ar ? "صلاة الجمعة" : "JUMU'AH"; }
     String jumuah() { return ar ? "الجمعة" : "Jumu'ah"; }
+    // The morning and evening adhkar: 0 the morning's, 1 the evening's.
+    String adhkar(int which) { return which == Adhkar.MORNING ? (ar ? "أذكار الصباح" : "Morning adhkar") : (ar ? "أذكار المساء" : "Evening adhkar"); }
+    String adhkarAny() { return ar ? "الأذكار" : "Adhkar"; }
+    String adhkarRow() { return ar ? "أذكار الصباح والمساء" : "Morning and evening adhkar"; }
+    String adhkarHelp() { return ar ? "تظهر في الرئيسية في وقتها حتى تقرأها" : "Offered on Home at their time, until you have read them"; }
+    String adhkarRead() { return ar ? "قراءة الأذكار" : "Read the adhkar"; }
+    String adhkarReadHelp() { return ar ? "بالعدد والمصدر · وأيضًا من مواقيت اليوم" : "With their counts and sources · also in Today’s prayers"; }
+    String adhkarNext() { return ar ? "التالي" : "Next"; }
+    String adhkarCount() { return ar ? "عدّ" : "Count"; }
+    String adhkarTime(int n, int of) { return d(ar ? "المرة " + n + " من " + of : n + " of " + of); }
+    String adhkarClosing() { return "تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ"; }
+    String adhkarDone(int which) {
+        if (ar) return "أتممت " + adhkar(which);
+        return "May Allah accept it from us and from you. You have finished the " + (which == Adhkar.MORNING ? "morning" : "evening") + " adhkar.";
+    }
+    String hintTurn() { return ar ? "◀  التالي      ▶  السابق" : "◀  Previous      ▶  Next"; }
+    String hintPrevious() { return ar ? "▶  السابق" : "◀  Previous"; }
     String kahf() { return ar ? "سورة الكهف اليوم" : "Surat Al-Kahf today"; }
-    String iftarIn() { return ar ? "الإفطار بعد" : "IFTAR IN"; }
     String iftar() { return ar ? "الإفطار" : "Iftar"; }
     String iftarTag() { return ar ? "الإفطار" : "IFTAR"; }
     String suhoorTag() { return ar ? "الإمساك" : "SUHOOR"; }
@@ -56,7 +165,7 @@ final class Text {
 
     String hintOk(String what) { return "OK  " + what; }
     String hintApps() { return ar ? "▼  التطبيقات" : "▼  Apps"; }
-    String hintRadioMore() { return ar ? "اضغط مطولًا  المحطة وإطفاء الشاشة" : "Hold OK  Station, screen off"; }
+    String hintRadioMore(boolean reciter) { return (ar ? "اضغط مطولًا  " : "Hold OK  ") + (reciter ? (ar ? "السور والقرّاء" : "Surahs and reciters") : (ar ? "المحطة والخيارات" : "Station and options")); }
     String open(String app) { return ar ? "فتح " + app : "Open " + app; }
     String network() { return ar ? "إعدادات الشبكة" : "Network settings"; }
 
@@ -106,14 +215,14 @@ final class Text {
         if (o == Occasion.RAMADAN) return ar ? "تقبّل الله صيامكم وقيامكم" : "May Allah accept your fasting and prayers";
         return ar ? "تقبّل الله منا ومنكم" : "May Allah accept from us and from you";
     }
-    String greetingHint() { return ar ? "اضغط أي زر للرئيسية" : "Press any button for Home"; }
+    String greetingHint() { return ar ? "اضغط OK للرئيسية" : "Press OK for Home"; }
     /** One quiet line for the fasts of Arafah and Ashura ({@link Occasion#fast}), from the evening before. */
     String fast(int which, boolean tomorrow) {
         String day = which == Occasion.ARAFAH ? (ar ? "يوم عرفة" : "Arafah") : (ar ? "عاشوراء" : "Ashura");
         if (ar) return (tomorrow ? "غدًا " : "اليوم ") + day + "، " + "صيامه سُنّة";
         return day + (tomorrow ? " tomorrow" : " today") + d(" · ") + "Sunnah fast";
     }
-    String iftarAt() { return ar ? "الإفطار" : "Iftar at"; }
+    String iftarAt() { return ar ? "الإفطار" : "Iftar"; }
     String occasionsRow() { return ar ? "المناسبات الإسلامية" : "Islamic occasions"; }
     String occasionsHelp() {
         return ar ? "ألوان وتهنئة في الرئيسية: رمضان والعيدان ورأس السنة الهجرية والمولد"
@@ -127,6 +236,9 @@ final class Text {
     /** The panel's first row: the TV's own channels, from its built-in receiver. */
     String inputChannels() { return ar ? "قنوات التلفاز" : "TV channels"; }
     String inputOn() { return ar ? "متصل" : "Connected"; }
+    String inputsNone() { return ar ? "لم يُعثر على مصادر إدخال" : "No inputs found"; }
+    String inputsRefresh() { return ar ? "تحديث القائمة" : "Look again"; }
+    String inputFailed() { return ar ? "تعذّر فتحه · اضغط OK للمحاولة مجددًا" : d("Couldn’t open it · press OK to try again"); }
     String inputOff() { return ar ? "غير متصل" : "Not connected"; }
 
     // Screensaver (design/Screensaver.dc.html)
@@ -149,24 +261,41 @@ final class Text {
         if (!ar && minutes < 60) return d(prayer + " in " + minutes + (minutes == 1 ? " minute" : " minutes"));
         return prayer + " " + inMinutes(minutes, hoursAndMinutes);
     }
-    String apSub(CharSequence time) { return d((ar ? "الأذان " : "Adhan at ") + time + (ar ? " · رجوع للإغلاق" : " · Back to dismiss")); }
     String apOk() { return ar ? "حسنًا" : "Got it"; }
-    String bannerSub(CharSequence time, int seconds) {
-        return d((ar ? "الأذان " : "Adhan ") + time + (ar ? " · يختفي خلال " + seconds + " ث" : " · hides in " + seconds + " s"));
-    }
     String nowLabel() { return ar ? "حان الآن وقت صلاة" : "IT'S TIME FOR"; }
     String play() { return ar ? "تشغيل الأذان" : "Play adhan"; }
     String stop() { return ar ? "إيقاف الأذان" : "Stop adhan"; }
-    String dismiss() { return ar ? "إغلاق" : "Dismiss"; }
+    String dismiss() { return ar ? "إغلاق" : "Close"; }
     // Radio: Home's card and panel, the screen-off view, the screensaver line and the Settings section.
-    String radio() { return ar ? "الإذاعة" : "Radio"; }
+    String audioTitle(boolean reciter) {
+        if (reciter) return ar ? "القرآن الكريم" : "Quran";
+        return ar ? "الإذاعة" : "Radio";
+    }
+    String sourceRow(boolean reciter) { return reciter ? (ar ? "تلاوة متواصلة" : "Non-stop") : stationRow(); }
+    String sourceLong(boolean reciter) { return reciter ? (ar ? "تلاوة متواصلة" : "Non-stop recitation") : (ar ? "محطة الإذاعة" : "Radio station"); }
+    String reciterHelp() { return ar ? "قارئ واحد ليل نهار، لبطاقة القرآن في الرئيسية" : "One reciter, day and night, for the Quran card on Home"; }
+    String stationHelp() { return ar ? "لبطاقة الإذاعة في الرئيسية" : "For the Radio card on Home"; }
+    String playingRow(int state) {
+        switch (state) {
+            case Radio.PLAYING: return ar ? "يعمل الآن" : "Playing now";
+            case Radio.OFF: return ar ? "لا شيء يعمل الآن" : "Nothing is playing";
+            default: return radioStatus(state);
+        }
+    }
     String station(Radio.Station s) { return d(ar ? s.ar : s.en); }
     String stationWhere(Radio.Station s) { return d(ar ? s.whereAr : s.whereEn); }
     /** A station in a list: its name and place, since several are called إذاعة القرآن الكريم. */
-    String stationChoice(Radio.Station s) { return s.reciter ? station(s) : station(s) + sep() + stationWhere(s); }
+    String stationChoice(Radio.Station s) { return s.reciter && s.surah == 0 ? station(s) : station(s) + sep() + stationWhere(s); }
     String stationRow() { return ar ? "المحطة" : "Station"; }
     String[] stationGroups() {
         return ar ? new String[] {"إذاعات القرآن الكريم", "القرّاء"} : new String[] {"Quran radio stations", "Reciters"};
+    }
+    /** A surah isn't live: it plays, and its connection, not its signal, can fail. */
+    String radioStatus(Radio.Station st, int s) {
+        if (st.surah == 0) return radioStatus(s);
+        if (s == Radio.PLAYING) return ar ? "تُتلى الآن" : "Playing";
+        if (s == Radio.RETRYING) return ar ? "انقطع الاتصال · نعيد المحاولة" : "Connection lost · retrying";
+        return radioStatus(s);
     }
     String radioStatus(int s) {
         switch (s) {
@@ -177,37 +306,53 @@ final class Text {
             default: return ar ? "متوقفة" : "Off";
         }
     }
+    /** A surah left halfway. */
+    String radioResume() { return ar ? "متابعة" : "Resume"; }
+    String radioContinue(String at) { return radioResume() + (ar ? " من " : " at ") + d(at); }
+    String surah() { return ar ? "سورة" : "Surah"; }
+    String surahPick() { return ar ? "اختر سورة" : "Choose a surah"; }
+    String surahItem(int n) { return d(n + "   ") + Surahs.name(ar, n); }
+    String surahBy(int n) { return (ar ? "سورة " : "Surah ") + Surahs.name(ar, n) + (ar ? ": بصوت من؟" : ": recited by whom?"); }
+    String surahReciter(int i) { return Surahs.RECITERS[i][ar ? 1 : 2]; }
+    String surahRow() { return ar ? "القرآن سورة سورة" : "Quran by surah"; }
+    String surahHelp() { return ar ? "لبطاقة القرآن · تتوالى السور من حيث توقفت" : "For the Quran card · one surah after another, from where you stopped"; }
+    String surahNone() { return ar ? "غير مختارة" : "Not chosen"; }
+    String kahfNote() { return ar ? "استمع إلى سورة الكهف" : "Listen to Surat Al-Kahf"; }
     String radioPlay() { return ar ? "تشغيل" : "Play"; }
     String radioStop() { return ar ? "إيقاف" : "Stop"; }
-    String screenOff() { return ar ? "إطفاء الشاشة" : "Screen off"; }
+    String screenOff() { return ar ? "إطفاء الشاشة" : "Turn screen off"; }
+    String playDark() { return ar ? "صوت بلا صورة" : "Play, screen off"; }
     String radioNote() {
-        return d(ar ? "تستمر في الرئيسية وشاشة التوقف · تتوقف إذا شغّل تطبيق آخر صوتًا"
-                    : "Keeps playing on Home and the screensaver · stops when another app plays sound");
+        return d(ar ? "يستمر الصوت على الشاشة الرئيسية وشاشة التوقف ويتوقف عند فتح تطبيق آخر"
+                    : "Playback continues on Home and the screensaver and stops when you open another app.");
     }
     String screenOffNote() {
-        return d(ar ? "الشاشة مطفأة والإذاعة تعمل · اضغط أي زر للعودة" : "Screen off, radio playing · press any key to come back");
+        return ar ? "الصوت مستمر. اضغط OK لتعود الصورة" : "The sound goes on. Press OK to bring the picture back";
     }
     String hintClose() { return ar ? "رجوع  إغلاق" : "Back  Close"; }
-    String sectionRadio() { return ar ? "الإذاعة" : "Radio"; }
-    String radioRowHelp(Radio.Station s) { return stationWhere(s) + (ar ? " · تحتاج إلى الإنترنت" : " · needs the internet"); }
-    String afterAdhanRow() { return ar ? "بعد الأذان" : "After the adhan"; }
-    String afterAdhanHelp() { return ar ? "تتوقف الإذاعة أثناء الأذان ثم…" : "The radio pauses for the adhan, then…"; }
-    String[] afterAdhanChoices() { return ar ? new String[] {"تُستأنف", "تبقى متوقفة"} : new String[] {"Resumes", "Stays off"}; }
+    String sectionRadio() { return ar ? "القرآن والإذاعة" : "Quran & radio"; }
+    String afterAdhanRow() { return ar ? "بعد انتهاء الأذان" : "When the adhan ends"; }
+    String afterAdhanHelp() { return ar ? "القرآن والإذاعة يتوقفان أثناء الأذان" : "The Quran and radio pause for the adhan"; }
+    String[] afterAdhanChoices() { return ar ? new String[] {"يستأنفان", "يبقيان متوقفين"} : new String[] {"Resume", "Stay off"}; }
     String radioDarkRow() { return ar ? "إطفاء الشاشة أثناء الاستماع" : "Screen off while listening"; }
     String radioDarkHelp() {
-        return d(ar ? "توفير الكهرباء: تنطفئ الشاشة وتستمر الإذاعة · أي زر يعيدها"
-                    : "Saves power: the screen goes dark, the radio keeps playing · any key brings it back");
+        return ar ? "من بدء شاشة توقف سكينة تي في · يستمر الصوت" : "Counted from Sakinah’s screensaver · the sound goes on";
     }
     String[] radioDarkChoices() {
-        return ar ? new String[] {"مع شاشة التوقف", "بعدها بـ 15 د", "أبدًا"} : new String[] {"With screensaver", "15 min later", "Never"};
+        return ar ? new String[] {"مع بدئها", "بعدها بـ 15 د", "أبدًا"} : new String[] {"As it starts", "15 min later", "Never"};
     }
 
     /** The call screen's hint: how it closes by itself (Settings → Reminders); 0 is when the adhan ends. */
-    String nowHint(int minutes) {
-        if (minutes == 0) return d(ar ? "رجوع للإغلاق · يُغلق تلقائيًا بعد الأذان" : "Back to dismiss · closes by itself after the adhan");
-        return d(ar ? "رجوع للإغلاق · يُغلق تلقائيًا بعد " + (minutes == 1 ? "دقيقة" : minutes + " دقائق")
-                    : "Back to dismiss · closes by itself after " + minutes + " min");
+    /** The call screen's hint: left until it closes by itself ("9:41"), or null when the adhan's end closes it. */
+    String nowHint(String left) {
+        String back = ar ? "رجوع  إغلاق" : "Back  Close";
+        if (left == null) return back + "        " + (ar ? "تُغلق وحدها بعد الأذان" : "Closes by itself after the adhan");
+        return back + "        " + (ar ? "تُغلق وحدها بعد " : "Closes by itself in ") + left;
     }
+    String mutedTv() { return ar ? "التلفاز صامت" : "The TV is muted"; }
+    String silencedAll() { return ar ? "كل أصوات الصلاة متوقفة" : "All prayer sounds are off"; }
+    String adhanFailed() { return ar ? "تعذّر تشغيل الأذان" : "The adhan couldn’t be played"; }
+    String retry() { return ar ? "حاول مجددًا" : "Try again"; }
     String callCloseRow() { return ar ? "إغلاق شاشة الأذان" : "Close the call screen"; }
     String callCloseHelp() { return ar ? "ثم تعود إلى ما كنت تشاهده" : "Then back to what you were watching"; }
     /** In the order of the row's minutes: 0 (after the adhan), 1, 5, 10. */
@@ -215,7 +360,7 @@ final class Text {
         return ar ? new String[] {"بعد الأذان", "1 د", "5 د", "10 د"} : new String[] {"After adhan", "1 min", "5 min", "10 min"};
     }
     String voiceRow() { return ar ? "صوت الأذان" : "Adhan voice"; }
-    String voiceHelp() { return ar ? "لكل الصلوات عدا الفجر · يُسمع عند التنقل في القائمة" : "Every prayer but Fajr · plays as you move through the list"; }
+    String voiceHelp() { return ar ? "لكل الصلوات عدا الفجر" : "Every prayer but Fajr"; }
     String fajrVoiceRow() { return ar ? "أذان الفجر" : "Fajr adhan"; }
     String fajrVoiceHelp() { return ar ? "يُفضَّل أذان فيه «الصلاة خير من النوم»" : "Best with “prayer is better than sleep”"; }
 
@@ -228,6 +373,10 @@ final class Text {
     String holdUninstall() { return ar ? "اضغط مطولًا على OK لإلغاء التثبيت" : "Hold OK to uninstall"; }
     String builtIn() { return ar ? "من تطبيقات التلفاز" : "Part of the TV"; }
     String hintOpen() { return ar ? "OK  فتح" : "OK  Open"; }
+    String mostUsed() { return ar ? "الأكثر استخدامًا أولًا" : "Most used first"; }
+    String appOfTv() { return ar ? "نسخة التلفاز" : "The TV’s own"; }
+    String uninstallAsk(String app) { return ar ? "إلغاء تثبيت " + app + "؟" : "Uninstall " + app + "?"; }
+    String uninstallNote() { return ar ? "سيطلب التلفاز تأكيدًا أخيرًا" : "The TV asks once more before it goes"; }
     String uninstall() { return ar ? "إلغاء تثبيت التطبيق" : "Uninstall"; }
     String cancel() { return ar ? "إلغاء" : "Cancel"; }
 
@@ -237,6 +386,21 @@ final class Text {
     String school(Madhab m) {
         if (m == Madhab.HANAFI) return ar ? "العصر: الحنفي" : "Asr: Hanafi";
         return ar ? "العصر: الجمهور (شافعي)" : "Asr: standard (Shafi‘i)";
+    }
+
+    String hanafi() { return ar ? "(الحنفي)" : "(Hanafi)"; }
+    String methodUsual(String method, String city) { return method + sep() + (ar ? "المعتاد في " + city : "usual in " + city); }
+    /** A name short enough for a line of times. */
+    String methodShort(Method m) {
+        switch (m.id) {
+            case "KARACHI": return ar ? "كراتشي" : "Karachi";
+            case "OMAN_AWQAF": return ar ? "أوقاف عُمان" : "Awqaf, Oman";
+            case "MOROCCO_HABOUS": return ar ? "أوقاف المغرب" : "Habous, Morocco";
+            case "UMM_AL_QURA": return ar ? "أم القرى" : "Umm al-Qura";
+            case "NORTH_AMERICA": return "ISNA";
+            case "EGYPTIAN": return ar ? "الهيئة المصرية" : "Egyptian Authority";
+            default: return methodName(m);
+        }
     }
 
     String methodName(Method m) {
@@ -286,21 +450,22 @@ final class Text {
     /** A time's adjustment between its − and + buttons: "+2", "0", "-3" (minutes). */
     String minutesSigned(int n) {
         // Left-to-right embedding: in an Arabic line the sign would otherwise land after the number ("2+").
-        return "‪" + d(n > 0 ? "+" + n : String.valueOf(n)) + "‬";
+        return "\u202A" + d(n > 0 ? "+" + n : String.valueOf(n)) + "\u202C";
     }
     /** Under each time's name: what it is with the adjustment (Fajr is tomorrow's after Isha), and what the buttons do. */
-    String adjustTimeHelp(String time, boolean tomorrow) {
-        return d(ar ? (tomorrow ? "غدًا " : "اليوم ") + time + " · بالدقائق، حتى 30 قبله أو بعده"
-                    : (tomorrow ? "Tomorrow " : "Today ") + time + " · in minutes, up to 30 earlier or later");
+    String adjustTimeHelp(String before, String after, boolean tomorrow) {
+        String day = tomorrow ? (ar ? "غدًا " : "Tomorrow ") : (ar ? "اليوم " : "Today ");
+        // Isolated, so the arrow keeps pointing from the old time to the new one in an Arabic line.
+        return day + (before.equals(after) ? after : before + (ar ? " ← " : " → ") + after);
     }
-    String sectionReminders() { return ar ? "التنبيهات والأذان" : "Reminders & adhan"; }
-    String sectionDisplay() { return ar ? "العرض واللغة" : "Display & language"; }
-    String sectionNetwork(String ssid) { return ssid == null ? (ar ? "الشبكة" : "Network") : (ar ? "الشبكة · " : "Network · ") + ssid; }
-    String sectionDevice() { return ar ? "إعدادات الجهاز" : "Device settings"; }
-    String sectionNews() { return ar ? "ما الجديد" : "What's new"; }
-    /** A release's heading on the What's new page: «أفنون 0.5» / "Afnon 0.5", in the chosen digits. */
+    String sectionReminders() { return ar ? "التذكير قبل الصلاة" : "Reminders"; }
+    String sectionAdhan() { return ar ? "الأذان والصوت" : "Adhan & sound"; }
+    String sectionDisplay() { return ar ? "الشكل واللغة" : "Look & language"; }
+    String sectionDevice() { return ar ? "هذا التلفاز" : "This TV"; }
+    String sectionNews() { return ar ? "التحديثات" : "Updates"; }
+    /** A release's heading on the What's new page: «سكينة تي في 0.5» / "Sakinah TV 0.5", in the chosen digits. */
     String newsVersion(String version) {
-        return (ar ? "أفنون " : "Afnon ") + version(version);
+        return (ar ? "سكينة تي في " : "Sakinah TV ") + version(version);
     }
     /** A version number in the chosen digits, with the Arabic decimal mark beside Eastern digits. */
     String version(String v) { return eastern ? d(v).replace('.', '٫') : v; }
@@ -311,94 +476,27 @@ final class Text {
      */
     String[][] news() {
         if (ar) return new String[][] {
-            {"0.10",
-                "كل التطبيقات: اضغط مطولًا على تطبيق ثبّته واختر إلغاء التثبيت"},
-            {"0.9",
-                "إعدادات الجهاز ← تحديث أفنون: يتحقّق من وجود إصدار جديد ويثبّته عند الضغط، ولا يتصل بالإنترنت وحده"},
-            {"0.8.2",
-                "قائمة مصادر الإدخال تبدأ بقنوات التلفاز (الريسيفر المدمج)، ولم يعد فيها مصدر AV"},
-            {"0.8.1",
-                "تلفاز شاومي: زر المصادر في الريموت يفتح قائمة مصادر الإدخال",
-                "الأرقام الكبيرة بخط Marcellus مع الأرقام الغربية، والعدّ التنازلي ثابت لا يتحرك كل ثانية"},
-            {"0.8",
-                "تعديل المواقيت: كل وقت حتى 30 دقيقة قبله أو بعده، لمطابقة تقويم مسجدك",
-                "التاريخ الهجري ويومه يتغيّران عند المغرب، ومعهما رمضان وتذكير سورة الكهف",
-                "أم القرى: العشاء بعد المغرب بساعتين في رمضان",
-                "المدن فوق خط العرض 48: الفجر والعشاء في حدود سُبع الليل من الشروق والمغرب",
-                "أذانان جديدان: المسجد النبوي، وراغب مصطفى غلوش",
-                "الوضع الليلي: ألوان أهدأ وأخفت للمشاهدة ليلًا، من الزر بجانب الإعدادات في الرئيسية "
-                    + "أو من الإعدادات ← العرض واللغة",
-                "أيقونات التطبيقات الأخرى أخفت ودافئة قليلًا في الوضع الليلي",
-                "زر «المحطة» في بطاقة الإذاعة في الرئيسية",
-                "من السعودية: إذاعة القرآن الكريم وإذاعة نداء الإسلام",
-                "من عُمان: إذاعة القرآن الكريم",
-                "المغرب: طريقة وزارة الأوقاف والشؤون الإسلامية و44 مدينة",
-                "ثماني مدن أخرى في كندا منها هاليفاكس، وكوبنهاغن في الدنمارك",
-                "زر «مصادر الإدخال» في الرئيسية، لأجهزة التحكم التي ليس فيها زر المصدر",
-                "تلفاز TCL: زر المصدر في الريموت يُبقي شريط المصادر مفتوحًا",
-                "القوائم لم تعد تقطع العنصر الأخير أو المحدد"},
-            {"0.7",
-                "عُمان: طريقة وزارة الأوقاف والشؤون الدينية، وإحدى عشرة مدينة أخرى",
-                "إندونيسيا: 44 مدينة أخرى، وألباني في نيويورك",
-                "يعود الأذان للعمل بعد أن يوقف تطبيق تنظيف أفنون",
-                "لم تعد قائمة التطبيقات تعرض مداخل النظام الخاصة بالهاتف"},
-            {"0.6",
-                "مثبّت أفنون: ثبّت أفنون على التلفاز من هاتفك، دون حاسوب",
-                "يعمل شاشةً رئيسية على Android TV وGoogle TV الأصليين",
-                "لا يتوقف على تلفاز فيه أقل من أربعة تطبيقات"},
-            {"0.5",
-                "التنبيه قبل الصلاة بـ 5 أو 10 أو 15 أو 20 أو 30 دقيقة",
-                "تذكير صوتي: «اقترب موعد صلاة …»",
-                "«حان الآن موعد صلاة …» للصلاة التي أذانها متوقف",
-                "تُغلق شاشة الأذان عند انتهائه، أو بعد 1 أو 5 أو 10 دقائق",
-                "التاريخ الهجري أولًا، في الرئيسية ومواقيت اليوم",
-                "مرجع الآية «النساء 103» بالأرقام المختارة"},
+            {"1.0",
+                "شكل جديد كليًا: قبة واحدة في كل الشاشات بألوان السماء في كل ساعة",
+                "نافذة الصلاة القادمة تريك كل يوم بلدًا مسلمًا، من 14 بلدًا",
+                "شاشة توقف بمعالم العالم الإسلامي",
+                "القرآن الكريم سورة سورة، وأذكار الصباح والمساء",
+                "الطقس والإذاعة في الرئيسية، والتطبيقات بحسب استخدامك",
+                "تنبيه حين يصدر تحديث، وتثبيته بضغطة واحدة"},
         };
         return new String[][] {
-            {"0.10",
-                "All apps: hold OK on an app you installed and choose Uninstall"},
-            {"0.9",
-                "Device settings → Afnon updates: checks for a new version and installs it when you press OK, never online on its own"},
-            {"0.8.2",
-                "The Inputs list starts with TV channels (the built-in receiver), and AV is no longer in it"},
-            {"0.8.1",
-                "Xiaomi TVs: the remote's Input button opens the list of inputs",
-                "With Western digits the big numbers are in Marcellus, and the countdown no longer shifts every second"},
-            {"0.8",
-                "Adjust the times: each up to 30 minutes earlier or later, to match your mosque's timetable",
-                "The Hijri date and its weekday turn at Maghrib, and Ramadan and the Al-Kahf reminder with them",
-                "Umm al-Qura: Isha 2 hours after Maghrib in Ramadan",
-                "Cities above 48°: Fajr and Isha within a seventh of the night of sunrise and Maghrib",
-                "Two new adhans: Al-Masjid an-Nabawi and Ragheb Mustafa Ghalwash",
-                "Night mode: calmer, dimmer colours for watching at night, from the button beside Home's Settings or "
-                    + "Settings → Display & language",
-                "Other apps' icons dimmer and a little warm in night mode",
-                "A Station button on Home's radio card",
-                "From Saudi Arabia: Holy Quran Radio and Nida Al-Islam Radio",
-                "From Oman: Holy Quran Radio",
-                "Morocco: the Ministry of Habous's method and 44 cities",
-                "Eight more cities in Canada, Halifax among them, and Copenhagen in Denmark",
-                "An Inputs button on Home, for remotes without a Source button",
-                "TCL: the remote's Source button keeps the input bar open",
-                "Lists no longer cut off their last or selected item"},
-            {"0.7",
-                "Oman: the Ministry of Awqaf's method and eleven more Omani cities",
-                "Indonesia: 44 more cities; and Albany, New York",
-                "The call to prayer comes back on after a TV cleaner force-stops Afnon",
-                "Phone-only system entries no longer show in the app list"},
-            {"0.6",
-                "Afnon Installer: set up Afnon on a TV from your phone, no computer needed",
-                "Works as Home on stock Android TV and Google TV",
-                "No crash on a TV with fewer than four apps"},
-            {"0.5",
-                "Reminders 5, 10, 15, 20 or 30 minutes before each prayer",
-                "Spoken reminder: «اقترب موعد صلاة …»",
-                "«حان الآن موعد صلاة …» when a prayer's adhan is off",
-                "The call screen closes when the adhan ends, or after 1, 5 or 10 minutes",
-                "The Hijri date first, on Home and Today's prayers",
-                "The verse reference «النساء 103» in the digits you chose"},
+            {"1.0",
+                "A new look throughout: one dome on every screen, in the colours of the hour's sky",
+                "The next prayer's window shows a Muslim country each day, from a set of 14",
+                "A screensaver of landmarks across the Muslim world",
+                "The Quran surah by surah, and the morning and evening adhkar",
+                "Weather and radio on Home, and apps ordered by how much you use them",
+                "A note when an update is out, installed with one press"},
         };
     }
+    String adjustReset() { return ar ? "إعادة كل المواقيت كما حُسبت" : "Back to the calculated times"; }
+    String adjustResetHelp(boolean any) { return any ? (ar ? "يمسح الدقائق المضافة أعلاه" : "Clears the minutes added above") : (ar ? "لم تُضف دقائق" : "No minutes are added"); }
+    String reset() { return ar ? "إعادة" : "Reset"; }
     String preview() { return ar ? "العصر اليوم بهذه الإعدادات" : "Asr today with these settings"; }
     String location() { return ar ? "الموقع" : "Location"; }
     String country() { return ar ? "الدولة" : "Country"; }
@@ -417,7 +515,7 @@ final class Text {
     String place(String city, String country) { return city + (ar ? "، " : ", ") + country; }
     String method() { return ar ? "طريقة الحساب" : "Calculation method"; }
     String asrSchool() { return ar ? "مذهب العصر" : "Asr school"; }
-    String asrSchoolHelp() { return ar ? "يغيّر وقت العصر فقط" : "Only changes the Asr time"; }
+    String asrSchoolHelp(String asr) { return (ar ? "يغيّر العصر فقط · اليوم " : d("Only changes Asr · today ")) + asr; }
     String[] asrSchools() { return ar ? new String[] {"الجمهور", "الحنفي"} : new String[] {"Standard", "Hanafi"}; }
     String hijriAdjust() { return ar ? "تعديل التاريخ الهجري" : "Hijri date adjustment"; }
     String hijriToday(String date) { return (ar ? "اليوم: " : "Today: ") + date; }
@@ -437,12 +535,41 @@ final class Text {
     }
     String remindVoiceRow() { return ar ? "تذكير صوتي" : "Spoken reminder"; }
     String remindVoiceHelp() { return ar ? "«اقترب موعد صلاة …» مع التذكير" : "Says «اقترب موعد صلاة …» with the reminder"; }
-    String announceRow() { return ar ? "إعلان دخول الوقت" : "Announce the time"; }
-    String announceHelp() {
-        return ar ? "«حان الآن موعد صلاة …» للصلاة التي أذانها متوقف" : "Says «حان الآن موعد صلاة …» when a prayer's adhan is off";
+    // What is heard at each prayer (Settings → Adhan & sound, and each row of Prayer day)
+    String silenceRow() { return ar ? "إيقاف كل أصوات الصلاة" : "Silence all prayer sounds"; }
+    String silenceHelp() { return ar ? "تبقى التنبيهات وشاشة الأذان، بلا صوت" : "Reminders and the call still show, without sound"; }
+    String silencedHere() { return ar ? "متوقف: كل أصوات الصلاة متوقفة" : "Off: all prayer sounds are silenced"; }
+    String beginsRow() { return ar ? "عند دخول الوقت" : "When a prayer begins"; }
+    String beginsHelp() { return ar ? "لكل الصلوات" : "For every prayer"; }
+    String beginsMixed() { return ar ? "مختلف بين الصلوات؛ تجده في «مواقيت اليوم»" : "Set per prayer, in Today & Qibla"; }
+    String[] sounds() { return ar ? new String[] {"الأذان كاملًا", "إعلان الوقت", "بلا صوت"} : new String[] {"Full adhan", "Spoken time", "Silent"}; }
+    String[] soundChoices() {
+        return ar ? new String[] {"الأذان كاملًا\nشاشة الأذان والصوت فوق أي شيء يُعرض", "إعلان الوقت\n«حان الآن موعد صلاة …» دون شاشة", "بلا صوت\nلا شاشة ولا صوت؛ يبقى التذكير قبل الصلاة"}
+            : new String[] {"Full adhan\nThe call screen and the adhan, over whatever is on", "Spoken time\nOnly «حان الآن موعد صلاة …», no screen", "Silent\nNo screen and no sound; the reminder before it stays"};
     }
-    String adhanRow() { return ar ? "الأذان" : "Adhan"; }
-    String adhanHelp() { return ar ? "يُشغَّل عند دخول الوقت · يمكن إيقافه لكل صلاة" : "Plays when the time begins · can be muted per prayer"; }
+    String soundWhy() { return ar ? "ماذا يحدث عند دخول وقت هذه الصلاة؟" : "What happens when this prayer begins?"; }
+    String soundFor() { return ar ? "صوت هذه الصلاة" : "Sound for this prayer"; }
+    String soundWaits() { return ar ? "بانتظار اختيار المدينة" : "Waits for your city"; }
+    String sunriseNote() { return ar ? "ينتهي وقت الفجر · لا أذان له" : d("Fajr ends · no adhan"); }
+    String mutedRow() { return ar ? "إذا كان التلفاز صامتًا" : "When the TV is muted"; }
+    String mutedHelp() { return ar ? "مستوى الأذان حينها، ثم يعود كما كان" : "How loud the adhan is then; it goes back after"; }
+    String mutedSample() { return ar ? "هذا هو المستوى…" : "This is how loud it would be…"; }
+    String[] mutedChoices() { return ar ? new String[] {"يبقى صامتًا", "10٪", "20٪", "35٪"} : new String[] {"Stay silent", "10%", "20%", "35%"}; }
+    String mutedNow() { return ar ? "التلفاز صامت الآن" : "the TV is muted now"; }
+    /** "Next sound: Isha, 7:24 PM, full adhan". */
+    String soundNext(String prayer, String time, int kind) {
+        String what = kind == Reminders.Sound.REMINDER ? (ar ? "تذكير صوتي" : "spoken reminder") : kind == Prefs.FULL ? (ar ? "الأذان كاملًا" : "full adhan")
+            : (ar ? "إعلان الوقت" : "spoken time");
+        return d(ar ? "الصوت القادم: " + prayer + " " + time + "، " + what : "Next sound: " + prayer + " at " + time + ", " + what);
+    }
+    String soundNone() { return ar ? "لن يُسمع شيء: كل الصلوات بلا صوت" : "Nothing will be heard: every prayer is silent"; }
+    String soundSilenced() { return ar ? "لن يُسمع شيء: أصوات الصلاة متوقفة" : "Nothing will be heard: prayer sounds are silenced"; }
+    String soundNoCity() { return ar ? "لن يُسمع شيء حتى تختار مدينتك" : "Nothing will be heard until you choose your city"; }
+    String soundNoService() { return ar ? "لن يُسمع شيء: خدمة التنبيهات متوقفة" : "Nothing will be heard: the alerts service is off"; }
+    String onOff(boolean on) { return ar ? (on ? "مفعّل" : "متوقف") : (on ? "On" : "Off"); }
+    /** While a choice or an amount is edited, in the row itself. */
+    String hintEditing() { return ar ? "◀▶ تغيير      OK حفظ      رجوع إلغاء" : "◀▶ Change      OK Save      Back Cancel"; }
+    String between(String choice) { return "‹ " + choice + " ›"; }
     String language() { return ar ? "اللغة" : "Language"; }
     String languageHelp() { return ar ? "«التلفاز» يتبع لغة التلفاز" : "“TV” follows the TV's language"; }
     String[] languages() { return new String[] {ar ? "التلفاز" : "TV", "العربية", "English"}; }
@@ -455,12 +582,12 @@ final class Text {
     String nightHelp() { return ar ? "ألوان أهدأ وأخفت للمشاهدة ليلًا" : "Calmer, dimmer colours for watching at night"; }
     String nightOn() { return ar ? "تشغيل الوضع الليلي" : "Night mode on"; }
     String nightOff() { return ar ? "إيقاف الوضع الليلي" : "Night mode off"; }
-    String networkRow() { return ar ? "إعدادات الشبكة في التلفاز" : "TV network settings"; }
-    String networkHelp() { return ar ? "واي فاي وإيثرنت" : "Wi-Fi and Ethernet"; }
+    String networkRow() { return ar ? "الشبكة" : "Network"; }
+    String networkHelp() { return ar ? "واي فاي وإيثرنت، من إعدادات التلفاز" : "Wi-Fi and Ethernet, in the TV’s settings"; }
     String deviceRow() { return ar ? "إعدادات التلفاز" : "TV settings"; }
     String deviceHelp() { return ar ? "الصورة والصوت والتطبيقات والنظام" : "Picture, sound, apps and system"; }
-    // Settings → Device → Afnon updates (Updates): Afnon contacts GitHub only when OK is pressed there.
-    String updateRow() { return ar ? "تحديث أفنون" : "Afnon updates"; }
+    // Settings → Device → Sakinah TV updates (Updates): Sakinah TV contacts GitHub only when OK is pressed there.
+    String updateRow() { return ar ? "تحديث سكينة تي في" : "Sakinah TV updates"; }
     String updateHelp(int state, int failure, String current, String latest) {
         String now = version(current);
         switch (state) {
@@ -468,14 +595,16 @@ final class Text {
             case Updates.AVAILABLE: return ar ? "الإصدار " + now + sep() + "الإصدار " + version(latest) + " متاح"
                 : "Version " + now + sep() + version(latest) + " is out";
             case Updates.DOWNLOADING:
-            case Updates.INSTALLING: return ar ? "يعود أفنون وحده بعد التثبيت" : "Afnon comes back by itself once installed";
-            case Updates.NOT_ALLOWED: return ar ? "شغّل إعداد أفنون مرة أخرى للسماح بالتحديث" : "Run Afnon's setup again to allow updates";
+            case Updates.INSTALLING: return ar ? "يعود سكينة تي في وحده بعد التثبيت" : "Sakinah TV comes back by itself once installed";
+            case Updates.NOT_ALLOWED: return ar ? "يحتاج التلفاز إلى إذنك للتثبيت: اضغط OK" : "The TV needs your permission to install it: press OK";
             case Updates.FAILED:
-                if (failure == Updates.OFFLINE) return ar ? "تعذّر الوصول إلى GitHub، تحقّق من الإنترنت" : "Couldn't reach GitHub; check the internet";
+                if (failure == Updates.OFFLINE) return ar ? "التلفاز غير متصل، أو تعذّر الوصول إلى GitHub" : "The TV is offline, or GitHub can’t be reached";
+                if (failure == Updates.NO_RELEASE) return ar ? "لم يُنشر إصدار بعد" : "No release has been published yet";
+                if (failure == Updates.CANCELLED) return ar ? "أُلغي التثبيت، ولم يتغيّر شيء" : "The install was cancelled; nothing changed";
                 if (failure == Updates.DOWNLOAD) return ar ? "انقطع التنزيل" : "The download stopped";
                 return ar ? "رفض التلفاز تثبيت التحديث" : "The TV refused the update";
-            default: return ar ? "الإصدار " + now + sep() + "يتصل بـ GitHub فقط عند الضغط على OK"
-                : "Version " + now + sep() + "contacts GitHub only when you press OK";
+            default: return ar ? "الإصدار " + now + sep() + "اضغط OK للبحث عن إصدار أحدث"
+                : "Version " + now + sep() + "press OK to look for a newer one";
         }
     }
     String updateValue(int state, int percent, String latest) {
@@ -502,9 +631,7 @@ final class Text {
     String qibla() { return ar ? "القبلة" : "QIBLA"; }
     String north() { return ar ? "الشمال ▲" : "▲ North"; }
     String qiblaHint() { return ar ? "وجّه الشمال على البوصلة نحو الشمال الحقيقي" : "Line up the compass north with true north"; }
-    String bellToggle() { return ar ? "تشغيل/إيقاف الأذان لهذه الصلاة" : "Adhan on/off for this prayer"; }
     String hintBackHome() { return ar ? "رجوع  الرئيسية" : "Back  Home"; }
-    String bell(boolean on) { return ar ? (on ? "الأذان مفعّل" : "الأذان متوقف") : (on ? "Adhan on" : "Adhan off"); }
     String rowNow() { return ar ? "الآن" : "now"; }
     /** Sunrise is masculine in Arabic (الشروق مضى); the prayers are feminine (الصلاة مضت). */
     String passed(boolean sunrise) { return ar ? (sunrise ? "مضى" : "مضت") : "passed"; }
@@ -541,10 +668,15 @@ final class Text {
     String roomButton(boolean set) { return ar ? (set ? "تغيير اتجاه الغرفة" : "حدّد اتجاه الغرفة") : (set ? "Change room direction" : "Set room direction"); }
     String roomTitle() { return ar ? "اتجاه الغرفة" : "Room direction"; }
     String roomTip() {
-        return ar ? "قف مواجهًا للتلفاز، وافتح تطبيق البوصلة في هاتفك وأمسكه مستويًا أمامك، ثم اضبط الرقم هنا على ما تقرؤه. يكفي ذلك مرة واحدة ما دام التلفاز في مكانه."
-                  : "Stand facing the TV, open the compass app on your phone and hold it flat in front of you, then set the number here to what it reads. Once is enough while the TV stays where it is.";
+        return d(ar ? "1.  قف مواجهًا للتلفاز\n2.  افتح البوصلة في هاتفك، وأمسكه مستويًا أمامك\n3.  اضبط الرقم هنا على ما تقرؤه"
+                    : "1.  Stand facing the TV\n2.  Open your phone’s compass and hold it flat in front of you\n3.  Set the number here to what it reads");
     }
-    String roomKeys() { return ar ? "◀ ▶  ٥°     ▲ ▼  ٤٥°     OK  حفظ     رجوع  إلغاء" : "◀ ▶  5°     ▲ ▼  45°     OK  Save     Back  Cancel"; }
+    String roomPreview() { return ar ? "أدخل قراءة البوصلة" : "Enter your compass reading"; }
+    /** ready: there is a reading to save. */
+    String roomKeys(boolean ready) {
+        return d(ar ? "◀ ▶  5°     ▲ ▼  45°     " + (ready ? "OK  حفظ الاتجاه     " : "") + "رجوع  إلغاء"
+                    : "◀ ▶  5°     ▲ ▼  45°     " + (ready ? "OK  Save direction     " : "") + "Back  Cancel");
+    }
     String hintQibla() { return ar ? "◀  القبلة" : "▶  Qibla"; }
     String hintTimes() { return ar ? "▶  المواقيت" : "◀  Times"; }
 
@@ -567,4 +699,43 @@ final class Text {
     }
 
     String hijriSuffix() { return ar ? " هـ" : " AH"; }
+
+    // ---------------------------------------------------------------- Sakinah TV's own
+
+    String viewToday(String place) { return (ar ? "المشهد: " : "Scene: ") + place; }
+    /** Before the weekday from Maghrib to midnight: the night of the Hijri day that has just begun. */
+    String nightOf() { return ar ? "ليلة " : "Eve of "; }
+    String viewSaved() { return ar ? "المختار" : "Saved"; }
+    String viewRow() { return ar ? "مشهد بطاقة الصلاة" : "Prayer card artwork"; }
+    String viewHelp() { return ar ? "بلد مسلم كل يوم، أو بلد واحد. تتغيّر الصورة فقط" : "A Muslim country each day, or one. Changes the picture only"; }
+    String viewDaily() { return ar ? "بلد كل يوم" : "One each day"; }
+    String hintArrows() { return ar ? "▲▼ ◀▶  تنقل" : "▲▼ ◀▶  Move"; }
+    /** The line under each section's name in Settings. */
+    String sectionHelp(int section, String asr) {
+        switch (section) {
+            case 0: return (ar ? "العصر اليوم بهذه الإعدادات: " : "Asr today with these settings: ") + asr;
+            case 1: return ar ? "بالدقائق، حتى " + d("30") + " دقيقة قبل الوقت المحسوب أو بعده" : "In minutes, up to " + d("30") + " before or after the calculated time";
+            case 2: return ar ? "ما يظهر ويُسمع قبل كل صلاة" : "What is seen and heard before each prayer";
+            case 4: return ar ? "ما يُسمع من هذا التلفاز" : "What this TV plays";
+            case 5: return ar ? "ما تعرضه الشاشة الرئيسية وكيف" : "What Home shows, and how";
+            case 6: return ar ? "الإعداد والشبكة والأذونات وإعدادات التلفاز" : "Setup, network, permissions and the TV’s own settings";
+            case 7: return ar ? "ما الجديد، والحصول على الأحدث" : "What is new, and getting the latest";
+            default: return ar ? "مجاني وبلا إعلانات" : "Free, with no ads";
+        }
+    }
+    String updateWeekly() { return ar ? "إعلامي بالتحديثات" : "Tell me about updates"; }
+    String updateWeeklyHelp() { return ar ? "ينظر في GitHub مرة في الأسبوع، ولا يرسل شيئًا عنك أو عن تلفازك" : "Looks at GitHub once a week; sends nothing about you or your TV"; }
+    String updateReady() { return ar ? "تحديث جاهز" : "An update is ready"; }
+    String updateInstall() { return ar ? "تثبيت التحديث" : "Install the update"; }
+    String support() { return ar ? "دعم المشروع" : "Support the project"; }
+    String shareRow() { return ar ? "شاركه مع أهلك وأصحابك" : "Share it with family and friends"; }
+    String shareHelp() { return ar ? "رمز يفتح صفحة التثبيت على الهاتف" : "A code that opens the install page on a phone"; }
+    String shareBody() { return ar ? "من يمسح هذا الرمز يجد صفحة تشرح له كيف يثبّته على تلفازه، خطوة خطوة." : "Whoever scans this gets a page that shows how to put it on their own TV, step by step."; }
+    String coffeeRow() { return ar ? "ادعُني إلى فنجان قهوة" : "Buy me a coffee"; }
+    String coffeeHelp() { return ar ? "لمن أراد أن يشكر من يطوّره" : "If you would like to thank the person who makes it"; }
+    String coffeeBody() { return ar ? "هذا التطبيق مجاني وبلا إعلانات. إن نفع أهل بيتك، فيمكنك أن تشكر من يطوّره." : "This app is free, with no ads. If it is useful to your family, you can thank the person who makes it."; }
+    String scanPhone() { return ar ? "امسح الرمز بكاميرا هاتفك" : "Scan with your phone"; }
+    String creditRow() { return ar ? "أصل المشروع" : "Where it comes from"; }
+    String creditHelp() { return ar ? "بُني على مشروع أفنون المفتوح المصدر، برخصة MIT" : "Built on Afnon, an open-source project, under the MIT licence"; }
+    String hintClosePage() { return ar ? "رجوع  إغلاق" : "Back  Close"; }
 }

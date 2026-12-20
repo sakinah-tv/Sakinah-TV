@@ -8,14 +8,16 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
+import android.graphics.Outline;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.text.TextUtils;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.TypefaceSpan;
 import android.util.TypedValue;
@@ -23,12 +25,16 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -55,9 +61,10 @@ abstract class Screen extends Activity {
     /** Where numbers are in Marcellus but the words in Amiri: the font for a time's ص/م; else null. */
     Typeface marker;
     FrameLayout root;
-    /** An arch whose outline follows the next prayer: {@link ArchView}, or Home's {@link WindowView}. */
+    /** A window whose outline follows the next prayer: Home's {@link WindowView}, Prayer day's {@link TallWindow}. */
     interface Arch {
-        /** {@link ArchView#REST}, FOCUSED or APPROACHING. */
+        int REST = 0, FOCUSED = 1, APPROACHING = 2;
+
         void setState(int state);
     }
 
@@ -112,6 +119,7 @@ abstract class Screen extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        Radio.screenResumed();
         // Back from Afnon Settings with something changed: rebuild in the new language, place or method.
         if (builtSettings != null && !builtSettings.equals(Prefs.key(this))) {
             loadSettings(null);
@@ -125,6 +133,7 @@ abstract class Screen extends Activity {
     protected void onPause() {
         tick.removeCallbacks(everySecond);
         forgetOk();
+        Radio.screenPaused();
         super.onPause();
     }
 
@@ -220,54 +229,54 @@ abstract class Screen extends Activity {
     }
 
     /**
-     * The arch on the start side: crown verse (never focusable, never covered), reference, rule, then the info
-     * column at infoTop: label, prayer name, countdown and two sub lines.
+     * The tall window on the start side: the sky and the day's view, with the verse at its crown (never focusable,
+     * never covered), its reference, a rule, then the next prayer, its countdown and two small lines.
      */
-    void buildArch(float infoTop, float subSize, float subGap, int sub2Color, float sub2Gap) {
-        ArchView frame = new ArchView(this);
-        if (sky != null) frame.setGround(sky.card());
+    void buildArch() {
+        TallWindow frame = new TallWindow(this, rtl);
         arch = frame;
-        place(frame, Tokens.ARCH_X, Tokens.ARCH_Y, Tokens.ARCH_W, Tokens.ARCH_H);
+        place(frame, Tokens.ARCH_X, TOP, TallWindow.W, TallWindow.H);
 
         TextView verse = text(sacred, 32, Tokens.GOLD_400);
         verse.setText("إِنَّ الصَّلَاةَ كَانَتْ\nعَلَى الْمُؤْمِنِينَ\nكِتَابًا مَّوْقُوتًا");
         verse.setGravity(Gravity.CENTER_HORIZONTAL);
         verse.setTextDirection(View.TEXT_DIRECTION_RTL);
         wrapHeight(verse, Ui.ipx(32 * 1.55f));
-        place(verse, 156, 238, 480, ViewGroup.LayoutParams.WRAP_CONTENT);
+        place(verse, 156, TOP + 72, 480, ViewGroup.LayoutParams.WRAP_CONTENT);
 
-        TextView ref = text(ui400, 20, quiet());
+        TextView ref = text(ui400, 20, Tokens.PLASTER_100);
         ref.setText(t.ref());
         ref.setGravity(Gravity.CENTER_HORIZONTAL);
-        place(ref, 156, 410, 480, ViewGroup.LayoutParams.WRAP_CONTENT);
+        place(ref, 156, TOP + 248, 480, ViewGroup.LayoutParams.WRAP_CONTENT);
 
         View rule = new View(this);
         rule.setBackgroundColor(Tokens.GOLD_400);
         rule.setAlpha(0.6f);
-        place(rule, 336, 460, 120, 2);
+        place(rule, 336, TOP + 292, 120, 2);
 
         LinearLayout info = new LinearLayout(this);
         info.setOrientation(LinearLayout.VERTICAL);
         info.setGravity(Gravity.CENTER_HORIZONTAL);
-        archLabel = caps(text(ui400, 22, quiet()));
-        archName = text(displayBold, 88, Tokens.GOLD_400);
-        archCount = countdown(ARCH_INFO_W, Tokens.FONT_SIZE_DISPLAY_XL);
-        archSub = text(ui400, subSize, quiet());
-        archSub2 = text(ui400, 24, sub2Color);
+        archLabel = caps(text(ui400, 22, Tokens.PLASTER_100));
+        archName = text(displayBold, 80, Tokens.GOLD_400);
+        archCount = countdown(ARCH_INFO_W, 116);
+        archSub = text(ui400, 22, Tokens.PLASTER_100);
+        archSub2 = text(ui400, 20, Sky.alpha(Tokens.PLASTER_100, 0.8f));
         for (TextView v : new TextView[] {archLabel, archName, archCount, archSub, archSub2}) {
             v.setGravity(Gravity.CENTER_HORIZONTAL);
             info.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         archCount.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         archCount.setGravity(Gravity.LEFT);
-        ((LinearLayout.LayoutParams) archSub.getLayoutParams()).topMargin = Ui.ipx(subGap);
-        ((LinearLayout.LayoutParams) archSub2.getLayoutParams()).topMargin = Ui.ipx(sub2Gap);
+        ((LinearLayout.LayoutParams) archSub.getLayoutParams()).topMargin = Ui.ipx(8);
+        ((LinearLayout.LayoutParams) archSub2.getLayoutParams()).topMargin = Ui.ipx(2);
         lineHeight(archName, 1.15f);
         lineHeight(archCount, 1f);
         info.setClipChildren(false);
-        place(info, 136, infoTop, ARCH_INFO_W, ViewGroup.LayoutParams.WRAP_CONTENT);
+        place(info, 136, TOP + 310, ARCH_INFO_W, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
+    private static final float TOP = Tokens.SPACE_SAFE_BLOCK;
     /** The arch's info column, and the countdown's text before its last two digits when its start was set. */
     private static final float ARCH_INFO_W = 520;
     private float countW = ARCH_INFO_W, countMax;
@@ -329,7 +338,7 @@ abstract class Screen extends Activity {
             archCount.setPadding(Math.max(0, Math.round((Ui.px(countW) - w) / 2)), 0, 0, 0);
         }
         boolean approaching = left <= Tokens.APPROACH_MIN * 60L;
-        arch.setState(approaching ? ArchView.APPROACHING : (archFocused ? ArchView.FOCUSED : ArchView.REST));
+        arch.setState(approaching ? Arch.APPROACHING : (archFocused ? Arch.FOCUSED : Arch.REST));
         return left;
     }
 
@@ -361,7 +370,8 @@ abstract class Screen extends Activity {
 
     /** "Saturday 10 Jumada al-Ula 1448 AH": the weekday turns at Maghrib with the Hijri date. */
     String hijri(PrayerDay day) {
-        return t.d(weekday(t, day) + " " + day.hijriDay + " " + t.hijriMonths()[day.hijriMonth] + " " + day.hijriYear
+        // From Maghrib the date is the night's, which belongs to the day after.
+        return t.d((day.evening ? t.nightOf() : "") + weekday(t, day) + " " + day.hijriDay + " " + t.hijriMonths()[day.hijriMonth] + " " + day.hijriYear
             + t.hijriSuffix());
     }
 
@@ -380,6 +390,11 @@ abstract class Screen extends Activity {
      */
     CharSequence time(Date d, float markerScale) {
         return clock(t, d, h24, markerScale);
+    }
+
+    /** Without AM or PM, where the words already say which: Iftar and the end of Suhoor share one line of the window. */
+    String hourMinute(Date d) {
+        return t.d(new SimpleDateFormat(h24 ? "HH:mm" : "h:mm", Locale.US).format(d));
     }
 
     /** {@link #time} for a view in {@link #numbers}: its ص/م in the Arabic font. */
@@ -413,7 +428,7 @@ abstract class Screen extends Activity {
     void setHints(LinearLayout hints, List<String> h) {
         hints.removeAllViews();
         for (int i = 0; i < h.size(); i++) {
-            TextView v = text(ui400, 22, sky == null ? Tokens.MIST_400 : sky.hint());
+            TextView v = text(ui400, 24, sky == null ? Tokens.MIST_400 : sky.hint());
             v.setText(h.get(i));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
             if (i > 0) lp.setMarginStart(Ui.ipx(40));
@@ -457,12 +472,21 @@ abstract class Screen extends Activity {
         overridePendingTransition(0, 0);
     }
 
-    void startSafely(Intent i) {
-        try {
-            startActivity(i);
-        } catch (ActivityNotFoundException | SecurityException ignored) {
-            // Nothing to open on this firmware; stay where we are.
+    /** Some TV builds omit individual settings screens. Try the more general action next. */
+    boolean tryLaunch(Intent... intents) {
+        for (Intent intent : intents) {
+            try {
+                startActivity(intent);
+                return true;
+            } catch (ActivityNotFoundException | SecurityException ignored) {
+                // Keep the setup screen usable even on TVs with a restricted Settings app.
+            }
         }
+        return false;
+    }
+
+    void startSafely(Intent i) {
+        tryLaunch(i);
     }
 
     // ---------------------------------------------------------------- helpers
@@ -584,6 +608,60 @@ abstract class Screen extends Activity {
         okHeld = false;
     }
 
+    /** Shared app grid. The last Home tile uses a four-square glyph in place of a package icon. */
+    FocusTile appButton(String name, Drawable image) {
+        return appButton(name, image, "");
+    }
+
+    /** note: a second, smaller line that tells this app from another of the same name; empty for none. */
+    FocusTile appButton(String name, Drawable image, String note) {
+        FocusTile tile = new FocusTile(this, Glass.TILE);
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.CENTER);
+        col.setPadding(Ui.ipx(14), 0, Ui.ipx(14), 0);
+        Icon grid = image == null ? new Icon(this, Icon.GRID, 1.45f) : null;
+        if (grid != null) {
+            col.addView(grid, new LinearLayout.LayoutParams(Ui.ipx(68), Ui.ipx(68)));
+        } else {
+            ImageView icon = new ImageView(this);
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            icon.setOutlineProvider(new ViewOutlineProvider() {
+                @Override public void getOutline(View view, Outline outline) {
+                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), Ui.px(16));
+                }
+            });
+            icon.setClipToOutline(true);
+            Apps.showIcon(icon, image);
+            col.addView(icon, new LinearLayout.LayoutParams(Ui.ipx(68), Ui.ipx(68)));
+        }
+        int size = Apps.isLatin(name) ? 24 : 26;
+        TextView label = text(ui500, size, Tokens.PLASTER_100);
+        label.setText(name);
+        label.setGravity(Gravity.CENTER);
+        label.setMaxLines(1);
+        label.setEllipsize(TextUtils.TruncateAt.END);
+        label.setAutoSizeTextTypeUniformWithConfiguration(Ui.ipx(20), Ui.ipx(size), 1, TypedValue.COMPLEX_UNIT_PX);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Ui.ipx(note.isEmpty() ? 44 : 34));
+        lp.topMargin = Ui.ipx(note.isEmpty() ? 10 : 6);
+        col.addView(label, lp);
+        TextView small = note.isEmpty() ? null : text(ui400, 20, quiet());
+        if (small != null) {
+            small.setText(note);
+            small.setGravity(Gravity.CENTER);
+            small.setSingleLine(true);
+            small.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+            col.addView(small, new LinearLayout.LayoutParams(-1, -2));
+        }
+        tile.addView(col, new FrameLayout.LayoutParams(-1, -1));
+        tile.setLook(f -> {
+            label.setTextColor(f ? Tokens.FOCUS_TEXT : Tokens.PLASTER_100);
+            if (small != null) small.setTextColor(f ? Tokens.FOCUS_TEXT : quiet());
+            if (grid != null) grid.setColor(f ? Tokens.FOCUS_TEXT : Tokens.GOLD_400);
+        });
+        return tile;
+    }
+
     // ---------------------------------------------------------------- list chooser
 
     /** The list open over the screen (Settings' lists, the station from Home's radio card), or null. */
@@ -601,23 +679,82 @@ abstract class Screen extends Activity {
 
     /** A list over the screen (cities, methods, stations): OK picks, Back cancels. Up/Down are the system's own. */
     void openChooser(String title, String[] items, int selected, IntConsumer pick) {
-        openChooser(title, items, selected, pick, null);
+        openChooser(title, null, items, selected, pick, null);
     }
 
-    /** onFocus, if given, hears each item as focus reaches it (the adhan list plays that voice). */
-    void openChooser(String title, String[] items, int selected, IntConsumer pick, IntConsumer onFocus) {
+    /** What Back does in the open chooser when nothing is under it: a question answered with "not now". */
+    private Runnable chooserCancel;
+    private TextView chooserBackHint;
+    /** The list's own sound key (the adhan voices): hears the item, toward the end side; and the item that is playing. */
+    private IntConsumer listen;
+    private int listenAt, listening = -1;
+    private final List<Runnable> listenLabels = new ArrayList<>();
+
+    /** Each item can be heard before it is chosen: the key toward the end side plays it, or stops it. */
+    void openChooser(String title, String[] items, int selected, IntConsumer pick, IntConsumer hear) {
+        openChooser(title, null, items, selected, pick, hear);
+    }
+
+    /** The item now playing in the open list, or -1. */
+    void setListening(int item) {
+        listening = item;
+        for (Runnable r : listenLabels) r.run();
+    }
+
+    int listening() {
+        return listening;
+    }
+
+    /** Back in the open chooser goes to the list before it. */
+    void chooserBack(Runnable back) {
+        chooserBack = back;
+        if (chooserBackHint != null) chooserBackHint.setText(t.hintBackStep());
+    }
+
+    void promptAlerts(Runnable leaving) {
+        promptAlerts(leaving, null);
+    }
+
+    /** What the alerts service does, then the steps with its exact name; skipped runs on Not now or Back. */
+    void promptAlerts(Runnable leaving, Runnable skipped) {
+        String service = getString(R.string.remote_keys);
+        boolean reconnect = !RemoteKeys.connected() && RemoteKeys.listed(this);
+        prompt(reconnect ? t.alertsStopped() : t.setupAlerts(), reconnect ? t.reconnect(service) : t.alertConsent(service), t.openAccess(), () -> {
+            if (openAccessibility()) {
+                if (leaving != null) leaving.run();
+            } else {
+                openChooser(t.settingMissing(), new String[] {t.dismiss()}, -1, i -> {});
+            }
+        });
+        chooserCancel = skipped;
+    }
+
+    boolean openAccessibility() {
+        return tryLaunch(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS), new Intent(android.provider.Settings.ACTION_SETTINGS));
+    }
+
+    /** Explain special access before leaving the launcher. Back and Not now cancel. */
+    void prompt(String title, String why, String action, Runnable proceed) {
+        openChooser(title, why, new String[] {action, t.notNow()}, -1, i -> {
+            if (i == 0) root.post(proceed);
+            else if (chooserCancel != null) chooserCancel.run();
+        }, null);
+    }
+
+    /** A question with its answers; why explains it. An item's second line, after a line break, is smaller. */
+    void openChooser(String title, String why, String[] items, int selected, IntConsumer pick, IntConsumer hear) {
         chooser = new FrameLayout(this);
         chooser.setBackgroundColor(Tokens.SCRIM_MENU);
         chooser.setClickable(true);
+        chooserCancel = null;
+        listen = hear;
+        listening = -1;
+        listenLabels.clear();
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(Ui.ipx(48), Ui.ipx(40), Ui.ipx(48), Ui.ipx(32));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(sky == null ? Tokens.LAPIS_800 : sky.card());
-        bg.setCornerRadius(Ui.px(24));
-        bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
-        card.setBackground(bg);
+        Backdrop.panel(card, sky, rtl);
         card.setClipChildren(true);
 
         TextView head = text(displayBold, Tokens.FONT_SIZE_DISPLAY_S, Tokens.GOLD_400);
@@ -625,6 +762,15 @@ abstract class Screen extends Activity {
         card.addView(head);
         lineHeight(head, 1.2f);
 
+        if (why != null) {
+            TextView detail = text(ui400, 26, Tokens.PLASTER_100);
+            detail.setText(why);
+            wrapHeight(detail, Ui.ipx(40));
+            detail.setPadding(0, Ui.ipx(18), 0, Ui.ipx(14));
+            card.addView(detail, new LinearLayout.LayoutParams(-1, -2));
+        }
+        boolean tall = false;
+        for (String item : items) tall |= item.indexOf('\n') >= 0;
         ScrollView scroll = new ScrollView(this);
         scroll.setVerticalScrollBarEnabled(false);
         // No fading edges: focus then scrolls by whole items, so none is ever cut at the top or bottom.
@@ -635,25 +781,70 @@ abstract class Screen extends Activity {
         scroll.setPadding(reach, 0, reach, 0);
         scroll.setClipToPadding(true);
         scroll.setClipChildren(true);
-        int itemH = Ui.ipx(68 + 2 * FocusTile.REACH), gap = Ui.ipx(6 - 2 * FocusTile.REACH);
+        int itemH = Ui.ipx((tall ? 98 : 68) + 2 * FocusTile.REACH), gap = Ui.ipx(6 - 2 * FocusTile.REACH);
         LinearLayout list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setClipChildren(false);
+        int shown = Math.max(1, Math.min(items.length, tall ? 6 : 8));
+        TextView position = text(ui400, 24, quiet());
         FocusTile first = null;
         for (int i = 0; i < items.length; i++) {
             final int index = i;
             boolean chosen = i == selected;
+            String[] lines = items[i].split("\n", 2);
             FocusTile item = new FocusTile(this, 14);
             item.setFocusScale(1f);   // the list scrolls, so a grown tile would be clipped at its edges
             item.setRest(!chosen ? 0 : sky == null ? Tokens.LAPIS_700 : sky.raised(), 0, 0);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(Ui.ipx(24), 0, Ui.ipx(24), 0);
+            LinearLayout words = new LinearLayout(this);
+            words.setOrientation(LinearLayout.VERTICAL);
             TextView v = text(chosen ? ui500 : ui400, 26, Tokens.PLASTER_100);
-            v.setText(items[i]);
-            v.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-            v.setPadding(Ui.ipx(24), 0, Ui.ipx(24), 0);
-            item.addView(v, new FrameLayout.LayoutParams(-1, -1));
-            item.setLook(f -> {
+            v.setText(lines[0]);
+            v.setSingleLine(true);
+            v.setEllipsize(TextUtils.TruncateAt.END);
+            words.addView(v, new LinearLayout.LayoutParams(-1, -2));
+            TextView sub = lines.length < 2 ? null : text(ui400, 22, quiet());
+            if (sub != null) {
+                sub.setText(lines[1]);
+                sub.setSingleLine(true);
+                sub.setEllipsize(TextUtils.TruncateAt.END);
+                words.addView(sub, new LinearLayout.LayoutParams(-1, -2));
+            }
+            row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
+            // At the end of its line: the sound key on the focused voice, and the tick on the saved one.
+            TextView sound = hear == null ? null : text(ui400, 22, Tokens.FOCUS_TEXT);
+            if (sound != null) row.addView(sound, new LinearLayout.LayoutParams(-2, -2));
+            TextView tick = chosen ? text(ui600, 28, Tokens.GOLD_400) : null;
+            if (tick != null) {
+                tick.setText("✓");
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+                lp.setMarginStart(Ui.ipx(24));
+                row.addView(tick, lp);
+                item.setSelected(true);
+            }
+            item.setContentDescription(items[i].replace('\n', ' ') + (chosen ? t.sep() + t.chosen() : ""));
+            item.addView(row, new FrameLayout.LayoutParams(-1, -1));
+            Runnable style = () -> {
+                boolean f = item.isFocused();
                 v.setTextColor(f ? Tokens.FOCUS_TEXT : (chosen ? Tokens.GOLD_400 : Tokens.PLASTER_100));
-                if (f && onFocus != null) onFocus.accept(index);
+                if (sub != null) sub.setTextColor(f ? Tokens.FOCUS_TEXT : quiet());
+                if (tick != null) tick.setTextColor(f ? Tokens.FOCUS_TEXT : Tokens.GOLD_400);
+                if (sound != null) {
+                    boolean on = listening == index;
+                    sound.setText(on ? t.listenStop() : t.listenPlay());
+                    sound.setTextColor(f ? Tokens.FOCUS_TEXT : Tokens.GOLD_400);
+                    sound.setVisibility(f || on ? View.VISIBLE : View.INVISIBLE);
+                }
+            };
+            if (sound != null) listenLabels.add(style);
+            item.setLook(f -> {
+                if (f) {
+                    listenAt = index;
+                    position.setText(t.position(index + 1, items.length));
+                }
+                style.run();
             });
             item.setOnClickListener(x -> {
                 pick.accept(index);
@@ -665,48 +856,217 @@ abstract class Screen extends Activity {
             if (chosen || first == null) first = item;
         }
         scroll.addView(list);
-        // Up to eight whole tiles, rings included, in the same screen px as the tiles (no rounding gap).
-        int shown = Math.max(1, Math.min(items.length, 8));
+        // Whole tiles, rings included, in the same screen px as the tiles (no rounding gap).
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, shown * itemH + (shown - 1) * gap);
         slp.topMargin = Ui.ipx(20);
         slp.setMarginStart(-reach);
         slp.setMarginEnd(-reach);
         card.addView(scroll, slp);
 
-        chooser.addView(card, new FrameLayout.LayoutParams(Ui.ipx(900), -2, Gravity.CENTER));
+        // The keys and, in a list longer than the card, how far down it this is.
+        LinearLayout foot = new LinearLayout(this);
+        foot.setGravity(Gravity.CENTER_VERTICAL);
+        List<String> keys = new ArrayList<>();
+        if (hear != null) keys.add(t.hintListen());
+        keys.add(hear != null ? t.hintSave() : t.hintChoose());
+        keys.add(t.hintBackCancel());
+        setHints(foot, keys);
+        chooserBackHint = (TextView) foot.getChildAt(foot.getChildCount() - 1);
+        foot.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        if (items.length > shown) foot.addView(position);
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, -2);
+        flp.topMargin = Ui.ipx(20);
+        card.addView(foot, flp);
+
+        chooser.addView(card, new FrameLayout.LayoutParams(Ui.ipx(tall ? 1160 : why == null ? 900 : 1060), -2, Gravity.CENTER));
         onChooser(true);
+        if (hintLine() != null) hintLine().removeAllViews();   // the card has its own
         root.addView(chooser, new FrameLayout.LayoutParams(-1, -1));
         FocusTile start = first;
         if (start != null) root.post(start::requestFocus);
-        LinearLayout hints = hintLine();
-        if (hints == null) return;
-        List<String> h = new java.util.ArrayList<>();
-        h.add(t.hintMove());
-        h.add(t.hintChoose());
-        h.add(t.hintBackCancel());
-        setHints(hints, h);
+    }
+
+    /**
+     * A page over the screen with a link as a QR code to scan, and the words beside it. Only Back or OK, which close it:
+     * the TV itself opens nothing.
+     */
+    void openQr(int icon, String title, String body, String url) {
+        chooser = new FrameLayout(this);
+        chooser.setBackgroundColor(Tokens.SCRIM_MENU);
+        chooser.setClickable(true);
+        chooser.setFocusable(true);
+        chooser.setDefaultFocusHighlightEnabled(false);
+        chooser.setOnClickListener(v -> closeChooser());
+
+        LinearLayout card = new LinearLayout(this);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(Ui.ipx(64), Ui.ipx(56), Ui.ipx(56), Ui.ipx(56));
+        Backdrop.panel(card, sky, rtl);
+
+        LinearLayout words = new LinearLayout(this);
+        words.setOrientation(LinearLayout.VERTICAL);
+        Icon sign = new Icon(this, icon, 1.6f);
+        sign.setColor(Tokens.GOLD_400);
+        words.addView(sign, new LinearLayout.LayoutParams(Ui.ipx(64), Ui.ipx(64)));
+        TextView head = text(displayBold, 52, Tokens.PLASTER_100);
+        head.setText(title);
+        TextView says = text(ui400, 26, quiet());
+        says.setText(body);
+        TextView scan = text(ui500, 26, Tokens.GOLD_400);
+        scan.setText(t.scanPhone());
+        TextView link = text(ui400, 22, quiet());
+        link.setText(url.replaceFirst("^https://", "").replaceFirst("/$", ""));
+        link.setTextDirection(View.TEXT_DIRECTION_LTR);
+        link.setGravity(rtl ? Gravity.RIGHT : Gravity.LEFT);
+        float[] above = {24, 14, 34, 6, 34};
+        TextView close = text(ui400, 24, quiet());
+        close.setText(t.hintClosePage());
+        TextView[] lines = {head, says, scan, link, close};
+        for (int i = 0; i < lines.length; i++) {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+            lp.topMargin = Ui.ipx(above[i]);
+            words.addView(lines[i], lp);
+        }
+        lineHeight(head, 1.2f);
+        wrapHeight(says, Ui.ipx(40));
+        card.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams qlp = new LinearLayout.LayoutParams(Ui.ipx(400), Ui.ipx(400));
+        qlp.setMarginStart(Ui.ipx(56));
+        card.addView(Qr.view(this, url), qlp);
+
+        chooser.addView(card, new FrameLayout.LayoutParams(Ui.ipx(1180), -2, Gravity.CENTER));
+        onChooser(true);
+        root.addView(chooser, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout page = chooser;
+        root.post(page::requestFocus);
+        if (hintLine() != null) hintLine().removeAllViews();
     }
 
     void closeChooser() {
         root.removeView(chooser);
         chooser = null;
         chooserBack = null;
+        chooserBackHint = null;
+        listen = null;
+        listening = -1;
+        listenLabels.clear();
         onChooser(false);
     }
 
-    /** Keys while a chooser is open: Back goes back a step (or closes it), ◀▶ do nothing, the rest are the system's. */
+    /** Keys while a chooser is open: Back goes back a step (or closes it), Up/Down are the system's. */
     boolean chooserKey(KeyEvent e) {
+        if (chooser instanceof ViewPicker) return ((ViewPicker) chooser).key(e);
         int k = e.getKeyCode();
         if (k == KeyEvent.KEYCODE_BACK) {
             if (e.getAction() != KeyEvent.ACTION_DOWN) {
-                Runnable back = chooserBack;
+                Runnable back = chooserBack != null ? chooserBack : chooserCancel;
                 closeChooser();
                 if (back != null) back.run();
             }
             return true;
         }
-        if (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT) return true;
+        if (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT) {
+            boolean toEnd = (k == KeyEvent.KEYCODE_DPAD_RIGHT) != rtl;
+            if (listen != null && toEnd && e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) listen.accept(listenAt);
+            return true;
+        }
         return super.dispatchKeyEvent(e);
+    }
+
+    void chooseCity(Runnable picked) {
+        openChooser(t.region(), t.regions(), Prefs.region(Prefs.city(this)),
+            i -> root.post(() -> openCountries(i, () -> chooseCity(picked), picked)));
+    }
+
+    /** Location's second step: one region's countries, A to Z in the app's language ("ال" not counted). Back runs back. */
+    private void openCountries(int region, Runnable back, Runnable picked) {
+        List<String> countries = new ArrayList<>();
+        for (String en : Prefs.REGIONS[region]) {
+            for (Prefs.City city : Prefs.CITIES) {
+                if (city.countryEn.equals(en)) { countries.add(t.ar ? city.countryAr : city.countryEn); break; }
+            }
+        }
+        java.text.Collator order = java.text.Collator.getInstance(t.ar ? new Locale("ar") : Locale.ENGLISH);
+        Collections.sort(countries, (a, b) -> order.compare(a.replaceFirst("^ال", ""), b.replaceFirst("^ال", "")));
+        Prefs.City now = Prefs.city(this);
+        int sel = Prefs.cityConfirmed(this) ? countries.indexOf(t.ar ? now.countryAr : now.countryEn) : -1;
+        Runnable self = () -> openCountries(region, back, picked);
+        openChooser(t.regions()[region], countries.toArray(new String[0]), sel,
+            i -> root.post(() -> openCities(countries.get(i), self, picked)));
+        chooserBack(back);
+    }
+
+    /** Location's third step: one country's cities; a country with a single city goes on to it at once. Back runs back. */
+    private void openCities(String country, Runnable back, Runnable picked) {
+        List<Integer> found = new ArrayList<>();
+        for (int i = 0; i < Prefs.CITIES.length; i++) {
+            Prefs.City city = Prefs.CITIES[i];
+            if ((t.ar ? city.countryAr : city.countryEn).equals(country)) found.add(i);
+        }
+        if (found.size() == 1) {
+            confirmCity(found.get(0), back, picked);
+            return;
+        }
+        String[] names = new String[found.size()];
+        int current = Prefs.cityConfirmed(this) ? Prefs.cityIndex(this) : -1;
+        // -1 when the saved city is in another country: nothing is marked, focus starts on the first city.
+        int sel = -1;
+        for (int k = 0; k < names.length; k++) {
+            Prefs.City city = Prefs.CITIES[found.get(k)];
+            names[k] = t.ar ? city.ar : city.en;
+            if (found.get(k) == current) sel = k;
+        }
+        Runnable self = () -> openCities(country, back, picked);
+        openChooser(country, names, sel, k -> root.post(() -> confirmCity(found.get(k), self, picked)));
+        chooserBack(back);
+    }
+
+    /**
+     * Location's last step, always: what today's times would be, before anything is saved. The city already chosen
+     * changes nothing. A new one offers its usual method and Asr school first, and beside it the ones in use now.
+     */
+    void confirmCity(int index, Runnable back, Runnable picked) {
+        Prefs.City city = Prefs.CITIES[index];
+        String name = t.ar ? city.ar : city.en;
+        Method mine = Prefs.method(this);
+        com.batoulapps.adhan.Madhab school = Prefs.madhab(this);
+        boolean same = Prefs.cityConfirmed(this) && Prefs.cityIndex(this) == index;
+        boolean usual = mine == city.method && school == city.madhab;
+        // On a TV where nothing was chosen yet, Cairo's method is nobody's choice: only the city's own is offered.
+        boolean offerMine = !same && !usual && Prefs.cityConfirmed(this);
+        List<String> items = new ArrayList<>();
+        items.add((same ? t.cityKeep(name) : t.cityUse(name)) + "\n" + cityLine(city, same ? mine : city.method, same ? school : city.madhab));
+        if (offerMine) items.add(t.cityUseMine(name) + "\n" + cityLine(city, mine, school));
+        items.add(t.cityOther());
+        boolean shifted = false;
+        for (int n : Prefs.adjustments(this)) shifted |= n != 0;
+        openChooser(t.place(name, t.ar ? city.countryAr : city.countryEn), shifted ? t.cityCheckShifted() : t.cityCheck(),
+            items.toArray(new String[0]), same ? 0 : -1, i -> {
+                if (i == items.size() - 1) {
+                    root.post(back);
+                    return;
+                }
+                if (i == 1) Prefs.keepCity(this, index);
+                else Prefs.setCity(this, index);
+                picked.run();
+            }, null);
+        chooserBack(back);
+    }
+
+    /** "Muslim World League · Fajr 6:58 · Asr 3:47 · Isha 7:17": a city's day with a method and an Asr school. */
+    private String cityLine(Prefs.City city, Method method, com.batoulapps.adhan.Madhab school) {
+        readClockFormat();
+        Date now = new Date();
+        PrayerDay day = new PrayerDay(now, new com.batoulapps.adhan.Coordinates(city.lat, city.lng), method, school,
+            Prefs.adjustments(this), Prefs.hijriOffset(this), Habous.horizon(city.id));
+        String[] names = t.prayerNames();
+        StringBuilder line = new StringBuilder(t.methodShort(method));
+        for (int i : new int[] {PrayerDay.FAJR, PrayerDay.ASR, PrayerDay.ISHA}) {
+            line.append(t.sep()).append(names[i]);
+            if (i == PrayerDay.ASR && school == com.batoulapps.adhan.Madhab.HANAFI) line.append(" ").append(t.hanafi());
+            line.append(" ").append(time(day.times[i], 1f));
+        }
+        return line.toString();
     }
 
     /**
@@ -715,26 +1075,48 @@ abstract class Screen extends Activity {
      */
     void chooseStation(Runnable picked) {
         int sel = Radio.station(this).reciter ? 1 : 0;
-        // The station list opens once this chooser has closed (closeChooser runs after the pick).
-        openChooser(t.stationRow(), t.stationGroups(), sel, i -> root.post(() -> openStations(i == 1, picked)));
+        openChooser(t.stationRow(), t.stationGroups(), sel, i -> root.post(() -> {
+            openStations(i == 1, station -> {
+                Radio.switchTo(this, station);
+                picked.run();
+            });
+            chooserBack(() -> chooseStation(picked));
+        }));
     }
 
-    /** Station's second step: one group's stations. Back returns to the groups. */
-    private void openStations(boolean reciters, Runnable picked) {
-        List<Integer> found = new java.util.ArrayList<>();
-        for (int i = 0; i < Radio.STATIONS.length; i++) if (Radio.STATIONS[i].reciter == reciters) found.add(i);
+    /** The 114 surahs, then who recites the one picked; Back goes back to the surahs. */
+    void openSurahs(java.util.function.Consumer<Radio.Station> pick) {
+        String[] names = new String[Surahs.COUNT];
+        for (int i = 0; i < names.length; i++) names[i] = t.surahItem(i + 1);
+        boolean chosen = Radio.choice(this, true).surah > 0;
+        openChooser(t.surahPick(), names, chosen ? Surahs.chosen(this).surah - 1 : -1, i -> root.post(() -> {
+            String[] reciters = new String[Surahs.RECITERS.length];
+            for (int k = 0; k < reciters.length; k++) reciters[k] = t.surahReciter(k);
+            openChooser(t.surahBy(i + 1), reciters, Surahs.reciter(this), k -> pick.accept(Surahs.station(i + 1, k)));
+            chooserBack(() -> openSurahs(pick));
+        }));
+    }
+
+    /** The adhkar of this hour at once; between their times, which of the two. */
+    void openAdhkar(PrayerDay day, Date now) {
+        int which = Adhkar.time(day, now);
+        if (which != Adhkar.NONE) AdhkarActivity.open(this, which);
+        else openChooser(t.adhkarAny(), new String[] {t.adhkar(Adhkar.MORNING), t.adhkar(Adhkar.EVENING)}, -1, i -> AdhkarActivity.open(this, i));
+    }
+
+    /** What the play button says: a surah left halfway goes on from there. */
+    String playWords(Radio.Station s) {
+        int at = s.surah > 0 ? Surahs.place(this) : 0;
+        return at == 0 ? t.radioPlay() : t.radioContinue(duration(at / 1000, true));
+    }
+
+    /** Home opens one group directly. Settings adds a group picker above it. */
+    void openStations(boolean reciters, java.util.function.Consumer<Radio.Station> pick) {
+        List<Radio.Station> found = new java.util.ArrayList<>();
+        for (Radio.Station s : Radio.STATIONS) if (s.reciter == reciters) found.add(s);
         String[] names = new String[found.size()];
-        int current = Radio.stationIndex(this);
-        // -1 when the station is in the other group: nothing is marked, focus starts on the first one.
-        int sel = -1;
-        for (int k = 0; k < names.length; k++) {
-            names[k] = t.stationChoice(Radio.STATIONS[found.get(k)]);
-            if (found.get(k) == current) sel = k;
-        }
-        openChooser(t.stationGroups()[reciters ? 1 : 0], names, sel, k -> {
-            Radio.switchTo(this, found.get(k));
-            picked.run();
-        });
-        chooserBack = () -> chooseStation(picked);
+        for (int k = 0; k < names.length; k++) names[k] = t.stationChoice(found.get(k));
+        openChooser(t.stationGroups()[reciters ? 1 : 0], names, found.indexOf(Radio.choice(this, reciters)),
+            k -> pick.accept(found.get(k)));
     }
 }

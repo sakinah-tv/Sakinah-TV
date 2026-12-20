@@ -4,30 +4,37 @@
 
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <!-- Implied by the optional permissions below; a TV without a microphone, GPS or Wi-Fi is still fine. -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
 
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <!-- Quran Radio: the stream, keeping the CPU and Wi-Fi awake under the screensaver, its level bars
-         (RECORD_AUDIO, granted with pm grant at install) and the TV's sleep timer (WRITE_SECURE_SETTINGS, also
-         pm grant), which is off only while the radio plays. -->
+    <!-- RECORD_AUDIO is optional for the playback visualizer. Only provisioned TVs can
+         suspend the sleep timer through WRITE_SECURE_SETTINGS. Ordinary installs skip that feature. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
-    <!-- Settings → Device → Afnon updates (Updates): installing a release Afnon downloaded when asked to. The
-         install appop is set at setup; on Android 12+ the second lets the update go in without a dialog. -->
+    <!-- Ask for access to install packages only when the viewer chooses an available update. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- All apps: hold OK, Uninstall (Android asks the user to confirm). -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
-    <!-- Reading the Wi-Fi network name needs location on Android 9+. Granted with pm grant at install,
-         never requested at runtime. -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
-        tools:ignore="CoarseFineLocation" />
+    <!-- Optional Wi-Fi name. Android 12+ requires coarse and fine in the same request. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <!-- Android 11+ package visibility, so the app tiles can resolve the apps they launch. -->
     <queries>
+        <!-- Check which launcher currently handles the Home button before offering to change it. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
         <!-- CVTE firmwares answer the remote's buttons in this service; FirmwareKeys then leaves keys alone. -->
         <intent>
             <action android:name="android.intent.action.HOTKEYSERVICE" />
@@ -58,7 +65,7 @@
 
     <application
         android:label="@string/app_name"
-        android:icon="@drawable/ic_arch"
+        android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/banner"
         android:theme="@style/Theme.Afnon"
         android:supportsRtl="true"
@@ -86,7 +93,15 @@
         </activity>
 
         <activity
+            android:name=".SetupActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode|locale|layoutDirection"
+            android:screenOrientation="landscape" />
+
+        <!-- A NEW_TASK launch from the remote must not just bring Home's task to the front. -->
+        <activity
             android:name=".AllAppsActivity"
+            android:taskAffinity="${applicationId}.apps"
             android:exported="false"
             android:excludeFromRecents="true"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode|locale|layoutDirection"
@@ -99,13 +114,20 @@
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode|locale|layoutDirection"
             android:screenOrientation="landscape" />
 
+        <activity
+            android:name=".AdhkarActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode|locale|layoutDirection"
+            android:screenOrientation="landscape" />
+
         <!-- Also the remote's Settings button, from any app: its own task, so Back returns to what was playing. -->
         <activity
             android:name=".SettingsActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:launchMode="singleTask"
-            android:taskAffinity="tv.afnon.home.settings"
+            android:taskAffinity="${applicationId}.settings"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode|locale|layoutDirection"
             android:screenOrientation="landscape" />
 
@@ -116,7 +138,7 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:launchMode="singleInstance"
-            android:taskAffinity="tv.afnon.home.call"
+            android:taskAffinity="${applicationId}.call"
             android:theme="@style/Theme.Afnon.Call"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode|locale|layoutDirection"
             android:screenOrientation="landscape" />
@@ -131,7 +153,7 @@
             android:screenOrientation="landscape" />
 
         <!-- The screensaver. Made the TV's own with:
-             settings put secure screensaver_components tv.afnon.home/.AfnonDream -->
+             settings put secure screensaver_components tv.sakinah.home/tv.afnon.home.AfnonDream -->
         <service
             android:name=".AfnonDream"
             android:label="@string/app_name"
@@ -146,7 +168,7 @@
         <!-- What the phone installer reads and sets over ADB (SetupProvider). DUMP: the shell holds it, apps don't. -->
         <provider
             android:name=".SetupProvider"
-            android:authorities="tv.afnon.home.setup"
+            android:authorities="${applicationId}.setup"
             android:exported="true"
             android:readPermission="android.permission.DUMP"
             android:writePermission="android.permission.DUMP" />
@@ -157,7 +179,7 @@
             android:exported="false" />
 
         <!-- Remote buttons. Turned on with:
-             settings put secure enabled_accessibility_services tv.afnon.home/.RemoteKeys -->
+             settings put secure enabled_accessibility_services tv.sakinah.home/tv.afnon.home.RemoteKeys -->
         <service
             android:name=".RemoteKeys"
             android:label="@string/remote_keys"

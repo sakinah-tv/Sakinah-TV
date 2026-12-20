@@ -352,9 +352,27 @@ final class Prefs {
         return CITIES[cityIndex(c)];
     }
 
-    /** A new city also takes that city's usual method and Asr school; their rows can still override them after. */
+    /**
+     * Whether someone has said which city's times these are. Until then Cairo stands in, Home says so, and nothing
+     * calls, speaks or reminds: the wrong city's adhan is worse than none ({@link Reminders}).
+     */
+    static boolean cityConfirmed(Context c) {
+        return of(c).contains("city");
+    }
+
+    /** The city alone: the method and Asr school stay as they are. */
+    static void keepCity(Context c, int index) {
+        // Nothing saved means the old city's usual method; it must not change just because the city does.
+        of(c).edit().putString("method", method(c).id).putString("city", CITIES[index].id).apply();
+    }
+
+    /**
+     * A new city also takes that city's usual method and Asr school; their rows can still override them after. The
+     * city already chosen, picked again, changes nothing.
+     */
     static void setCity(Context c, int index) {
         City city = CITIES[index];
+        if (cityConfirmed(c) && cityIndex(c) == index) return;
         of(c).edit().putString("city", city.id).putString("method", city.method.id)
             .putString("madhab", city.madhab == Madhab.HANAFI ? "hanafi" : "shafi").apply();
     }
@@ -453,12 +471,13 @@ final class Prefs {
         of(c).edit().putBoolean("remind_voice", on).apply();
     }
 
-    /** Say «حان الآن موعد صلاة …» when a prayer's time begins with its adhan off (Announce, on by default). */
+    /** The phone installer's on/off: whether a prayer without its adhan still says «حان الآن موعد صلاة …». */
     static boolean announce(Context c) {
         return of(c).getBoolean("announce", true);
     }
 
     static void setAnnounce(Context c, boolean on) {
+        for (int i = 0; i < 6; i++) if (i != PrayerDay.SUNRISE && sound(c, i) != FULL) setSound(c, i, on ? SPOKEN : SILENT);
         of(c).edit().putBoolean("announce", on).apply();
     }
 
@@ -474,18 +493,60 @@ final class Prefs {
         of(c).edit().putInt("call_close", minutes).apply();
     }
 
-    /** The adhan as a whole; each prayer's bell (Prayer day) still applies under it. */
+    /** What is heard when a prayer begins: the whole adhan, only «حان الآن موعد صلاة …», or nothing. */
+    static final int FULL = 0, SPOKEN = 1, SILENT = 2;
+
+    /** Each prayer's own sound. Before anyone chooses, it follows what "adhan", its bell and "announce" said. */
+    static int sound(Context c, int prayer) {
+        if (prayer == PrayerDay.SUNRISE) return SILENT;
+        SharedPreferences p = of(c);
+        int before = p.getBoolean("adhan", true) && p.getBoolean("bell_" + prayer, true) ? FULL : announce(c) ? SPOKEN : SILENT;
+        return p.getInt("sound_" + prayer, before);
+    }
+
+    static void setSound(Context c, int prayer, int sound) {
+        of(c).edit().putInt("sound_" + prayer, sound).apply();
+    }
+
+    /** The sound all five prayers share, or -1 when they differ. */
+    static int soundOfAll(Context c) {
+        int all = sound(c, PrayerDay.FAJR);
+        for (int i = PrayerDay.DHUHR; i <= PrayerDay.ISHA; i++) if (sound(c, i) != all) return -1;
+        return all;
+    }
+
+    static void setSoundOfAll(Context c, int sound) {
+        for (int i = 0; i < 6; i++) if (i != PrayerDay.SUNRISE) setSound(c, i, sound);
+    }
+
+    /** The phone installer's on/off ({@link SetupProvider}): whether any prayer has the whole adhan. */
     static boolean adhan(Context c) {
-        return of(c).getBoolean("adhan", true);
+        for (int i = 0; i < 6; i++) if (sound(c, i) == FULL) return true;
+        return false;
     }
 
     static void setAdhan(Context c, boolean on) {
-        of(c).edit().putBoolean("adhan", on).apply();
+        for (int i = 0; i < 6; i++) {
+            if (i != PrayerDay.SUNRISE && (sound(c, i) == FULL) != on) setSound(c, i, on ? FULL : announce(c) ? SPOKEN : SILENT);
+        }
     }
 
-    /** Each prayer's own adhan bell (Prayer day); on by default except Sunrise, which has no adhan. */
-    static boolean bell(Context c, int prayer) {
-        return of(c).getBoolean("bell_" + prayer, prayer != PrayerDay.SUNRISE);
+    /** One switch over every prayer sound: the adhan, the spoken time and the spoken reminder. What is seen stays. */
+    static boolean silenceAll(Context c) {
+        return of(c).getBoolean("silence_all", false);
+    }
+
+    static void setSilenceAll(Context c, boolean on) {
+        of(c).edit().putBoolean("silence_all", on).apply();
+    }
+
+    /** On a muted TV, or one at volume 0: the adhan's volume in percent of the loudest, or 0 (the default) to stay silent. */
+    static int mutedVolume(Context c) {
+        return of(c).getInt("adhan_muted", 0);
+    }
+
+    static void setMutedVolume(Context c, int percent) {
+        of(c).edit().putInt("adhan_muted", percent).apply();
     }
 
     /** The recording (Adhans id) for every prayer but Fajr, and the one for Fajr, whose adhan has its own line. */
@@ -562,11 +623,38 @@ final class Prefs {
         of(c).edit().putString("occasions", value).apply();
     }
 
+    /** The country in the window: a {@link Views} id, or "" (the default) for a different one each day. */
+    static String view(Context c) {
+        return of(c).getString("view", "");
+    }
+
+    static void setView(Context c, String id) {
+        of(c).edit().putString("view", id).apply();
+    }
+
+    /** Whether the app asks GitHub once a week if there is a new version ({@link Updates#weekly}). */
+    /** The morning and evening adhkar on Home, at their times. */
+    static boolean adhkar(Context c) {
+        return of(c).getBoolean("adhkar", true);
+    }
+
+    static void setAdhkar(Context c, boolean on) {
+        of(c).edit().putBoolean("adhkar", on).apply();
+    }
+
+    static boolean updateCheck(Context c) {
+        return of(c).getBoolean("update_check", true);
+    }
+
+    static void setUpdateCheck(Context c, boolean on) {
+        of(c).edit().putBoolean("update_check", on).apply();
+    }
+
     /** Everything a built screen depends on; a screen whose key changed while it was away rebuilds. */
     static String key(Context c) {
         SharedPreferences p = of(c);
         return p.getString("locale", "") + "|" + p.getString("digits", "") + "|" + clock24(c) + "|" + cityIndex(c)
             + "|" + method(c) + "|" + madhab(c) + "|" + java.util.Arrays.toString(adjustments(c)) + "|" + hijriOffset(c)
-            + "|" + p.getInt("facing", -1) + "|" + night(c) + "|" + weather(c) + "|" + occasions(c);
+            + "|" + cityConfirmed(c) + "|" + p.getInt("facing", -1) + "|" + night(c) + "|" + weather(c) + "|" + occasions(c) + "|" + view(c);
     }
 }

@@ -96,9 +96,9 @@ final class Personalise {
         a.frame(MainActivity.PERSONAL, Hero.Mode.CITY, a.getString(R.string.prayer_title),
                 a.getString(R.string.prayer_lead));
         LinearLayout where = Ui.row(a);
-        GradientDrawable bg = Ui.round(Ui.LAPIS_800, 18, a);
-        bg.setStroke(Ui.dp(a, 1), 0x66d8b46a);
-        Ui.pressable(where, bg, 0x33d8b46a);
+        GradientDrawable bg = Ui.round(Ui.GLASS, 22, a);
+        bg.setStroke(Ui.dp(a, 1), 0x668fe3d6);
+        Ui.pressable(where, bg, 0x338fe3d6);
         int p = Ui.dp(a, 16);
         where.setPadding(p, p, p, p);
         LinearLayout words = Ui.column(a);
@@ -131,7 +131,7 @@ final class Personalise {
         a.frame(MainActivity.PERSONAL, Hero.Mode.CITY, a.getString(R.string.city_title), a.getString(R.string.city_lead));
         EditText search = new EditText(a);
         search.setHint(R.string.city_search);
-        search.setHintTextColor(0x809fb0cc);
+        search.setHintTextColor(0x80a9abc9);
         search.setTextColor(Ui.PLASTER);
         search.setTextSize(16);
         search.setTypeface(Ui.medium());
@@ -174,7 +174,7 @@ final class Personalise {
             LinearLayout row = Ui.row(a);
             GradientDrawable bg = Ui.round(chosen ? Ui.GOLD_SOFT : Ui.LAPIS_800, 12, a);
             if (chosen) bg.setStroke(Ui.dp(a, 1), Ui.GOLD_400);
-            Ui.pressable(row, bg, 0x33d8b46a);
+            Ui.pressable(row, bg, 0x338fe3d6);
             row.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
             row.addView(Ui.text(a, name(c), chosen ? Ui.GOLD_400 : Ui.PLASTER, 16, Ui.medium()), Ui.fill(a));
             if (chosen) row.addView(Ui.text(a, "✓", Ui.GOLD_400, 16, Ui.semibold()));
@@ -193,7 +193,7 @@ final class Personalise {
 
     private void favourites() {
         a.frame(MainActivity.PERSONAL, Hero.Mode.APPS, a.getString(R.string.fav_title), a.getString(R.string.fav_lead));
-        TextView count = Ui.latin(Ui.chip(a, "", true));
+        TextView count = Ui.chip(a, "", true);
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         cp.gravity = Gravity.CENTER_HORIZONTAL;
@@ -203,7 +203,7 @@ final class Personalise {
         a.add(grid, 14);
         List<View> tiles = new ArrayList<>();
         Runnable paint = () -> {
-            count.setText(a.getString(R.string.fav_count, favourites.size()));
+            count.setText(a.getString(R.string.fav_count, String.format(Locale.US, "%d", favourites.size())));
             for (View t : tiles) paintTile(t);
         };
         LinearLayout row = null;
@@ -274,7 +274,7 @@ final class Personalise {
         int slot = favourites.indexOf((String) t.getTag());
         GradientDrawable bg = Ui.round(slot >= 0 ? Ui.GOLD_SOFT : Ui.LAPIS_800, 16, a);
         bg.setStroke(Ui.dp(a, slot >= 0 ? 2 : 1), slot >= 0 ? Ui.GOLD_400 : Ui.LINE_SOFT);
-        Ui.pressable(t, bg, 0x33d8b46a);
+        Ui.pressable(t, bg, 0x338fe3d6);
         TextView badge = (TextView) ((ViewGroup) ((ViewGroup) t).getChildAt(0)).getChildAt(1);
         badge.setVisibility(slot >= 0 ? View.VISIBLE : View.INVISIBLE);
         badge.setText(String.format(Locale.US, "%d", slot + 1));
@@ -447,7 +447,7 @@ final class Personalise {
         Runnable paint = () -> {
             boolean on = chosen.contains(b.pkg);
             GradientDrawable g = Ui.round(on ? Ui.GOLD_400 : 0, 6, a);
-            g.setStroke(Ui.dp(a, 2), on ? Ui.GOLD_400 : 0x999fb0cc);
+            g.setStroke(Ui.dp(a, 2), on ? Ui.GOLD_400 : 0x99a9abc9);
             box.setBackground(g);
             box.setText(on ? "✓" : "");
         };
@@ -772,7 +772,7 @@ final class Personalise {
         @Override protected void onDraw(android.graphics.Canvas c) {
             float w = getWidth(), h = getHeight();
             r.set(0, h * 0.14f, w, h * 0.86f);
-            p.setColor(on ? 0x80d8b46a : Ui.LAPIS_700);
+            p.setColor(on ? 0x808fe3d6 : Ui.LAPIS_700);
             c.drawRoundRect(r, h, h, p);
             boolean end = on != (getLayoutDirection() == LAYOUT_DIRECTION_RTL);
             float rad = h * 0.42f;

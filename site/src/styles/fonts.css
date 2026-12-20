@@ -1,0 +1,8 @@
+/* The app's own fonts, copied here by scripts/extract.mjs. */
+@font-face { font-family: Alexandria; font-weight: 300; font-display: swap; src: url('../assets/fonts/alexandria_light.ttf'); }
+@font-face { font-family: Alexandria; font-weight: 400; font-display: swap; src: url('../assets/fonts/alexandria_regular.ttf'); }
+@font-face { font-family: Alexandria; font-weight: 500; font-display: swap; src: url('../assets/fonts/alexandria_medium.ttf'); }
+@font-face { font-family: Alexandria; font-weight: 600; font-display: swap; src: url('../assets/fonts/alexandria_semibold.ttf'); }
+@font-face { font-family: Amiri; font-weight: 400; font-display: swap; src: url('../assets/fonts/amiri_regular.ttf'); }
+@font-face { font-family: Amiri; font-weight: 700; font-display: swap; src: url('../assets/fonts/amiri_bold.ttf'); }
+@font-face { font-family: Marcellus; font-weight: 400; font-display: swap; src: url('../assets/fonts/marcellus_regular.ttf'); }

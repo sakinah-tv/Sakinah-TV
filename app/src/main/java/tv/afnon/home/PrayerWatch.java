@@ -3,18 +3,14 @@ package tv.afnon.home;
 import android.accessibilityservice.AccessibilityService;
 import android.content.Intent;
 import android.graphics.PixelFormat;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import java.util.Date;
 
@@ -26,7 +22,6 @@ import java.util.Date;
  */
 final class PrayerWatch {
     private static final long CHECK_MS = 15_000;
-    private static final int BANNER_SECONDS = 12;
 
     private final AccessibilityService service;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -36,7 +31,11 @@ final class PrayerWatch {
      */
     private String reminded, called, announced;
     private View banner;
-    private final Runnable hide = this::hideBanner;
+    /** The banner's time is up: it fades, then goes. Anything that needs its place takes it down at once. */
+    private final Runnable hide = () -> {
+        View was = banner;
+        if (was != null) was.animate().alpha(0).setDuration(Tokens.MOTION_OVERLAY_FADE_MS).withEndAction(() -> { if (banner == was) hideBanner(); }).start();
+    };
 
     private final Runnable check = new Runnable() {
         @Override
@@ -64,6 +63,7 @@ final class PrayerWatch {
     }
 
     private void check() {
+        Radio.keepPlace();
         PowerManager pm = service.getSystemService(PowerManager.class);
         Date now = new Date();
         boolean asleep = pm != null && !pm.isInteractive();
@@ -101,7 +101,7 @@ final class PrayerWatch {
             Prefs.of(service).edit().putString("reminded", key).apply();
             if (Reminders.home != null) Reminders.home.showReminder();
             else showBanner(day, now);
-            if (Prefs.remindVoice(service)) Announce.before(service, day.nextIndex, day.friday);
+            if (Reminders.speaks(service)) Announce.before(service, day.nextIndex, day.friday);
         }
     }
 
@@ -141,46 +141,15 @@ final class PrayerWatch {
         Text t = Screen.loadText(service);
         // Over other apps too, the banner takes the palette of Settings → Display → Night mode.
         Tokens.use(Prefs.night(service));
-        boolean h24 = Prefs.clock24(service);
-        Typeface ui = service.getResources().getFont(R.font.alexandria_regular);
-        Typeface display = service.getResources().getFont(t.ar ? R.font.amiri_bold : R.font.marcellus_regular);
-
         LinearLayout card = new LinearLayout(service);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setLayoutDirection(t.ar ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         card.setPadding(Ui.ipx(28), Ui.ipx(24), Ui.ipx(28), 0);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Tokens.LAPIS_900);
-        bg.setCornerRadius(Ui.px(24));
-        bg.setStroke(Ui.ipx(2), Tokens.GOLD_400);
-        card.setBackground(bg);
+        Sky sky = Sky.at(day, now, Occasion.of(day, Prefs.occasions(service)));
+        Backdrop.panel(card, sky, t.ar);
         card.setClipToOutline(true);
         card.setClipToPadding(false);
-
-        LinearLayout row = new LinearLayout(service);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        Icon mihrab = new Icon(service, Icon.MIHRAB, 1.2f);
-        mihrab.setColor(Tokens.GOLD_400);
-        row.addView(mihrab, new LinearLayout.LayoutParams(Ui.ipx(56), Ui.ipx(72)));
-        LinearLayout words = new LinearLayout(service);
-        words.setOrientation(LinearLayout.VERTICAL);
-        String[] names = t.prayerNames();
-        if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
-        long minutes = Reminders.minutesLeft(day, now);
-        TextView label = text(ui, 20, Tokens.MIST_400, t.apLabel());
-        if (!t.ar) label.setLetterSpacing(0.2f);
-        TextView title = text(display, 44, Tokens.PLASTER_100,
-            t.apTitle(names[day.nextIndex], minutes, Screen.duration(Screen.secondsUntil(day.nextTime, now), false)));
-        TextView sub = text(ui, 22, Tokens.MIST_400, t.bannerSub(Screen.clock(t, day.nextTime, h24, 1f), BANNER_SECONDS));
-        words.addView(label);
-        words.addView(title);
-        words.addView(sub);
-        Screen.lineHeight(title, 1.1f);
-        ((LinearLayout.LayoutParams) sub.getLayoutParams()).topMargin = Ui.ipx(4);
-        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(0, -2, 1);
-        wlp.setMarginStart(Ui.ipx(20));
-        row.addView(words, wlp);
-        card.addView(row);
+        card.addView(new PrayerNotice(service, t, sky, day, now));
 
         // The time left before it hides, emptying toward the start side.
         FrameLayout track = new FrameLayout(service);
@@ -195,15 +164,15 @@ final class PrayerWatch {
         card.addView(track, tlp);
 
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
-            Ui.ipx(640), WindowManager.LayoutParams.WRAP_CONTENT,
+            Ui.ipx(Tokens.LAYOUT_BANNER_WIDTH), WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
                 | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT);
         // Top end: the left in Arabic, the right in English.
         lp.gravity = Gravity.TOP | (t.ar ? Gravity.LEFT : Gravity.RIGHT);
-        lp.x = Ui.ipx(96);
-        lp.y = Ui.ipx(56);
+        lp.x = Ui.ipx(Tokens.SPACE_SAFE_INLINE);
+        lp.y = Ui.ipx(Tokens.SPACE_SAFE_BLOCK);
         WindowManager wm = service.getSystemService(WindowManager.class);
         try {
             wm.addView(card, lp);
@@ -213,9 +182,9 @@ final class PrayerWatch {
         banner = card;
         fill.post(() -> {
             fill.setPivotX(t.ar ? fill.getWidth() : 0);
-            fill.animate().scaleX(0f).setDuration(BANNER_SECONDS * 1000L).setInterpolator(null).start();
+            fill.animate().scaleX(0f).setDuration(Tokens.MOTION_BANNER_LIFETIME_MS).setInterpolator(null).start();
         });
-        handler.postDelayed(hide, BANNER_SECONDS * 1000L);
+        handler.postDelayed(hide, Tokens.MOTION_BANNER_LIFETIME_MS);
     }
 
     void hideBanner() {
@@ -228,15 +197,6 @@ final class PrayerWatch {
             // Already gone with the service.
         }
         banner = null;
-    }
-
-    private TextView text(Typeface tf, float size, int color, CharSequence s) {
-        TextView v = new TextView(service);
-        v.setTypeface(tf);
-        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, Ui.px(size));
-        v.setTextColor(color);
-        v.setText(s);
-        return v;
     }
 
     // ---------------------------------------------------------------- testing
@@ -256,7 +216,7 @@ final class PrayerWatch {
                 Announce.now(service, day.nextIndex, day.friday);
             } else {
                 showBanner(day, now);
-                if (Prefs.remindVoice(service)) Announce.before(service, day.nextIndex, day.friday);
+                if (Reminders.speaks(service)) Announce.before(service, day.nextIndex, day.friday);
             }
         }, delayMs);
     }

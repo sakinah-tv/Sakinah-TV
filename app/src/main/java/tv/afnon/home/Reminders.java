@@ -2,6 +2,7 @@ package tv.afnon.home;
 
 import android.content.Context;
 
+import java.util.Calendar;
 import java.util.Date;
 
 /**
@@ -21,42 +22,78 @@ final class Reminders {
 
     static HomeCard home;
 
-    /** The prayer whose time began within the last two minutes and has its adhan on; -1 if none. */
+    /** The prayer whose time began within the last two minutes and has the whole adhan; -1 if none. */
     static int dueCall(Context c, PrayerDay day, Date now) {
-        if (!Prefs.adhan(c)) return -1;
+        return due(c, day, now, Prefs.FULL);
+    }
+
+    /** The prayer whose time began within the last two minutes and only says «حان الآن موعد صلاة …»; -1 if none. */
+    static int dueAnnounce(Context c, PrayerDay day, Date now) {
+        return Prefs.silenceAll(c) ? -1 : due(c, day, now, Prefs.SPOKEN);
+    }
+
+    private static int due(Context c, PrayerDay day, Date now, int sound) {
+        if (!Prefs.cityConfirmed(c)) return -1;
         for (int i = 0; i < 6; i++) {
             if (i == PrayerDay.SUNRISE) continue;
             long since = now.getTime() - day.times[i].getTime();
-            if (since >= 0 && since < CALL_WINDOW_MS && Prefs.bell(c, i)) return i;
+            if (since >= 0 && since < CALL_WINDOW_MS && Prefs.sound(c, i) == sound) return i;
         }
         return -1;
     }
 
-    /**
-     * The prayer whose time began within the last two minutes with its adhan off (all of them, or that prayer's
-     * bell), for the spoken «حان الآن موعد صلاة …»; -1 if none, or if that announcement is turned off.
-     */
-    static int dueAnnounce(Context c, PrayerDay day, Date now) {
-        if (!Prefs.announce(c)) return -1;
-        boolean adhan = Prefs.adhan(c);
-        for (int i = 0; i < 6; i++) {
-            if (i == PrayerDay.SUNRISE) continue;
-            long since = now.getTime() - day.times[i].getTime();
-            if (since >= 0 && since < CALL_WINDOW_MS && !(adhan && Prefs.bell(c, i))) return i;
+    /** Whether «اقترب موعد صلاة …» is said with the reminder. */
+    static boolean speaks(Context c) {
+        return Prefs.remindVoice(c) && !Prefs.silenceAll(c);
+    }
+
+    /** The next thing to be heard: which prayer's, when, and what. */
+    static final class Sound {
+        /** One more than {@link Prefs}' sounds: the spoken reminder before a prayer. */
+        static final int REMINDER = 3;
+        final int prayer, kind;
+        final Date at;
+        final boolean friday;
+
+        private Sound(int prayer, int kind, Date at, boolean friday) {
+            this.prayer = prayer;
+            this.kind = kind;
+            this.at = at;
+            this.friday = friday;
         }
-        return -1;
+    }
+
+    /** What will be heard next, today or tomorrow; null when nothing will (all silenced, or no city yet). */
+    static Sound next(Context c, Date now) {
+        if (Prefs.silenceAll(c) || !Prefs.cityConfirmed(c)) return null;
+        Calendar midnight = Calendar.getInstance();
+        midnight.setTime(now);
+        for (int d = 0; d < 2; d++) {
+            // The second round is tomorrow from its first second: its times, none of them past.
+            Date from = d == 0 ? now : midnight.getTime();
+            PrayerDay day = new PrayerDay(c, from);
+            for (int i = 0; i < 6; i++) {
+                if (i == PrayerDay.SUNRISE || (d == 0 && i == PrayerDay.FAJR && day.times[i].after(day.times[PrayerDay.ISHA]))) continue;
+                int minutes = Prefs.remindMinutes(c);
+                Date reminder = new Date(day.times[i].getTime() - minutes * 60_000L);
+                if (minutes > 0 && Prefs.remindVoice(c) && reminder.after(now)) return new Sound(i, Sound.REMINDER, reminder, day.friday);
+                int sound = Prefs.sound(c, i);
+                if (sound != Prefs.SILENT && day.times[i].after(now)) return new Sound(i, sound, day.times[i], day.friday);
+            }
+            midnight.add(Calendar.DAY_OF_MONTH, 1);
+            midnight.set(Calendar.HOUR_OF_DAY, 0);
+            midnight.set(Calendar.MINUTE, 0);
+            midnight.set(Calendar.SECOND, 0);
+            midnight.set(Calendar.MILLISECOND, 0);
+        }
+        return null;
     }
 
     /** Whether the next prayer is inside the reminder window (Settings: 5 to 30 minutes before, or off). */
     static boolean dueReminder(Context c, PrayerDay day, Date now) {
         int minutes = Prefs.remindMinutes(c);
-        if (minutes <= 0) return false;
+        if (minutes <= 0 || !Prefs.cityConfirmed(c)) return false;
         long left = Screen.secondsUntil(day.nextTime, now);
         return left > 0 && left <= minutes * 60L;
-    }
-
-    /** Minutes left, rounded up, as the reminder words it. */
-    static long minutesLeft(PrayerDay day, Date now) {
-        return (Screen.secondsUntil(day.nextTime, now) + 59) / 60;
     }
 }

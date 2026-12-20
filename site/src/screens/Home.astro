@@ -86,7 +86,7 @@ const roundNav = { 'data-nav-down': '.radio' };
 
 <!-- The radio: OK plays and stops it, holding OK (or a right-click) opens its panel. -->
 <button class="ft radio" data-open-radio {...{ [toStart]: '.day-btn', [toEnd]: '.radio' }} data-nav-up=".settings-btn" data-nav-down='.app[data-app="5"]'
-  data-hints={hints(t.hintOk(t.s('radioPlay')), t.s('hintRadioMore'))}>
+  data-hints={hints(t.hintOk(t.s('radioPlay')), t.hintRadioMore(station.reciter))}>
   <span class="radio-top">
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     <span class="radio-words"><span class="radio-name" data-radio-name>{t.station(station)}</span><span class="radio-where" data-radio-where>{t.stationWhere(station)}</span></span>
@@ -138,7 +138,7 @@ const roundNav = { 'data-nav-down': '.radio' };
 <div class="radio-card" data-modal data-radio-card hidden data-hints={hints(t.hintOk(t.s('radioPlay')), t.s('hintClose'))}>
   <div class="rc-head">
     <div>
-      <div class="rc-label caps">{t.s('radio')}</div>
+      <div class="rc-label caps" data-audio-title>{t.audioTitle(station.reciter)}</div>
       <div class="rc-name display-bold" data-station-name>{t.station(station)}</div>
       <div class="rc-where" data-station-where>{t.stationWhere(station) + t.sep() + t.radioStatus(false)}</div>
     </div>
@@ -258,7 +258,7 @@ const roundNav = { 'data-nav-down': '.radio' };
       $('[data-radio-play-label]').textContent = on ? t.s('radioStop') : t.s('radioPlay');
       $('.radio-label').textContent = on ? t.radioStatus(true) : t.s('radioPlay');
       const tile = $('[data-open-radio]');
-      tile.dataset.hints = JSON.stringify([t.hintOk(on ? t.s('radioStop') : t.s('radioPlay')), t.s('hintRadioMore')]);
+      tile.dataset.hints = JSON.stringify([t.hintOk(on ? t.s('radioStop') : t.s('radioPlay')), t.hintRadioMore(st.reciter)]);
       const play = $('[data-radio-toggle]');
       play.dataset.hints = JSON.stringify([t.hintOk(on ? t.s('radioStop') : t.s('radioPlay')), t.s('hintClose')]);
       const focused = document.activeElement;
@@ -267,6 +267,7 @@ const roundNav = { 'data-nav-down': '.radio' };
     audio.addEventListener('playing', status);
     audio.addEventListener('pause', status);
     const showStation = () => {
+      $('[data-audio-title]').textContent = t.audioTitle(st.reciter);
       $('[data-station-name]').textContent = t.station(st);
       $('[data-screen-off-note]').innerHTML = `${t.station(st)}<br>${t.screenOffNote()}`;
       $('[data-radio-name]').textContent = t.station(st);
@@ -454,7 +455,7 @@ const roundNav = { 'data-nav-down': '.radio' };
   .cells :global(.tag) { font-size: var(--font-size-caption); }
   .cells :global(.name) { font-size: var(--font-size-body); line-height: 1.2; }
   .cells :global(.time) { font-size: 38px; line-height: 1.2; white-space: nowrap; }
-  .cells :global(.cell[data-state='now']) { background: var(--color-current-fill); color: var(--color-current-text); box-shadow: none; }
+  .cells :global(.cell[data-state='now']) { background: var(--color-current-fill); color: var(--color-current-text); box-shadow: inset 0 0 0 2px currentColor; }
   .cells :global(.cell[data-state='next']) { color: var(--color-gold-400); box-shadow: inset 0 0 0 var(--border-next-prayer-width) var(--border-next-prayer-color); }
   .cells :global(.cell[data-state='past']) { background: var(--sky-past); color: var(--color-mist-400); }
   .cells :global(.cell:is([data-state='now'], [data-state='next']) :is(.name, .time)) { font-weight: 600; }

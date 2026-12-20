@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds Afnon, installs it over the running copy and brings it straight back as the home screen. Also sets
-# what Afnon needs from the system: HOME, the remote buttons service, the screensaver, TCL's auto-start
+# Builds Sakinah TV, installs it over the running copy and brings it straight back as the home screen. Also sets
+# what it needs from the system: HOME, the remote buttons service, the screensaver, TCL's auto-start
 # grants, two permissions the radio uses and location for the Wi-Fi name.
 set -e
 . "$(dirname "$0")/env.sh"
@@ -28,4 +28,8 @@ while IFS= read -r line; do
 done < "$ROOT/tools/setup-steps.txt"
 step || exit 1
 adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null
-echo "Afnon installed and on screen."
+# The original Afnon (or a trial build) left on would call every prayer a second time.
+other=$(adb shell pm list packages -e tv.afnon.home </dev/null | tr -d '\r' | sed 's/^package://' | grep -v '^$' || true)
+[ -z "$other" ] || printf '\n%s is also on this TV, so each prayer would be called twice. To turn it off:\n  bash tools/disable.sh %s\n\n' \
+  "$(echo $other)" "$(echo $other)" >&2
+echo "Sakinah TV installed and on screen."
