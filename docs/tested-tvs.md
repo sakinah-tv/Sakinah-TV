@@ -1,14 +1,15 @@
 # Tested TVs
 
 Which TVs this app has run on, and what is known to work on each. Only what was checked is listed; a dash
-means the source doesn't say. Sakinah TV itself has run on the TCL Smart TV Pro; the other rows were tested with Afnon, whose code for those
+means the source doesn't say. Sakinah TV itself has run on the TCL Smart TV Pro, and its
+phone app and the Downloader code have each been used to install it on a real TV; the other rows were tested with Afnon, whose code for those
 brands it shares. Ran it on another TV? Tell us in an issue (see
 [CONTRIBUTING.md](../CONTRIBUTING.md#2-add-your-tv)), even if everything worked.
 
 | Brand | Model | Android | Chip / firmware | Status | Source |
 |---|---|---|---|---|---|
 | TCL | 55P7K | Google TV, Android 12 | TCL Google TV firmware | Main target: everything is built and checked here | [README](../README.md#tcl-notes) |
-| TCL | Smart TV Pro (`G08_4K_GB`) | Google TV, Android 12 | MediaTek, 2.4 GB RAM | Sakinah TV 1.0: every screen, the adhan, reminders, radio, Quran and the remote. Not the phone app | [CHANGELOG 1.0](../CHANGELOG.md#10---2026-12-20) |
+| TCL | Smart TV Pro (`G08_4K_GB`) | Google TV, Android 12 | MediaTek, 2.4 GB RAM | Sakinah TV 1.0: every screen, the adhan, reminders, radio, Quran and the remote | [CHANGELOG 1.0](../CHANGELOG.md#10---2026-12-20) |
 | TCL | C06_2K_GB | Android TV 11 | TCL firmware (`com.tcl.settings`) | Audio Only screen-off checked; nothing else recorded | [CHANGELOG 0.2](../CHANGELOG.md#02---2026-10-21) |
 | Super General | - | Android 9 | CVTE board | Tested on one set | [README](../README.md#other-brands-cvte) |
 | Xiaomi | Mi TV MiTV-MOOQ0 | Android TV 10 | MediaTek, 1.8 GB RAM | Tested, some parts not yet checked | [README](../README.md#other-brands-xiaomi), [#37](https://github.com/egyjs/afnon-android-tv-launcher/pull/37), [#39](https://github.com/egyjs/afnon-android-tv-launcher/pull/39) |

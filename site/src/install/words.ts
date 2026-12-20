@@ -1,8 +1,8 @@
 // What the install page says, in both languages.
 import brand from '../data/brand.json';
 
-/** The short code for the TV's Downloader app (aftv.news), made once the first release is out; empty hides it. */
-export const CODE = '';
+/** The short code for the TV's Downloader app (aftv.news/1952786). It leads to LINKS.tv; empty shows that address instead. */
+export const CODE = '1952786';
 
 const repo = `https://github.com/${brand.REPO}`;
 export const LINKS = {

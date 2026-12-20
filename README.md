@@ -62,8 +62,8 @@ In Brazil, Indonesia, Singapore and Thailand, Android may refuse apps from devel
 
 ### On the TV itself
 
-1. Install **Downloader** (by AFTVnews) from the TV's app store, and type this address in it:
-   `github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv.apk`.
+1. Install **Downloader** (by AFTVnews) from the TV's app store, and type the code **1952786** in it. It leads to
+   `github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv.apk`, which you can type instead.
    Or copy the APK to a USB drive and open it with the TV's file manager.
 2. Choose **Install**. If Android asks, allow that app to install others. You can turn this off again afterwards.
 3. Open **Sakinah TV**. It offers three things, and you can skip any of them:
@@ -279,7 +279,7 @@ tools/setup-steps.txt what the app needs after installing: one list for install.
 
 ### التثبيت من التلفاز نفسه
 
-1. ثبّت **Downloader** من متجر التلفاز واكتب فيه عنوان الملف المذكور أعلاه، أو انقل الملف على ذاكرة USB وافتحه بمدير
+1. ثبّت **Downloader** من متجر التلفاز واكتب فيه الرمز **1952786**، أو انقل الملف على ذاكرة USB وافتحه بمدير
    الملفات، ثم اختر «تثبيت».
 2. افتح سكينة تي في واختر مدينتك. وإلى أن تختارها تظهر مواقيت القاهرة ولا يصدر أي صوت.
 3. اختره للشاشة الرئيسية، ثم فعّل «تنبيهات سكينة تي في وأزرار التحكّم» من تسهيل الاستخدام ليأتيك الأذان والتنبيهات.

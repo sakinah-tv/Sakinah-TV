@@ -196,7 +196,7 @@ const qr = modules.flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h
   ol { list-style: none; counter-reset: n; display: grid; gap: 16px; margin: 24px 0 28px; }
   li { counter-increment: n; position: relative; padding-inline-start: 46px; }
   li::before { content: counter(n); position: absolute; inset-inline-start: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--color-lapis-700); color: var(--color-gold-200); font-weight: 600; font-size: 15px; }
-  .code { display: block; margin-top: 8px; font: 400 44px/1.2 Marcellus, serif; letter-spacing: 0.08em; color: var(--color-gold-200); }
+  .code { display: block; width: fit-content; margin-top: 8px; font-weight: 600; font-size: 40px; line-height: 1.2; letter-spacing: 0.08em; color: var(--color-gold-200); }
   .address { display: block; margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: var(--color-lapis-700); color: var(--color-gold-200); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; text-align: left; }
   .scan { display: flex; align-items: center; gap: 18px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--color-line-soft); color: var(--color-mist-400); }
   .scan svg { width: 112px; flex: none; }

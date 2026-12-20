@@ -72,8 +72,9 @@ to uninstall and lose their settings.
   to `main`; run it by hand once after turning Pages on. Publish the release first, or the page's buttons lead nowhere.
 - **Check the short address.** `sakinah-tv.github.io` (`Brand.SITE`, the QR code under Settings → Support) is a repo of its own
   that forwards to the page at `/Sakinah-TV/`. Open it on a phone, and scan the code from a TV.
-- **Make the Downloader code** at [aftv.news](https://www.aftv.news) for the address of `sakinah-tv.apk` above, then put it in
-  `CODE` in `site/src/install/words.ts`. The code keeps working for later releases, because the address always gives the latest.
+- **The Downloader code** is [1952786](https://aftv.news/1952786), made at [aftv.news](https://www.aftv.news) for the address of
+  `sakinah-tv.apk` above. It is in `CODE` in `site/src/install/words.ts` and in both halves of the README. It keeps working for
+  later releases, because the address always gives the latest.
 - **Fill in `Brand.COFFEE`** when there is a page for it. Empty hides the cup on Home and its row in Settings.
 
 ## Android's developer verification
