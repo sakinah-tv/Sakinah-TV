@@ -1,7 +1,7 @@
 // Every page of the web preview (Afnon's; not published, see docs/from-afnon.md): one per TV screen or mode, in Arabic (default, at the root) and English (/en/).
 import type { Lang } from './text';
 
-export const REPO = 'https://github.com/engao2011-coder/Sakinah-TV';
+export const REPO = 'https://github.com/sakinah-tv/Sakinah-TV';
 export const APK = `${REPO}/releases/latest/download/sakinah-tv.apk`;
 
 type L = Record<Lang, string>;

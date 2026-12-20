@@ -6,7 +6,7 @@ offline prayer times, Qibla, the adhan at prayer time, reminders, adhkar, and Fr
 It is the maintainer's own app, built on Afnon (github.com/egyjs/afnon-android-tv-launcher, MIT), whose fixes must stay
 mergeable: `docs/from-afnon.md` says what is kept the same and how to merge. App ID `tv.sakinah.home`, phone app
 `tv.sakinah.phone`; Java packages stay `tv.afnon.home` and `tv.afnon.installer`, so write components in full
-(`tv.sakinah.home/tv.afnon.home.MainActivity`). Repo: github.com/engao2011-coder/Sakinah-TV. Its name, repo and
+(`tv.sakinah.home/tv.afnon.home.MainActivity`). Repo: github.com/sakinah-tv/Sakinah-TV. Its name, repo and
 links are in `Brand.java`.
 
 Read `README.md` (features, install, TCL notes) and `CONTRIBUTING.md` (the rules below in full) before larger work.

@@ -6,7 +6,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://engao2011-coder.github.io',
+  site: 'https://sakinah-tv.github.io',
   base: '/Sakinah-TV',
   trailingSlash: 'always',
   integrations: [sitemap({ i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } } })],

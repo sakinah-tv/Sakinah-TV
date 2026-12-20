@@ -6,12 +6,12 @@ final class Brand {
 
     static final String NAME = "Sakinah TV", NAME_AR = "سكينة تي في";
     /** Where releases are published: the updates and the phone app look here. */
-    static final String REPO = "engao2011-coder/Sakinah-TV";
+    static final String REPO = "sakinah-tv/Sakinah-TV";
     /**
-     * The page to share: what it is, and how to install it. Empty hides the row in Settings, until the page is published
-     * (the site's address is in site/astro.config.mjs; check that it opens on a phone before filling this in).
+     * The page to share: what it is, and how to install it. Empty hides the row in Settings. This short address is its own
+     * repo (sakinah-tv.github.io) that forwards to the page, site/, at /Sakinah-TV/.
      */
-    static final String SITE = "";
+    static final String SITE = "https://sakinah-tv.github.io";
     /** The Buy Me a Coffee page. Empty hides the cup on Home and its row in Settings. */
     static final String COFFEE = "";
     /** The project it grew from (MIT), credited in Settings. */

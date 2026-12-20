@@ -1,6 +1,6 @@
 # Releasing Sakinah TV
 
-How to version, build and publish a release on GitHub (`engao2011-coder/Sakinah-TV`). Run everything from
+How to version, build and publish a release on GitHub (`sakinah-tv/Sakinah-TV`). Run everything from
 the repo root, with `TV` set to the test TV's address.
 
 TVs and phones find a release by these exact names, so a release without them breaks installing and updating:
@@ -58,7 +58,7 @@ to uninstall and lose their settings.
    a restart. `adb logcat -b crash -d` shows nothing new, above all nothing `IN SYSTEM PROCESS`.
 7. **Commit and push** `main`, then publish:
    ```bash
-   gh release create vX.Y sakinah-tv.apk sakinah-tv-phone.apk --repo engao2011-coder/Sakinah-TV \
+   gh release create vX.Y sakinah-tv.apk sakinah-tv-phone.apk --repo sakinah-tv/Sakinah-TV \
      --target main --title "Sakinah TV X.Y · سكينة تي في" --notes-file notes.md
    ```
    `notes.md`: the CHANGELOG section with a line in Arabic, how to install (a link to the page), the two SHA-256 sums, and the
@@ -69,14 +69,12 @@ to uninstall and lose their settings.
 ## The first release only
 
 - **Turn on the page.** GitHub → Settings → Pages → Source: GitHub Actions. The Site workflow publishes `site/` on each push
-  to `main`. Publish the release first, or the page's buttons lead nowhere.
-- **Fill in `Brand.SITE`** with the page's address once it opens on a phone. Settings → Support then shows "Share" with its QR
-  code. This goes out with the next release.
+  to `main`; run it by hand once after turning Pages on. Publish the release first, or the page's buttons lead nowhere.
+- **Check the short address.** `sakinah-tv.github.io` (`Brand.SITE`, the QR code under Settings → Support) is a repo of its own
+  that forwards to the page at `/Sakinah-TV/`. Open it on a phone, and scan the code from a TV.
 - **Make the Downloader code** at [aftv.news](https://www.aftv.news) for the address of `sakinah-tv.apk` above, then put it in
   `CODE` in `site/src/install/words.ts`. The code keeps working for later releases, because the address always gives the latest.
 - **Fill in `Brand.COFFEE`** when there is a page for it. Empty hides the cup on Home and its row in Settings.
-- **Turn on Issues** on GitHub: a fork starts with them off, and the README and the templates point there. The same for private
-  vulnerability reporting, under Settings → Security.
 
 ## Android's developer verification
 

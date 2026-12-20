@@ -1,11 +1,11 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security vulnerability · ثغرة أمنية
-    url: https://github.com/engao2011-coder/Sakinah-TV/security/advisories/new
+    url: https://github.com/sakinah-tv/Sakinah-TV/security/advisories/new
     about: Report privately, not in a public issue.
   - name: Questions and ideas · أسئلة وأفكار
-    url: https://github.com/engao2011-coder/Sakinah-TV/discussions
+    url: https://github.com/sakinah-tv/Sakinah-TV/discussions
     about: Ask how something works or float an idea before it becomes an issue.
   - name: What it is and how to install it · ما هو وكيف تثبّته
-    url: https://engao2011-coder.github.io/Sakinah-TV/
+    url: https://sakinah-tv.github.io/Sakinah-TV/
     about: The page to share, in Arabic and English.
