@@ -71,6 +71,6 @@ final class PrayerNotice extends LinearLayout {
         long rounded = (left + 59) / 60;
         if (minutes == rounded) return;
         minutes = rounded;
-        title.setText(t.apTitle(prayer, minutes, Screen.duration(left, false)));
+        title.setText(t.apTitle(prayer, left));
     }
 }

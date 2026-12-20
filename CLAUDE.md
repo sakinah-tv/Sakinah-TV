@@ -65,6 +65,8 @@ a button sends and who handled it.
   Until `Prefs.cityConfirmed`, nothing sounds. `Text` says what will be heard from the same values: keep them together.
 - `Adhkar` reads `assets/adhkar.txt` (`@ both|am|pm times|source ar|source en`, the Arabic, the English). Morning is Fajr to
   Dhuhr, evening Asr to Isha; the place is kept per day. Every text needs a checked source.
+- `LiveMp3` feeds Cairo's stream to MediaPlayer: MediaTek's MP3 reader scans a variable-bitrate file to its end, which a live one
+  hasn't got. Any other live MP3 of variable bitrate needs it too (`Station.variable`).
 - `Surahs`: a surah is a `Radio.Station` (id `surah`), so the card, screensaver and screen-off view need nothing special;
   `Radio` keeps the place and goes on to the next.
 - `PrayerDay`, `Prefs` (cities and methods), `Reminders`, `Adhans`, `Radio`/`RadioBars`, `Apps` (launching and order),
@@ -105,6 +107,8 @@ service. So filtering is off on TCL:
   `CustomKeyList` crashes it (this happened once). So: write the list first, keys a second later, never drop codes
   from the list (empty them). Every intent must name its package (TCL checks it is installed and otherwise runs
   `appnotinstall`, which must be a broadcast). Removing: delete keys before the list (`restore.sh` does), then reboot.
+- An app the buttons still open must not be turned off (`pm disable-user`): hand the buttons over first, as the phone app's
+  `Tv.turnOff` does.
 - After any change here: `logcat -b crash -d | grep "SYSTEM PROCESS"` must stay empty, and hold-volume must work.
 
 ## Phone installer (`installer/`)

@@ -54,6 +54,11 @@ final class Radio {
             this.surah = surah;
         }
 
+        /** A live MP3 whose bitrate changes all the time, which some TVs never start by themselves ({@link LiveMp3}). */
+        boolean variable() {
+            return id.equals("cairo");
+        }
+
         static Station reciter(String id, String ar, String en) {
             return new Station(id, ar, en, "تلاوة على مدار الساعة", "Recitation, around the clock",
                 "https://backup.qurango.net/radio/" + id, true);
@@ -194,6 +199,8 @@ final class Radio {
     private static final List<Listener> listeners = new ArrayList<>();
     private static Context app;
     private static MediaPlayer player;
+    /** What the player reads, when it can't read the station's address itself. */
+    private static LiveMp3 live;
     private static Visualizer visualizer;
     private static AudioFocusRequest focus;
     private static WifiManager.WifiLock wifiLock;
@@ -211,6 +218,9 @@ final class Radio {
     static volatile boolean measured;
 
     private static final Runnable reconnect = Radio::connect;
+    /** A station that neither starts nor fails would stay on "connecting" for good. */
+    private static final long START_LIMIT_MS = 30_000;
+    private static final Runnable tooLong = Radio::retry;
 
     // Give the next in-app screen time to resume. Remote shortcuts also leave the launcher,
     // even on TVs where the accessibility service is off and the next app never requests audio.
@@ -294,6 +304,8 @@ final class Radio {
         mp.setWakeMode(app, PowerManager.PARTIAL_WAKE_LOCK);
         mp.setOnPreparedListener(p -> {
             if (p != player) return;
+            handler.removeCallbacks(tooLong);
+            if (live != null) live.ready();
             failures = 0;
             volume(p);
             from = station(app).surah > 0 ? Surahs.place(app) : 0;
@@ -310,8 +322,11 @@ final class Radio {
         });
         mp.setOnCompletionListener(p -> { if (p == player) ended(p); });
         try {
-            mp.setDataSource(station(app).url);
+            Station s = station(app);
+            if (s.variable()) mp.setDataSource(live = new LiveMp3(s.url));
+            else mp.setDataSource(s.url);
             mp.prepareAsync();
+            handler.postDelayed(tooLong, START_LIMIT_MS);
         } catch (Exception e) {
             retry();
         }
@@ -359,6 +374,9 @@ final class Radio {
 
     private static void release() {
         handler.removeCallbacks(reconnect);
+        handler.removeCallbacks(tooLong);
+        if (live != null) live.close();
+        live = null;
         keepPlace();
         stopVisualizer();
         if (player != null) {

@@ -29,6 +29,7 @@ Sakinah TV · سكينة تي في: the first version under its own name, built 
 ### Changed
 - A new look throughout: turquoise in place of gold, glass panes, and one background for every screen, the phone app's too.
 - Home is a grid of cards. The verse is in the arch on Today's prayers.
+- The time left to a prayer no longer ticks: hours and minutes, then "27 min" in the last hour, the same on every screen.
 - Apps are in order of use, on Home and in All apps. Opens are counted on the TV and fade by half every 14 days. Favourites
   chosen in the phone app are only the starting order.
 - Settings are in nine sections, with what will be heard written at the top of Adhan & sound.
@@ -39,6 +40,9 @@ Sakinah TV · سكينة تي في: the first version under its own name, built 
 - Changing the country in Settings saved a city at once and reset the calculation method and the Asr school. Nothing changes
   now until the last step, and a method you chose yourself is kept.
 - A spoken reminder talked over the radio at full volume; the radio is now lowered for it.
+- Cairo's radio, the default station, stayed on "connecting" on TVs with MediaTek's MP3 reader, such as TCL's: it looks for
+  the end of a live stream of variable bitrate. A station that has not started in 30 seconds is now tried again.
+- A new TCL got its remote's buttons only after a restart: the service started before it was allowed to write them.
 - The Home button left an open panel over Home.
 - Home and All apps could keep an old list after an app was installed or swapped.
 - Sunrise had a bell that could be turned on but never called.

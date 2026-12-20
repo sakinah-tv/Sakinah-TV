@@ -267,7 +267,6 @@ abstract class Screen extends Activity {
             info.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         archCount.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
-        archCount.setGravity(Gravity.LEFT);
         ((LinearLayout.LayoutParams) archSub.getLayoutParams()).topMargin = Ui.ipx(8);
         ((LinearLayout.LayoutParams) archSub2.getLayoutParams()).topMargin = Ui.ipx(2);
         lineHeight(archName, 1.15f);
@@ -277,65 +276,38 @@ abstract class Screen extends Activity {
     }
 
     private static final float TOP = Tokens.SPACE_SAFE_BLOCK;
-    /** The arch's info column, and the countdown's text before its last two digits when its start was set. */
+    /** The arch's info column. */
     private static final float ARCH_INFO_W = 520;
     private float countW = ARCH_INFO_W, countMax;
-    private String countHead;
 
-    /**
-     * The view for {@link #renderCountdown}, at most max in size, in a column w wide, which it must fill with left gravity: the countdown
-     * runs from a start renderCountdown sets, so it never re-centres each second.
-     */
+    /** The view for {@link #renderCountdown}, at most max in size, centred in a column w wide, which it must fill. */
     TextView countdown(float w, float max) {
         countW = w;
         countMax = max;
-        countHead = null;
         TextView v = text(numbers, max, Tokens.PLASTER_100);
-        v.setTextDirection(View.TEXT_DIRECTION_LTR);
-        v.setFontFeatureSettings("tnum");
-        v.setGravity(Gravity.LEFT);
+        v.setGravity(Gravity.CENTER_HORIZONTAL);
         v.setSingleLine(true);
         return v;
     }
 
     /**
-     * The arch countdown to day's next prayer: mm:ss under an hour at 150px, h:mm:ss above at 120px, and the
-     * arch outline turns gold-200 inside the last {@link Tokens#APPROACH_MIN} minutes.
+     * The arch countdown to day's next prayer, without seconds: a number that ticks made the room restless. The arch
+     * outline turns gold-200 inside the last {@link Tokens#APPROACH_MIN} minutes.
      *
      * @return seconds left
      */
     long renderCountdown(PrayerDay day, Date now, boolean archFocused) {
         long left = secondsUntil(day.nextTime, now);
-        long h = left / 3600;
-        String count = t.d(duration(left, true));
-        archCount.setText(count);
-        float countSize = Ui.px(Math.min(countMax, h > 0 ? Tokens.FONT_SIZE_DISPLAY_XL_HOURS : Tokens.FONT_SIZE_DISPLAY_XL));
-        // Marcellus digits are proportional: wide counts (10:00:00) can overflow the column, so it shrinks until it
-        // fits. It measures the count with every digit a 0, the widest, so the size changes only with the count's
-        // shape (h:mm:ss to hh:mm:ss), never from one second to the next.
-        String widest = count.replaceAll("[0-9]", "0").replaceAll("[٠-٩]", "٠");
-        float maxW = Ui.px(countW);
-        android.graphics.Paint measure = new android.graphics.Paint(archCount.getPaint());
-        measure.setTextSize(countSize);
-        float minSize = Ui.px(80);
-        while (measure.measureText(widest) > maxW && countSize > minSize) {
-            countSize -= Ui.px(5);
-            measure.setTextSize(countSize);
-        }
-        if (archCount.getTextSize() != countSize) {
-            archCount.setTextSize(TypedValue.COMPLEX_UNIT_PX, countSize);
+        String count = t.left(left);
+        if (!count.contentEquals(archCount.getText())) {
+            archCount.setText(count);
+            // Words take more room than digits: smaller until the line fits.
+            float size = Ui.px(countMax), least = Ui.px(60);
+            android.graphics.Paint measure = new android.graphics.Paint(archCount.getPaint());
+            measure.setTextSize(size);
+            while (measure.measureText(count) > Ui.px(countW) && size > least) measure.setTextSize(size -= Ui.px(4));
+            archCount.setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
             lineHeight(archCount, 1f);
-            countHead = null;
-        }
-        // Marcellus has no tabular digits (its 0 is nearly three 1s wide), so a centred countdown would sway every
-        // second. It starts where the text is centred with average-width seconds, set again only when something
-        // before the seconds changes: a digit that isn't changing never moves. Amiri's equal digits centre exactly.
-        String head = count.substring(0, count.length() - 2);
-        if (!head.equals(countHead)) {
-            countHead = head;
-            android.graphics.Paint p = archCount.getPaint();
-            float w = p.measureText(head) + p.measureText(t.d("0123456789")) / 5;
-            archCount.setPadding(Math.max(0, Math.round((Ui.px(countW) - w) / 2)), 0, 0, 0);
         }
         boolean approaching = left <= Tokens.APPROACH_MIN * 60L;
         arch.setState(approaching ? Arch.APPROACHING : (archFocused ? Arch.FOCUSED : Arch.REST));
@@ -356,11 +328,10 @@ abstract class Screen extends Activity {
         return Math.max(0, (when.getTime() - now.getTime() + 999) / 1000);
     }
 
-    /** mm:ss under an hour; above it h:mm:ss, or h:mm without seconds. Western digits; pass through t.d(). */
-    static String duration(long seconds, boolean withSeconds) {
+    /** A place in a recitation: mm:ss, or h:mm:ss from an hour up. Western digits; pass through t.d(). */
+    static String duration(long seconds) {
         long h = seconds / 3600, m = (seconds % 3600) / 60, s = seconds % 60;
-        if (h == 0) return String.format(Locale.US, "%02d:%02d", m, s);
-        return withSeconds ? String.format(Locale.US, "%d:%02d:%02d", h, m, s) : String.format(Locale.US, "%d:%02d", h, m);
+        return h == 0 ? String.format(Locale.US, "%02d:%02d", m, s) : String.format(Locale.US, "%d:%02d:%02d", h, m, s);
     }
 
     /** "21 October 2026" in the screen's language and digits; the weekday goes with the Hijri date. */
@@ -1107,7 +1078,7 @@ abstract class Screen extends Activity {
     /** What the play button says: a surah left halfway goes on from there. */
     String playWords(Radio.Station s) {
         int at = s.surah > 0 ? Surahs.place(this) : 0;
-        return at == 0 ? t.radioPlay() : t.radioContinue(duration(at / 1000, true));
+        return at == 0 ? t.radioPlay() : t.radioContinue(duration(at / 1000));
     }
 
     /** Home opens one group directly. Settings adds a group picker above it. */

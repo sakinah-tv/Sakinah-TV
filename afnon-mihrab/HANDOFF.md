@@ -11,7 +11,7 @@ left) is the default, English the mirror image. All sizes are px at 1080p, start
 ## The idea
 One room. Its ceiling is an Andalusian dome of eight-pointed stars, the same on every screen. Its window looks out on the
 Muslim world: the sky is the hour's, the place is the day's. Everything else is glass, so the room shows through it. Nothing
-moves by itself except the countdown.
+moves by itself, and no number ticks: the time left is in hours and minutes, then in minutes.
 
 ## Colour and type
 - The names of the tokens are Afnon's, kept for merging: `gold-400` is turquoise (#8FE3D6), the accent; `gold-200` its light

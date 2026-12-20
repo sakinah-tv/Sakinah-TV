@@ -243,23 +243,23 @@ final class Text {
 
     // Screensaver (design/Screensaver.dc.html)
     /**
-     * "in 27 min". Arabic counts take their proper forms: دقيقة واحدة، دقيقتين، ٣–١٠ دقائق، ١١+ دقيقة. An hour
-     * or more reads as h:mm, as on Prayer day.
+     * The time left to a prayer, never in seconds: "10:36" from an hour up, then "27 min". It counts as the clock does, so a
+     * minute that has begun is still whole. After "بعد", Arabic counts take their proper forms: دقيقة واحدة، دقيقتين،
+     * ٣–١٠ دقائق، ١١+ دقيقة.
      */
-    String inMinutes(long minutes, String hoursAndMinutes) {
-        if (minutes >= 60) return in(hoursAndMinutes);
-        if (!ar) return d("in " + minutes + " min");
-        if (minutes <= 1) return "بعد دقيقة واحدة";
-        if (minutes == 2) return "بعد دقيقتين";
-        return d("بعد " + minutes + (minutes <= 10 ? " دقائق" : " دقيقة"));
+    String left(long seconds) {
+        long m = Math.max(1, (seconds + 59) / 60);
+        if (m >= 60) return d(String.format(java.util.Locale.US, "%d:%02d", m / 60, m % 60));
+        if (!ar) return d(m + " min");
+        return m == 1 ? "دقيقة واحدة" : m == 2 ? "دقيقتين" : d(m + (m <= 10 ? " دقائق" : " دقيقة"));
     }
 
     // Reminder and call to prayer (design/Home.dc.html approach/now, design/ApproachVideo.dc.html)
     String apLabel() { return ar ? "اقتربت الصلاة" : "PRAYER APPROACHING"; }
     /** "Asr in 13 minutes". */
-    String apTitle(String prayer, long minutes, String hoursAndMinutes) {
-        if (!ar && minutes < 60) return d(prayer + " in " + minutes + (minutes == 1 ? " minute" : " minutes"));
-        return prayer + " " + inMinutes(minutes, hoursAndMinutes);
+    String apTitle(String prayer, long seconds) {
+        String left = left(seconds);
+        return prayer + " " + in(left.equals(d("1 min")) ? d("1 minute") : left.replace(" min", " minutes"));
     }
     String apOk() { return ar ? "حسنًا" : "Got it"; }
     String nowLabel() { return ar ? "حان الآن وقت صلاة" : "IT'S TIME FOR"; }
@@ -436,7 +436,7 @@ final class Text {
         String extra = m == Method.MOROCCO_HABOUS
             ? ar ? " · الظهر +5 دقائق · أفق كل مدينة" : " · Dhuhr +5 min · each city's horizon"
             : plus == 0 ? ""
-            : ar ? " · +" + plus + " دقائق للظهر والعصر والمغرب" : " · Dhuhr, Asr and Maghrib +" + plus + " min";
+            : ar ? " · +" + plus + (plus == 1 ? " دقيقة" : " دقائق") + " للظهر والعصر والمغرب" : " · Dhuhr, Asr and Maghrib +" + plus + " min";
         return d(fajr + " · " + isha + extra);
     }
 

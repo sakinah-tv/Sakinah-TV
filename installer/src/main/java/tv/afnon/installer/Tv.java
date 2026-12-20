@@ -55,9 +55,19 @@ final class Tv {
         return on;
     }
 
-    /** Off, not uninstalled: the TV's own app settings turn it back on, with what was set in it. */
-    void turnOff(List<String> packages) throws IOException, InterruptedException {
-        for (String p : packages) adb.shell("pm disable-user --user 0 " + p);
+    /**
+     * Off, not uninstalled: the TV's own app settings turn it back on, with what was set in it. Only once Sakinah TV has
+     * taken over the remote's buttons, a second or two after its service starts: on a TCL, a button that still opens
+     * an app that is off restarts the TV's whole interface. False when one had to stay on.
+     */
+    boolean turnOff(List<String> packages) throws IOException, InterruptedException {
+        boolean all = true;
+        for (String p : packages) {
+            String held = "settings list global | grep '^CustomKey_' | grep -q 'package=" + p + ";'";
+            all &= adb.shell("for i in 1 2 3 4 5 6 7 8 9 10; do " + held + " || break; sleep 1; done; "
+                    + "if " + held + "; then false; else pm disable-user --user 0 " + p + "; fi").ok();
+        }
+        return all;
     }
 
     /** A query on Afnon's setup provider (its JSON), or null when this Afnon has none (0.5 and older). */

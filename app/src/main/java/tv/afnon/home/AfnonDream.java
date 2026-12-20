@@ -201,7 +201,7 @@ public class AfnonDream extends DreamService {
         long secs = Screen.secondsUntil(day.nextTime, now);
         String[] names = t.prayerNames();
         if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
-        next.setText(names[day.nextIndex] + " " + t.inMinutes((secs + 59) / 60, Screen.duration(secs, false)));
+        next.setText(names[day.nextIndex] + " " + t.in(t.left(secs)));
         renderRadio(now.getTime());
     }
 

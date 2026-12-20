@@ -530,6 +530,8 @@ public final class MainActivity extends Activity {
     private String tvName = "";
     /** Setup steps that did not take, for the last screen. */
     private final List<String> unfinished = new ArrayList<>();
+    /** The original Afnon's packages, to be turned off once this one is set up; null when there is nothing to do. */
+    private List<String> turnOff;
 
     private void install() {
         stopFinders();
@@ -556,6 +558,7 @@ public final class MainActivity extends Activity {
                 }
                 version = tag == null ? "" : tag.replaceFirst("^v", "");
                 steps = Setup.steps(tag);
+                turnOff = null;
                 List<String> afnons = tv.afnons();
                 if (afnons.isEmpty()) put(g, a);
                 else post(g, () -> askAfnon(g, a, afnons));
@@ -565,14 +568,17 @@ public final class MainActivity extends Activity {
         });
     }
 
-    /** Two apps calling the same prayer: the original is turned off first, if the user agrees. */
+    /**
+     * Two apps calling the same prayer: the original is turned off, if the user agrees, but last, when this one is
+     * set up ({@link #runSteps}). Until then the TV keeps its adhan and its remote's buttons, whatever goes wrong.
+     */
     private void askAfnon(int g, Adb a, List<String> afnons) {
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.afnon_title)
                 .setMessage(getString(R.string.afnon_body, tvName))
                 .setPositiveButton(R.string.afnon_off, (d, w) -> work.execute(() -> {
                     try {
-                        tv.turnOff(afnons);
+                        turnOff = afnons;
                         put(g, a);
                     } catch (Exception e) {
                         fail(g, getString(R.string.error_install, message(e)));
@@ -691,6 +697,10 @@ public final class MainActivity extends Activity {
             });
         }
         installedOk = allRequired;
+        if (allRequired && turnOff != null) {
+            if (!tv.turnOff(turnOff)) unfinished.add(getString(R.string.afnon_title));
+            turnOff = null;
+        }
         if (!allRequired) {
             // A required step is red: stay on the list until the user retries it or goes on anyway.
             post(g, () -> {

@@ -96,7 +96,6 @@ public class AllAppsActivity extends Screen {
         Icon mihrab = new Icon(this, Icon.MIHRAB, 2f);
         chipLabel = text(ui400, 26, Tokens.GOLD_400);
         chipTime = text(display, 32, Tokens.PLASTER_100);
-        chipTime.setTextDirection(View.TEXT_DIRECTION_LTR);
         chipTime.setIncludeFontPadding(false);
         cr.addView(mihrab, new LinearLayout.LayoutParams(Ui.ipx(26), Ui.ipx(26)));
         LinearLayout.LayoutParams lp1 = new LinearLayout.LayoutParams(-2, -2);
@@ -190,7 +189,7 @@ public class AllAppsActivity extends Screen {
             if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
             chipLabel.setText(t.chip(names[day.nextIndex]));
         }
-        chipTime.setText(t.d(duration(secondsUntil(day.nextTime, now), false)));
+        chipTime.setText(t.left(secondsUntil(day.nextTime, now)));
     }
 
     // ---------------------------------------------------------------- focus and paging
