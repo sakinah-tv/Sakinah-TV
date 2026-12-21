@@ -9,11 +9,9 @@ com.google.android.tungsten.setupwraith	187	4	launcher	its RecoveryActivity othe
 com.google.android.syncadapters.calendar	178	0	apps	calendar sync
 com.android.printspooler	168	0	apps	printing
 com.google.android.youtube.tvmusic	168	0	apps	YouTube Music
-com.google.android.katniss	149	3	apps	Google Assistant / voice search
 com.android.tv.feedbackconsent	116	0	tracking	feedback consent prompt
 com.google.android.backdrop	114	0	apps	ambient screensaver
 com.android.adservices.api	101	0	tracking	Privacy Sandbox
-com.google.android.marvin.talkback	100	1	apps	TalkBack
 fusion.android.tv.demo	97	0	demo	retail demo
 com.google.android.onetimeinitializer	94	0	tracking	one-time setup leftovers
 com.android.ondevicepersonalization.services	93	0	tracking	ad personalisation
@@ -29,7 +27,6 @@ com.tcl.waterfall.overseas	64	1	ads	TCL web-video portal
 com.mstar.android.tv.disclaimercustomization	62	0	demo	setup-only disclaimer screen
 com.tcl.usercenter	61	0	tracking	TCL account
 com.tcl.partnercustomizer	59	2	ads	TCL promo rows, T-key page
-com.google.android.apps.mediashell	56	5	apps	Chromecast built-in
 com.tcl.guard	55	1	apps	TCL online support
 com.google.android.tvlauncher	54	0	launcher	stock launcher, replaced by launcher/
 com.tcl.tv.tclhome_passive	51	0	ads	pushes TCL content to the home screen at boot
@@ -41,7 +38,6 @@ com.miui.tv.analytics	45	0	tracking	TV usage statistics
 com.tcl.bi	45	0	tracking	TCL BI analytics
 com.android.wallpaperbackup	44	0	background	wallpaper backup
 com.google.android.tts	44	1	apps	text-to-speech
-com.tcl.smartalexa	44	0	apps	Alexa
 com.sony.dtv.sonyselect	43	0	ads	Sony Select app promos
 com.tcl.logkit	43	0	tracking	log capture
 com.xm.webcontent	43	0	ads	Xiaomi web promos
@@ -56,7 +52,6 @@ tv.samba.ssm	40	0	tracking	Samba TV (ACR viewing data)
 com.sony.dtv.smarthelp	39	0	apps	(new)
 com.tcl.dashboard	39	10	ads	home-screen push messages
 com.tcl.channelplus	38	1	ads	TCL Live FAST channels
-com.google.android.tv.assistant	37	2	apps	Assistant LED service
 com.sony.dtv.demosupport	37	0	demo	retail demo mode
 com.sony.dtv.customersupport	36	0	apps	Help tile
 com.xiaomi.statistic	36	0	tracking	statistics upload
@@ -72,11 +67,9 @@ android.autoinstalls.config.sony.bravia	30	0	ads	Play auto-install of partner ap
 com.android.htmlviewer	30	0	background	local HTML viewer
 com.google.android.music	29	0	apps	Play Music
 com.sony.dtv.sonybugreportsys	29	0	tracking	bug report uploader
-com.tcl.assistant	29	1	apps	TCL voice service
 com.xiaomi.mimusic2	29	0	apps	Mi Music
 com.smartdevice.leanbacklauncher.customizer	28	0	launcher	partner config that injects ad rows into home screen
 com.tcl.exhibit	28	0	demo	store demo
-com.android.dynsystem	27	0	background	Dynamic System Updates
 com.mediatek.android.leanbacklauncher.partnercustomizer	27	0	launcher	partner rows on the stock home
 com.sony.dtv.promos	27	0	ads	"Freeplay" tile
 com.tcl.t_solo	27	0	apps	Bluetooth "listen alone"
@@ -102,7 +95,6 @@ com.sonyericsson.idd.agent	22	0	tracking	Sony usage data
 com.tcl.copydatatotv	22	0	ads	phone-to-TV data migration
 tv.anoki.acr.controller	22	0	tracking	Anoki automatic content recognition
 com.android.gallery3d	21	0	apps	Gallery
-com.tcl.UpdatePeripheral	21	0	apps	peripheral firmware helper
 com.tcl.android.webview	21	0	apps	unused, Google WebView is the active provider
 com.tcl.interactive	21	0	ads	TCL TIAS background service
 org.droidtv.candeebug	21	0	tracking	"DAC" analytics uploader
@@ -120,7 +112,6 @@ com.amazon.shoptv.client	18	0	ads	Shop on Fire TV
 com.amazon.storm.lightning.tutorial	18	0	apps	remote tutorial
 com.amazon.wirelessmetrics.service	18	0	tracking	Wi-Fi metrics upload
 com.sony.dtv.demomode	18	0	demo	Shop demo mode
-com.tcl.miracast	18	1	apps	Miracast screen mirroring
 com.tcl.overseasappshow	18	0	background	"recommended apps" showcase
 com.tcl.tvweishi	18	0	background	"TV Guard" cleaner
 com.android.camera2	17	1	apps	no camera on the Player
@@ -131,7 +122,6 @@ com.tcl.gallery	17	0	apps	TCL photo gallery
 com.tcl.gamebar	17	0	apps	game-mode overlay
 com.tcl.hearaid	17	0	apps	hearing test / volume adaptation
 com.xiaomo.tv.milegal	17	0	background	legal notices app
-mediatek.factorymenu.ui	17	1	background	MediaTek factory menu
 android.autoinstalls.config.xiaomi.amelie	16	0	ads	silent preload installer config
 com.amazon.bueller.music	16	0	apps	Amazon Music
 com.amazon.bueller.photos	16	0	apps	Amazon Photos
@@ -172,8 +162,6 @@ com.amazon.tahoe	14	0	apps	Amazon Kids
 com.coocaa.demonow.lightining	14	0	demo	shop demo
 com.smartdevice.dailymanage	14	0	tracking	TV Guard / cleaner
 com.sony.dtv.tvlaunchercustomizer	14	0	launcher	Sony tweaks to the stock home rows
-com.sony.huey.dlna.module	14	0	apps	DLNA renderer
-com.sonyericsson.dlna	14	0	apps	DLNA media server/renderer
 com.tcl.magiconnectfree	14	0	apps	MagicConnect pairing promo
 com.vewd.core.service	14	1	apps	Vewd app-store/HbbTV core service
 com.android.se	13	0	background	secure element service
@@ -181,33 +169,24 @@ com.smartdevice.recordactivation	13	0	tracking	records first activation
 com.sony.dtv.b2b.noderuntime.normal	13	0	demo	Node.js runtime for hotel apps
 com.sony.dtv.b2b.noderuntime.privilege	13	0	demo	
 com.sony.dtv.usercontext	13	0	tracking	user context providers
-com.sony.huey.dlna.renderersettings	13	0	apps	
-com.tcl.MultiScreenInteraction_TV	13	0	apps	MagiConnect
 com.tcl.keyhelp	13	0	apps	remote key help overlay
 tv.pluto.android	13	0	apps	Pluto TV
 android.autoinstalls.config.scbc.device	12	0	ads	Play auto-installs of partner apps
-com.amazon.alexa.externalmediaplayer.fireos	12	0	apps	Alexa music playback
-com.amazon.alexamediaplayer.runtime.ftv	12	0	apps	Alexa media player
 com.amazon.media.recommendations	12	0	ads	sponsored / recommendation rows
 com.amazon.naatyam	12	0	apps	Naatyam
 com.amazon.providers.contentsupport	12	1	ads	content support provider
-com.amazon.tv.alexaalerts	12	0	apps	alarms, timers, reminders
-com.amazon.tv.alexanotifications	12	0	apps	Alexa notifications
 com.amazon.tv.ffsprovisioneeclient	12	0	apps	frustration-free setup
 com.amazon.tv.website_launcher	12	0	launcher	opens websites in Silk
 com.google.android.tvtutorials	12	0	tracking	onboarding tips
 com.hisense.service.message	12	0	tracking	push messages
-com.mediatek.androidbox	12	0	apps	MediaTek WFD Sink test utility
 com.spotify.tv.android	12	0	apps	Spotify
 com.xiaomi.floatingframe	12	0	ads	floating promo overlay
-org.droidtv.amazonalexa	12	0	apps	Alexa
 com.amazon.cloud9	11	0	apps	Silk
 com.amazon.neo.minerva.logcat	11	0	tracking	
 com.amazon.tv.democontent.provider	11	0	ads	retail demo content
 com.android.managedprovisioning	11	0	background	work-profile provisioning only
 com.apps.esticker	11	0	demo	Retail feature sticker overlay
 com.cltv.fast	11	0	tracking	FAST channel app
-com.google.android.leanbacklauncher	11	0	launcher	old launcher, not a HOME candidate on this firmware
 com.haierubic.usmartdevice	11	0	background	Haier smart-device service
 com.homwee.aipont	11	0	tracking	brand portal
 com.smartdevice.epopplayer	11	0	demo	ePop shop demo player
@@ -216,7 +195,6 @@ com.tcl.audioplayer	11	0	apps	stock audio player
 com.tcl.imageplayer	11	0	apps	stock image player
 com.ted.android.tv	11	0	apps	TED
 com.xiaomi.gamecenter.sdk.service.mibox	11	0	apps	Game SDK
-com.xiaomi.mitv.smartshare	11	0	background	Miracast + MiPlay receiver
 org.droidtv.tv.frameworklogger	11	0	tracking	reboot reasons and firmware-install records to the Philips logger
 com.amazon.shoptv.firetv.client	10	0	ads	Amazon Shopping on TV
 com.amazon.tv.fw.metrics	10	0	tracking	
@@ -237,11 +215,8 @@ com.tianci.ad	10	0	background	Coocaa ad SDK (boot/shutdown/screensaver ads)
 com.vestel.vestelreporter	10	0	tracking	Vestel usage reporter
 com.wbd.stream	10	0	apps	Max
 com.xiaomi.mitv.handbook	10	0	apps	user handbook
-com.xiaomi.mitv.updateservice	10	0	background	re-enable to check for firmware updates
-com.xiaomi.wfdsinkhelperservice	10	0	background	Miracast sink
 org.droidtv.nettvapps	10	0	background	NetTvApps manager
 android.autoinstalls.config.homwee	9	0	tracking	partner-app auto-installs
-com.amazon.audiohome	9	0	apps	Alexa Home Theater
 com.amazon.neo.minerva	9	0	tracking	metrics pipeline
 com.apps.eshow	9	0	demo	E-SHOW demonstration
 com.electronic.manual	9	0	apps	e-manual
@@ -252,14 +227,12 @@ com.hisense.hotelmenu	9	0	demo	hotel mode
 com.hisense.logupload	9	0	tracking	log upload
 com.jio.media.stb.ondemand	9	0	apps	JioCinema / JioTV
 com.mitv.dream	9	0	background	Mi screensaver; Google Ambient mode (backdrop) kept
-com.mitv.milinkservice	9	0	apps	Mi cast (MiLink)
 com.mitv.toolhouse	9	0	background	
 com.netflix.tokenmanager	9	0	apps	Netflix token manager, goes with the app
 com.phorus.playfi.softap	9	0	apps	Play-Fi soft access point helper; stayed disabled
 com.tcl.bootadservice	9	0	tracking	full-screen ad before Home
 com.tcl.cyberui	9	0	ads	TCL content service, unused
 com.tcl.tv.plus	9	0	ads	TCL+
-com.tcl.versionUpdateApp	9	0	apps	firmware updater
 com.tcl.videoplayer	9	0	apps	
 com.vewd.core.integration.dia	9	0	apps	Vewd
 com.xgimi.bugreportsender	9	0	tracking	bug report uploader
@@ -268,8 +241,6 @@ com.xiaomi.tvqs	9	0	tracking	quality/performance reporting
 org.droidtv.recommendation	9	0	ads	its backend
 android.autoinstalls.config.SW	8	0	background	Play auto-installs of partner apps
 android.autoinstalls.config.xioami.dangal	8	0	ads	Play auto-install of partner apps (sic, "xioami")
-com.amazon.aca	8	0	apps	Alexa hints/cues providers
-com.amazon.aiondec	8	0	apps	Alexa skill connections
 com.amazon.whisperjoin.middleware.np	8	0	apps	Wi-Fi provisioning for Amazon devices
 com.apps.channels	8	0	ads	"S-Channel" content rows on Home
 com.hisense.demonstrate	8	0	demo	shop demo loop
@@ -278,11 +249,8 @@ com.hisense.platformreport	8	0	tracking	platform data reporter
 com.hisense.tv.weather	8	0	ads	stock weather tile
 com.jamdeo.calendar	8	0	apps	calendar
 com.jamdeo.tv.fte	8	0	demo	first-run wizard (already past)
-com.mediatek.AirplayAPK	8	0	apps	AirPlay
 com.mitv.cloudcontrol	8	0	tracking	Network/boot receivers and DownloadService
 com.miui.analytics	8	0	tracking	Mi analytics
-com.sdt.producttest	8	0	background	Skyworth factory test package
-com.smartdevice.dtv.icast	8	0	apps	Miracast + DLNA
 com.sony.dtv.distancealert	8	0	apps	viewing-distance warning
 com.sony.dtv.sensingcamera.settings	8	0	background	BRAVIA CAM settings provider (second unit)
 com.sony.dtv.touchpad.tutorial	8	0	demo	touchpad remote tutorial
@@ -296,7 +264,6 @@ tv.mopa.ginga	8	1	apps	Ginga, Brazilian DTV
 android.autoinstalls.config.JVC	7	0	tracking	Play auto-installs of partner apps
 android.autoinstalls.config.sei	7	0	ads	auto-installs partner apps
 com.amazon.device.telemetry.emitter	7	0	tracking	telemetry emitter
-com.amazon.spotify.mediabrowserservice	7	0	apps	Spotify for Alexa (the Spotify app is separate)
 com.amazon.tv.localgallery	7	0	apps	Gallery
 com.amazon.tv.mattercohost	7	0	apps	Matter smart-home controller
 com.amazon.wha.mediabrowserservice	7	0	apps	multi-room music group
@@ -308,17 +275,12 @@ com.apps.usbmediaplayer	7	0	background	Redundant USB player
 com.duokan.videodaily	7	0	ads	video daily promos
 com.google.android.youtube.tvkids	7	0	apps	YouTube Kids
 com.hbo.hbonow	7	0	apps	Max
-com.homwee.upgrade	7	4	background	vendor app updater, not firmware
 com.iqiyi.i18n.tv	7	0	apps	iQIYI
-com.mediatek.airplaydaemon	7	0	apps	AirPlay (two packages)
 com.mediatek.support.webview	7	0	background	spare webview
 com.mediatek.tv.freeviewplay	7	0	background	Freeview Play TV Guide
-com.mediatek.wwtv.mediaplayer	7	2	apps	MMP: the TV's USB and DLNA media player
 com.nousguide.android.rbtv	7	0	apps	Red Bull TV
-com.oem.qa	7	0	background	BoxFactoryTest
 com.sony.dtv.b2b.noderuntimeextension.bpk	7	0	demo	
 com.sony.dtv.livingfit	7	0	apps	fitness app for BRAVIA CAM
-com.sony.dtv.sensingcamera.fwupdate	7	0	background	BRAVIA CAM firmware checker only; the TV's own updater (systemupdate) stays on
 com.sony.dtv.smartmediaapp	7	0	apps	Media Player
 com.sony.dtv.sonyselect.overlay	7	0	ads	its launcher overlay
 com.sonypicturescore	7	0	apps	Sony Pictures Core
@@ -332,23 +294,17 @@ com.xiaomi.mitv.tvpush.tvpushservice	7	0	tracking	push ads/notifications
 com.xiaomi.smarthome.tv	7	0	background	Mi Home
 com.xiaomi.tv.gallery	7	0	apps	Mi photo album
 org.droidtv.nettvapp5512	7	0	background	Fishing TV
-screnmirroring.com	7	0	apps	Screen mirroring (Miracast)
 tv.twitch.android.app	7	0	apps	Twitch
 android.autoinstalls.config.sdmc	6	0	ads	silently installs partner apps
 android.autoinstalls.config.skyworth	6	0	demo	partner app auto-installer config
-com.amazon.cast.sink	6	0	apps	Miracast sink
-com.amazon.rtcsessioncontroller	6	0	background	Alexa calling / Drop In
 com.amazon.spiderpork	6	0	apps	Amazon Luna
 com.android.companiondevicemanager	6	0	background	WearOS pairing
 com.android.soundpicker	6	0	background	ringtone / sound picker
-com.at.factory.factorymanager	6	1	background	HKC_FactoryManager
 com.boosteroidtv.streaming	6	0	apps	Boosteroid cloud gaming
 com.google.android.backuptransport	6	0	background	Google backup transport
 com.google.android.boot.appsplashscreen	6	0	tracking	boot app splash
 com.hisense.odinbrowser	6	0	apps	Hisense browser
 com.hisense.storemode	6	0	demo	shop demo loop
-com.homwee.mmp.screenshare	6	0	ads	re-enable to mirror a screen
-com.homwee.multiscreenshare	6	0	ads	Miracast / AirPlay
 com.jamdeo.screensaver	6	0	background	stock screensaver
 com.mediatek.testpq	6	0	background	applies picture settings at boot
 com.mediatek.tv.launcher.partner	6	0	launcher	partner rows on the stock home
@@ -356,16 +312,11 @@ com.realtek.karaoke.userguide	6	0	background	karaoke how-to screen
 com.rtk.mediabrowser	6	0	apps	USB media player
 com.smartdevice.acr.recommendation	6	0	tracking	ACR — listens to ambient audio for ad targeting
 com.smartdevice.common.demonow	6	0	demo	"Demo Now" shop demo
-com.sony.dtv.assistantadapter	6	0	background	Sony Assistant adapter
 com.sony.dtv.b2b.frameworkextension	6	0	demo	
 com.sony.dtv.b2b.webappruntimedrm	6	0	demo	
 com.sony.dtv.seeds.iot	6	0	background	Sony SEEDS IoT service
-com.tcl.airplay2	6	0	apps	AirPlay
-com.tcl.eva	6	0	apps	TCL voice assistant layer
 com.tcl.playskill	6	0	tracking	"tips" app
 com.tcl.wholenetsearch	6	0	tracking	global search
-com.utsmta.app	6	0	background	factory test triggered by USB
-com.xgimi.minitvfactory	6	0	demo	XGIMI factory menu and autotest services
 com.xiaomi.mitv.karaoke.service	6	0	apps	karaoke
 com.xiaomi.tvqs.overseas	6	0	tracking	Firebase analytics + DOWNLOAD_WITHOUT_NOTIFICATION
 com.xiaomi.tweather	6	0	apps	weather
@@ -381,7 +332,6 @@ android.autoinstalls.config.fomovie	5	0	tracking	Play auto-install of partner ap
 android.autoinstalls.config.tpv.device	5	0	demo	TPV's Play auto-install list
 android.autoinstalls.config.xioami.mibox3	5	0	ads	same, misspelled duplicate (sic, "xioami")
 au.com.stan.and	5	0	apps	Stan
-com.amazon.smarthomemapviewapp	5	0	background	Alexa Smart Home
 com.amazon.tv.livetv	5	2	ads	Live tab and guide
 com.amazon.whad	5	0	apps	whole-home audio (multi-room music)
 com.amazon.whasettings	5	0	apps	
@@ -389,7 +339,6 @@ com.amazon.whisperjoin.middleware.v2.np	5	0	apps	frustration-free setup of other
 com.android.egg	5	0	background	Easter egg
 com.android.nearby.halfsheet	5	0	background	nearby halfsheet
 com.android.printservice.recommendation	5	0	background	
-com.at.factory.androidtvaidlservice	5	0	background	factory test service
 com.coocaa.app_browser	5	0	background	App Browser
 com.coocaa.messageprovider	5	0	background	Message provider
 com.cvte.tv.pictorial	5	0	background	ad screensaver
@@ -399,12 +348,10 @@ com.google.android.youtube.tvunplugged	5	0	apps	YouTube TV
 com.haier.launcher.haiermatrix	5	0	launcher	Zeasn content launcher, not the system Home
 com.haier.oemtabprovider	5	0	background	the "Haier" tab on the Google TV home
 com.hisense.ar.baike	5	0	demo	AR encyclopedia
-com.hisense.autotest	5	0	demo	factory autotest app (never launch it)
 com.hisense.service.hproxy	5	0	tracking	network poller service
 com.hisense.tv.fitmirror	5	0	apps	fitness mirror
 com.hisense.tv.foodmanage	5	0	apps	recipe app
 com.hisense.tv.videoconference	5	0	apps	video conferencing
-com.homwee.alexacontrol	5	0	apps	Alexa
 com.homwee.chtvmanager	5	0	ads	TV Manager cleaner / memory optimizer
 com.homwee.mmp.fileexplorer	5	1	apps	USB file explorer
 com.htc.storeos	5	0	apps	HTC app store
@@ -412,7 +359,6 @@ com.mediatek.wwtv.setupwizard	5	0	background	MTK TV setup wizard
 com.mediatek.wwtv.webview	5	0	apps	vendor web view shell
 com.mitv.tvlock	5	0	apps	Xiaomi TV lock / parental password
 com.mk.tv.meeting.service	5	0	demo	MOKA enterprise meeting service
-com.nes.dvb.playtest	5	0	background	DVB factory play test
 com.oemservice	5	0	tracking	xCPE remote-management agent (boot receiver only)
 com.realtek.kara	5	0	background	Karaoke
 com.sony.dtv.QuickSetupCustomizer	5	0	background	partner customisation for first setup
@@ -432,11 +378,9 @@ com.uei.quicksetsdk.sony	5	0	apps	QuickSet remote setup SDK
 com.vestel.smartcenter	5	0	tracking	no icon, no UI, 75 MB resident: holds GET_TASKS
 com.vestel.smartlogger	5	0	tracking	Vestel logging service
 com.vision.aibook	5	0	apps	AI picture book
-com.vt.alexa	5	0	apps	HiAlexa
 com.vt.hishow	5	0	apps	Family Moment / photo surfaces
 com.vt.storemode	5	0	demo	shop demo mode
 com.vt.tv.evservice	5	0	tracking	viewing-data (ACR) service
-com.xiaomi.amazon.alexa	5	0	background	Alexa bridge
 com.xiaomi.mitv.healthdiagnosis	5	0	apps	TV self-diagnosis
 com.xiaomi.mitv.manualhelp	5	0	background	on-screen user manual
 io.mimi.sdk.service	5	0	apps	its service
@@ -453,7 +397,6 @@ co.sensara.tv.mitv	4	0	ads	Sensara partner TV guide (sponsored show recommendati
 com.alphainventor.filemanager	4	0	apps	File Commander
 com.amazon.aiv.us	4	0	apps	Prime Video companion
 com.amazon.tv.earlyaccess	4	0	ads	Early Access system stub
-com.amlogic.voicesubtitle	4	0	apps	Amlogic live subtitle overlay
 com.android.chrome	4	0	apps	
 com.android.dreams.phototable	4	0	background	photo-table screensaver
 com.android.musicfx	4	0	background	
@@ -470,7 +413,6 @@ com.coocaa.sysreport	4	0	background	system telemetry reporting
 com.creative.fastscreen.tv	4	0	apps	Screen mirroring adware/service
 com.crunchyroll.crunchyroid	4	0	apps	Crunchyroll
 com.cvte.haier.tv.appmanager	4	0	background	re-enables disabled apps at boot
-com.cvte.tv.at	4	0	background	factory auto-test activity
 com.cvte.tv.weather	4	0	background	the stock launcher's weather; keep it if you keep the stock launcher
 com.cvte.wonder.cloud.service	4	0	tracking	UniAdService
 com.google.android.sss	4	0	apps	set-up-from-phone helper
@@ -480,12 +422,9 @@ com.hisense.evservice	4	0	tracking	Vtp_ACR, viewing-data content recognition
 com.hisense.fte	4	0	background	first-time experience
 com.hisense.tv.videochat.social	4	0	apps	preloaded video chat
 com.homwee.chinstallapk	4	0	ads	silent installer
-com.htc.hyk_test	4	0	background	factory test app
 com.internet.tvbrowser	4	0	demo	web browser
 com.jio.web.androidtv	4	0	apps	JioTV
-com.keylab.speech.view.vidaa	4	0	background	voice UI shell + secondscreen Home
 com.ktc.serialport	4	0	background	KTCAutoTest serial console, runs from boot
-com.ktc.tv.factory	4	0	background	KTC factory app
 com.mediatek.agent	4	0	tracking	MediaTek diagnostics agent
 com.mediatek.dmagent	4	1	tracking	MediaTek device management agent
 com.mediatek.network	4	0	tracking	Mediatek network monitor leftover
@@ -503,10 +442,7 @@ com.phorus.playfi.tv	4	0	apps	DTS Play-Fi multi-room audio
 com.qjy.browser	4	0	tracking	unknown browser
 com.sdt.customization	4	0	tracking	Skyworth partner customization & home channels (second unit)
 com.seraphic.hbbtv.app	4	0	background	HbbTV
-com.smartdevice.factory	4	0	demo	factory service; never launch to inspect
-com.softwinner.agingdragonbox	4	0	background	factory burn-in agent
 com.softwinner.awlogsettings	4	0	tracking	log-capture settings
-com.softwinner.miracastReceiver	4	0	background	Miracast
 com.sony.dtv.b2b.adminpassword	4	0	demo	B2B admin password
 com.sony.dtv.b2b.deviceadminsettings	4	0	demo	B2B device admin settings
 com.sony.dtv.b2b.noderuntimeextension.node_20_11_1	4	0	demo	
@@ -519,7 +455,6 @@ com.sony.dtv.shopsettings	4	0	demo	in-store demo settings
 com.sony.dtv.sonyloglevelsettingvnd	4	0	tracking	vendor log level daemon
 com.sony.dtv.sonyshelf	4	0	ads	Sony Shelf recommendation row
 com.sony.dtv.tvlaunchercustomizer.overlay.apporder	4	0	launcher	app order overlay for the stock home
-com.sony.dtv.voicesearch	4	0	apps	Sony voice search component
 com.sony.dtv.woprecommendation	4	0	ads	What's on Play recommendations
 com.sonyliv	4	0	apps	
 com.tcl.atomic.servicecenter	4	0	tracking	home-screen recommendation cards
@@ -535,7 +470,6 @@ com.vt.fte	4	0	demo	first-time experience
 com.vt.tv.protector	4	0	background	DeviceAssistant cleaner
 com.xiaomi.mitv.health	4	0	apps	MiHealth
 com.xiaomi.mitv.smartpanel	4	3	background	smart home panel
-com.xiaomi.mitv.upgrade	4	0	background	firmware updates: re-enable to check for one
 com.xiaomi.tvqs.overseas.y24	4	0	tracking	Xiaomi quality-stats uploader
 com.zeasn.whalelive	4	0	apps	WhaleLive ad-supported FAST channels
 in.startv.hotstar	4	0	apps	
@@ -557,36 +491,27 @@ android.autoinstalls.config.realtek.device	3	0	ads	Play auto-installs of partner
 au.net.abc.iview	3	0	apps	ABC iview
 cm.aptoidetv.pt	3	0	apps	Aptoide TV store
 com.accuweather.android	3	0	apps	
-com.airoha.ble.ota	3	0	apps	Airoha Bluetooth OTA updater; remote pairing still works
-com.amazon.alexa.datastore.app	3	0	background	
-com.amazon.alexadirectivebrokerservice	3	0	background	
 com.amazon.audiolatencymeasurer	3	0	tracking	
 com.amazon.avod.thirdpartyclient	3	0	apps	Prime Video
 com.amazon.awvflingreceiver	3	0	background	
 com.amazon.csm.htmlruntime	3	0	background	HTML runtime for Amazon promos
 com.amazon.device.sale.service	3	0	ads	sale / deal campaign service
 com.amazon.device_remote_config_sync_service	3	0	background	
-com.amazon.dialservice	3	0	background	DIAL cast receiver
 com.amazon.dummy.alarmclock	3	0	background	
 com.amazon.dummy.calendar	3	0	background	
 com.amazon.dummy.contacts	3	0	background	
 com.amazon.dummy.gallery	3	0	background	
 com.amazon.dummy.music	3	0	background	
 com.amazon.dummy.settings	3	0	background	
-com.amazon.firetv.androidskillconnectioncapability	3	0	background	Alexa skill connections / Alexa+ events
 com.amazon.imdb.tv.android.app	3	0	apps	Freevee stub
 com.amazon.neodelegate	3	0	background	
 com.amazon.tcomm.jackson	3	0	background	tcomm support library
-com.amazon.tv.forcedotaupdater.v2	3	0	apps	re-enable to check for firmware updates
 com.amazon.tv.ftvambient	3	0	apps	Ambient Experience
-com.amazon.vizzini	3	0	apps	Alexa voice on Fire TV
 com.android.browser	3	1	apps	Stock AOSP browser
 com.android.localtransport	3	0	background	local backup transport
 com.android.pacprocessor	3	0	background	
 com.android.traceur	3	0	background	
-com.apowersoft.mirror.tv	3	0	apps	
 com.apps.esticker3	3	0	demo	in-store feature sticker animation
-com.apps.factory.ui	3	0	background	
 com.apps.tvmanager	3	0	demo	TV manager / cleaner
 com.audiocn.karaoke.global.micmanager	3	0	background	karaoke mic manager
 com.audiocn.karaoke.micmanager	3	0	apps	karaoke microphone manager
@@ -595,8 +520,6 @@ com.coocaa.os.thememanager	3	0	background	theme store
 com.coocaa.screensaver	3	0	background	vendor screensaver with ad engine
 com.coocaa.tvmanager	3	0	background	cleaner / memory manager
 com.cvte.gaia.ad.service	3	0	tracking	AdService, calls the stark-cloud.cvte.com ad API
-com.droidlogic.miracast	3	0	apps	Miracast receiver
-com.duokan.factorytest	3	0	background	factory test app; claims HOME at priority 0
 com.esaba.downloader	3	0	apps	SABA URL downloader preload
 com.espn.score_center	3	0	apps	
 com.gameloft.android.HEP.GloftANHP	3	0	apps	Gameloft game
@@ -612,16 +535,12 @@ com.haier.emanual	3	0	background	on-TV manual
 com.haier.emanual9603	3	0	background	e-manual
 com.heytap.mcs	3	0	tracking	HeyTap push
 com.heytap.tv.remotediagnosing	3	0	tracking	HeyTap remote diagnosis
-com.hisense.alexa	3	0	background	HiAlexa
 com.hisense.hitv.hicloud.account	3	0	tracking	HiCloud account
-com.hisense.msvoicetome	3	0	background	voice service
-com.hisense.tv.aivirtualassistant	3	0	background	AI virtual assistant character
 com.hisense.tv.b2b	3	0	demo	HisenseB2B hotel/business mode
 com.hispeech.ai.area	3	0	background	HiSpeech AI service
 com.homwee.mmp.imageplayer	3	0	ads	USB photo player
 com.htc.screensaver	3	0	background	stock screensaver
 com.instagram.airwave	3	0	apps	Instagram for TV, installed by the Play Store at setup
-com.ionitech.airscreen	3	0	apps	AirScreen (AirPlay/Miracast receiver; Chromecast kept)
 com.jamdeo.tv.mediacenter	3	0	apps	stock media center
 com.jd.smartservicetwo	3	0	ads	JD SmartService
 com.ju.miguvideoTV.cmcc	3	0	apps	Migu Video (咪咕视频) preload
@@ -638,7 +557,6 @@ com.nes.bugreportsender	3	0	tracking	NES bug report mailer
 com.netflix.mediaclient	3	0	apps	the phone build
 com.nvidia.diagtools	3	0	tracking	log collector; re-enable if NVIDIA support asks for logs
 com.nvidia.factorybundling	3	0	ads	accessory bundle offers
-com.nvidia.factorysyschecker	3	0	background	factory test
 com.nvidia.inputviewer	3	0	background	input test viewer
 com.nvidia.shield.beta	3	0	ads	beta programme
 com.nvidia.shield.registration	3	0	ads	product registration
@@ -647,7 +565,6 @@ com.nvidia.shieldbeta	3	0	ads	beta programme
 com.oneplus.tv.launcher	3	0	launcher	OxygenPlay content page
 com.oneplus.tv.userguide	3	0	ads	Built-in user guide
 com.pandora.android.atv	3	0	apps	
-com.realtek.factorytools	3	0	background	
 com.realtek.retailmode	3	0	demo	store demo
 com.realtek.storemode	3	0	demo	KtcStoreMode, retail demo
 com.sdmc.leakbackcustomer	3	0	ads	tvlauncher partner configuration and a partner widget
@@ -656,16 +573,13 @@ com.smartdevice.demonow	3	0	demo	retail store demo
 com.smartdevice.setupwraith	3	0	launcher	Skyworth first-run/privacy wizard; setup is finished
 com.softwinner.TvdVideo	3	0	background	stock USB video player; VLC covers playback
 com.softwinner.dragonbox	3	0	background	
-com.sony.dtv.airplayapp	3	2	apps	AirPlay
 com.sony.dtv.browser.webappruntimeextension	3	0	apps	
 com.sony.dtv.duid.generator	3	0	tracking	tracking ID generator
 com.sony.dtv.indiametarecommendation	3	0	ads	India content-recommendation feed
 com.sony.dtv.launcherxcustomizer	3	0	launcher	Sony config for the Google TV home
 com.sony.dtv.remoteaccess	3	0	tracking	Sony remote support
 com.sony.dtv.serviceinformation	3	0	apps	
-com.sony.dtv.smarthomesettings	3	0	apps	"Works with Alexa" setup (already off)
 com.sony.dtv.youview	3	0	apps	YouView (UK service, not present in Spain firmware but listed for completeness)
-com.speech.enchatroom	3	0	apps	voice chat room
 com.svox.pico	3	0	apps	Pico TTS engine
 com.tcl.gamecenter	3	0	background	game store
 com.tcl.suspension	3	16	ads	Quick Panel
@@ -673,14 +587,12 @@ com.tcl.tshop	3	0	background	TV shopping
 com.tcl.tv.tclchannel	3	0	ads	TCL Channel
 com.tcl.tvhealthcheck	3	0	background	diagnostics uploader
 com.tcl.vod	3	0	background	TCL VOD
-com.tcl.walleve	3	0	apps	iFlytek voice engine, ~230 MB resident
 com.tencent.qqlivei18n	3	0	apps	WeTV
 com.tencent.qqmusictv	3	0	apps	QQ 音乐
 com.tianci.localmedia	3	0	background	Skyworth USB media player
 com.tiktok.tv	3	0	apps	TikTok
 com.vewd.core.browser	3	0	background	the Vewd browser
 com.vt.tv.b2b	3	0	demo	hotel/business mode, starts at boot
-com.vt.tv.dlna	3	0	apps	DLNA renderer
 com.vt.tv.mediacenter	3	0	apps	USB media centre
 com.vt.tv.singlelisten	3	0	apps	MyMusic
 com.xgimi.atmosphere	3	0	apps	dynamic/ambient screensaver
@@ -689,13 +601,9 @@ com.xiaomi.mi_connect_service	3	0	background	Mi Connect phone link
 com.xiaomi.mico.mqtt.service.application.tv	3	0	background	Xiao AI speaker link
 com.xiaomi.mitv.csi	3	0	tracking	satisfaction survey and privacy prompt
 com.xiaomi.mitv.hyper.screensaver	3	0	ads	HyperOS screensaver Activity; see device doc
-com.xiaomi.voicecontrol	3	0	background	Xiao Ai voice control
-com.xiaomi.wakeupservice	3	0	background	voice wake-up
 com.xiaomitv.sonyliv	3	0	apps	old SonyLIV 3.6 build; the Play Store com.sonyliv is kept
 com.zeasn.deviceportal.asdprovider.toptech	3	0	tracking	Zeasn device portal service, starts at boot
 io.mimi.tvapp	3	0	apps	Mimi sound personalisation app
-ktc.factorymenu.ui	3	0	background	KTC factory menu
-org.droidtv.dlna	3	0	apps	DLNA/UPnP server and renderer
 org.droidtv.dropboxprovider	3	0	apps	Dropbox source in Media
 org.droidtv.matter	3	0	apps	Matter smart-home
 org.droidtv.nettvapp3814	3	0	background	TV5Monde
@@ -725,7 +633,6 @@ android.autoinstalls.config.xiaomi	2	0	tracking
 android.autoinstalls.config.xiaomi.mibox3	2	0	ads	Play auto-install of partner apps
 azan.android.av.sharp.co.jp	2	0	background	preloaded Azan app
 cn.formovie.fengos.usermanual	2	0	ads	
-com.aispeech.dui.dds.tvassistant	2	0	background	TV assistant voice stub
 com.amazon.alta.h2clientservice	2	0	background	
 com.amazon.cardinal	2	0	background	
 com.amazon.communication.discovery	2	0	background	
@@ -750,19 +657,15 @@ com.android.deskclock	2	0	apps	AOSP clock
 com.android.dreams.web	2	0	background	
 com.android.ext.adservices.api	2	0	tracking	
 com.android.mgstv	2	0	background	Mango TV, preinstalled as a user app (Taobao ACCS push + Firebase)
-com.android.nfx	2	0	background	vendor NfxAccessibilityService, not a typo for com.android.nfc
 com.android.simappdialog	2	0	background	SIM toolkit
 com.android.soundrecorder	2	0	apps	
 com.android.statementservice	2	0	background	
 com.android.tcl.messagebox	2	0	background	image-message popup receiver
-com.android.toofifi	2	1	background	FeituHtc cast receiver hub (welcome autostart, PIN)
 com.android.uwb.resources	2	0	background	
 com.android.wallpapercropper	2	0	background	
 com.android.wechathci	2	0	demo	WeChat HCI
 com.appgeneration.itunerfree	2	0	apps	iTuner radio
 com.apple.atve.sony.appletv	2	0	apps	Apple TV app
-com.apps.authota	2	2	background	companion to com.apps.ota
-com.apps.ota	2	2	background	SANYO firmware updates; re-enable to check for updates
 com.apps.puresound	2	0	apps	"sound effect" app: SYSTEM_ALERT_WINDOW + install-referrer hooks
 com.arris.bugreport	2	0	tracking	ARRIS internal bug-reporting tool
 com.baidu.oases	2	0	tracking	Baidu Oases / security scanner
@@ -778,13 +681,10 @@ com.coocaa.teampresent	2	0	background	Team Presentation
 com.coocaa.theme_package_ccos_nine	2	0	background	Theme package
 com.coocaa.tvpitv	2	0	background	shopping channel
 com.crackle.androidtv	2	0	apps	
-com.cvte.dssshare.dlna	2	0	background	DLNA renderer (Jetty on a random port)
 com.cvte.fac.menu	2	0	tracking	
 com.cvte.industries	2	0	tracking	push messenger and ad receiver
 com.cvte.startpartnertv	2	0	demo	preloaded partner-TV app
 com.cvte.startpartnertvvod	2	0	demo	preloaded VOD partner app
-com.cvte.tv.fac.aging	2	0	background	factory aging test
-com.cvte.tv.fac.menu	2	0	background	factory menu
 com.cvte.tv.infoprovider	2	0	tracking	CVTE device-info / telemetry service
 com.dangbei.lerad.videoposter	2	0	apps	Dangbei home's poster component
 com.dazn	2	0	background	DAZN
@@ -792,29 +692,23 @@ com.discoveryplus.mitv	2	0	apps	discovery+
 com.discoveryplus.tv.android	2	0	apps	Discovery+
 com.droidlogic.readlog	2	0	tracking	Amlogic log dumper to USB storage
 com.droidlogic.videoplayer	2	0	apps	"MoviePlayer" / Film Oynatıcı, the preloaded player; MX Player stays
-com.duokan.airkan.tvbox	2	0	background	AirKan DLNA
 com.ecloud.emedia	2	0	background	EShare media receiver
 com.eltelon.zapping	2	0	apps	Zapping
 com.emotn.browser	2	0	apps	Emotn browser preload
-com.example.tvcapture	2	0	apps	factory test app
 com.expressluck.tvhelpmanual	2	0	demo	on-screen manual
 com.facebook.katana	2	0	apps	Facebook
-com.fengmi.testsuite	2	0	apps	factory test suite: disabled, never launched
 com.foxsports.videogo	2	0	apps	
 com.gitvdemo.video	2	0	ads	GITV promo demo reel
 com.google.android.apps.searchlite.overlay	2	0	background	
 com.google.android.carriersetup	2	0	background	carrier setup; a box has no carrier
 com.google.android.tvsetup.partnercustomizer	2	0	background	setup wizard partner pages
-com.google.android.voicesearch	2	0	apps	Legacy voice search (not functional on this remote)
 com.haier.activeuser	2	0	tracking	active-user stats upload (BOOT_SEND_ACCESSTOKEN, SCREEN_ON)
 com.haier.tv.downloadapk	2	0	demo	silently installs pushed preloads
-com.haier.tv.intelligentvoice	2	0	background	Haier voice assistant
 com.haier.tv.iotprovider	2	0	background	IoT provider
 com.haier.tv.modelintroduction	2	0	demo	retail demo mode
 com.haier.uhome.uplustv	2	0	background	U+ cloud TV
 com.haystack.android	2	0	ads	Haystack News
 com.heytap.olink	2	0	apps	OnePlus Connect phone link
-com.heytap.optvmiracastservice	2	0	apps	Miracast
 com.heytap.tv.assistant.oneplus	2	0	ads	OnePlus TV Assistant
 com.heytap.tv.btspeaker	2	0	apps	Bluetooth speaker mode
 com.heytap.tv.filebrowser	2	0	apps	File Browser
@@ -824,89 +718,62 @@ com.hisense.childlock	2	0	apps	child lock
 com.hisense.familymessage	2	0	apps	family message board
 com.hisense.hibrowser	2	0	demo	stock browser
 com.hisense.hitv.payment	2	0	tracking	content payment
-com.hisense.multiscreen.screenhelper	2	0	apps	multi-screen helper
 com.hisense.nas.pt	2	0	apps	vendor NAS client
 com.hisense.nasservice	2	0	apps	vendor NAS background service
-com.hisense.pcm.share	2	0	apps	PC screen share
-com.hisense.remoteupgrade	2	0	background	
 com.hisense.smartimages	2	0	demo	cloud artwork
 com.hisense.tv.familyalbum	2	0	apps	family album
 com.hisense.tv.familycloud	2	0	apps	family cloud
 com.hisense.tv.hisremotenow	2	0	apps	RemoteNOW phone app
-com.hisense.tv.ota	2	0	background	
 com.hisense.tv.protector	2	0	demo	TvProtector "speedup" cleaner
 com.hisense.widget.pro	2	0	ads	home operator widget rows
-com.hisilicon.miracast	2	0	background	Miracast receiver
 com.hotack.screensaversdk	2	0	tracking	ad screensaver: zeasn ad SDK and sensorsdata analytics
-com.hpplay.happyplay.aw	2	0	background	乐播投屏 / LeboCast screen casting; system/app/LeboCast
 com.htc.eventuploadservice	2	0	tracking	usage/event uploader
 com.htc.expandsdk	2	0	tracking	service used by the HTC launcher/theme stack
-com.htc.samescreen	2	0	background	htc_cast mirroring
 com.hulu.plus	2	0	apps	
 com.imdb.livingroom.firetv	2	0	apps	IMDb app
 com.imdbtv.livingroom	2	0	background	IMDb TV / Freevee
-com.instantbits.cast.receiver	2	0	demo	Web Video Cast receiver
 com.intelligent.speech	2	0	background	intelligent speech engine
 com.iplayer.android.webview	2	0	apps	
-com.ivona.orchestrator	2	0	tracking	Alexa TTS
 com.ivona.tts.oem	2	0	tracking	
 com.jamdeo.tv.vod	2	0	background	
 com.jmgo.helpcenter	2	0	apps	help centre; also has a preinstall AppDownloadService
 com.jmgo.spider	2	0	tracking	tracker: boot receiver, location, app usage stats
 com.joxdev.orbia	2	0	background	game
 com.ktcp.tvvideo	2	0	apps	云视听极光
-com.maxhub.screenshare.server.tv	2	0	background	MHshare
 com.media.playcast.PHILIPS.MTK	2	0	apps	GameFly Streaming
-com.mediatek.dialservice	2	0	apps	DIAL, phone apps' "cast to TV" discovery
 com.mediatek.opapp	2	0	background	OpApp (broadcast operator app)
-com.mediatek.partner.airplay_sys	2	0	apps	sticky system_ext priv-app; may partially respawn after reboot
-com.mediatek.tv.systemupdater	2	0	apps	automatic OTA firmware updates
 com.mediatek.wwtv.tvrecommendation	2	0	ads	
 com.megogo.application	2	0	apps	MEGOGO
 com.mipay.wallet.tv	2	0	apps	
 com.mitv.ABUpdateStatus	2	0	background	
 com.mitv.download.service	2	0	ads	its download helper
 com.mitv.mivideoplayer	2	0	apps	Mi Video, CN streaming; com.mitv.videoplayer still plays USB files
-com.mitv.upgrader	2	0	background	
 com.movenda.omadm.tv	2	0	tracking	OMA-DM operator device management
 com.movenda.p4mcore	2	0	tracking	Movenda core service for the above
-com.mphotool.airplay	2	0	background	AirPlay receiver
-com.mphotool.dlna	2	0	background	DLNA receiver
-com.mphotool.usbcastserver	2	0	background	USB cast
-com.ms.ucast.ucastapp	2	0	apps	ucast casting
-com.ms.weshare	2	0	apps	weshare casting
 com.mtc.emanual	2	0	demo	on-screen manual
 com.mtc.emanual.overlay.ok	2	0	demo	
 com.nes.tvbugtracker	2	0	tracking	NES bug tracker
 com.netease.cloudmusic.tv	2	0	background	网易云音乐
 com.nvidia.developerwidget	2	0	background	developer widget service
-com.nvidia.factory	2	0	background	factory test mode
 com.nvidia.nvgamecast	2	0	ads	GameStream receiver (service closed in 2023)
 com.nvidia.tegraprofiler.security	2	0	background	Tegra profiler permissions
 com.overseas.store.appstore	2	0	background	
 com.peacock.peacockfiretv	2	0	apps	
 com.salute.star	2	0	apps	"Умный дом" smart home app
 com.sbs.ondemand.tv	2	0	apps	user-installed on this set
-com.screenshare.platform	2	0	background	ScreenShare platform for MHshare
-com.sdmc.facTest	2	0	tracking	SDMC factory test menu
 com.security.SwaiotTV	2	0	background	Tuya smart-home preload
 com.seraphic.media.tv.interactive.app	2	0	apps	
 com.seraphic.webview	2	0	background	HbbTV engine core
 com.sharplabs.dmt.aas.analyticsservice	2	0	demo	Sharp analytics telemetry
-com.skyworth.angel.voice	2	0	apps	Skyworth voice assistant
 com.skyworth.performance.monitors	2	0	background	Background performance/telemetry monitor
 com.skyworth.skymarket	2	0	tracking	shop demo display
 com.skyworth.smarthome_tv	2	0	background	smart-home hub
-com.skyworth.testtime	2	0	background	Factory test timer
 com.smartdevice.speedchannels	2	0	background	Unit 2: Coocaa recommendation channels and notification listener
-com.smartdevice.tv.aircast	2	0	background	AirCast mirroring
 com.smarts.smartagentpassivestb	2	0	tracking	passive monitoring agent, starts at boot
-com.snm.upgrade	2	1	apps	updateos, a second updater
 com.softwinner.ImageParser	2	0	tracking	stock image viewer
 com.softwinner.TvdFileManager	2	0	background	stock file manager
 com.softwinner.dragonatt	2	0	background	
 com.softwinner.screenshot	2	0	tracking	Quick Settings screenshot tile
-com.softwinner.settingsassist	2	0	tracking	settings OTA activity; re-enable with the OTA packages
 com.softwinner.theme.color	2	0	tracking	Allwinner theme overlay
 com.softwinner.theme.icon	2	0	tracking	Allwinner theme overlay
 com.sony.dangbeimarket	2	0	background	应用中心: partner build of 当贝市场
@@ -921,10 +788,8 @@ com.sony.dtv.tuningconfirmation_dvbt	2	0	apps
 com.sony.dtv.tvcamera	2	0	background	电视摄像机 (no camera on this set)
 com.sony.dtv.videochatrecord	2	0	background	BRAVIA CAM video chat recording
 com.sony.snei.video.hhvu	2	0	apps	Sony Video Unlimited (service discontinued)
-com.sonyericsson.dlna.dtcpplayer	2	0	apps	
 com.spocky.projengmenu	2	0	background	engineering / project menu
 com.stm	2	0	background	STMFeaturesTest
-com.stm.factorytest	2	0	background	STMFactoryAutoTest
 com.suntv.sunnxt	2	0	background	Sun NXT
 com.swm.live	2	0	apps	7plus
 com.taiwanmobile.myVideotv	2	0	apps	myVideo (Taiwan Mobile)
@@ -944,19 +809,15 @@ com.technicolor.cputemperature	2	0	tracking
 com.tianci.de	2	0	ads	Tianci Data Engine daemons listening for package changes
 com.tianci.family.photograph	2	0	background	Family photo album
 com.tianci.user	2	2	apps	Account management
-com.toofifi.lineserver	2	0	background	USB cast daemon
 com.vectorunit.purple.googleplay	2	0	apps	
 com.viacom18.tv.voot	2	0	apps	Voot TV
 com.vimeo.android.videoapp	2	0	background	
 com.vk.tv	2	0	apps	VK Video
-com.vt.factory	2	0	demo	
 com.vt.roomcalibration	2	0	apps	room audio calibration prompt (RoomCalibration)
 com.vt.tv.calmanconnector	2	0	apps	Calman professional calibration connector
 com.vt.tv.mobiledeviceconnectiontips	2	0	apps	Miracast tips
-com.waxrain.airplaydmr	2	0	apps	third-party AirPlay receiver
 com.xgimi.account	2	0	apps	account stub
 com.xgimi.adservice	2	0	tracking	XGIMI ad service
-com.xgimi.burnin	2	0	demo	factory burn-in test, runs on boot
 com.xgimi.gimiplayer	2	0	apps	local video/photo player
 com.xgimi.instruction30	2	0	tracking	help/instruction content
 com.xgimi.msgcenter	2	0	tracking	push message/notification center
@@ -965,7 +826,6 @@ com.xgimi.stream.video	2	0	background	XGIMI video/VIP content app
 com.xgimi.user	2	0	apps	account/VIP/backup UI and provider
 com.xiaomi.android.tvsetup.partnercustomizer	2	0	background	
 com.xiaomi.mibox.lockscreen	2	0	apps	child lock screen
-com.xiaomi.miplay	2	0	background	MiPlay, Xiaomi phone casting
 com.xiaomi.mitv.legal.webview	2	0	apps	terms and privacy viewer
 com.xiaomi.mitv.pay	2	0	apps	
 com.xiaomi.mitv.payment	2	0	apps	
@@ -982,7 +842,6 @@ com.yunos.tv.edu	2	0	apps	AliOS education content app
 com.yupptv.scope.tvapp	2	0	background	YuppTV
 com.zeasn.deviceportal.asdprovider.certified	2	0	background	Device portal
 com.zeasn.tokenapp	2	0	background	Token management
-com.zeasn.tv.cast	2	0	apps	WhaleCast
 de.rtli.tvnow	2	0	apps	RTL+
 dw.com.androidtv.live	2	0	apps	DW
 fr.francetv.pluzz	2	0	apps	france.tv
@@ -990,17 +849,14 @@ jp.co.rarity.tvweb	2	0	apps
 jp.co.sharp.av.android.storedemoapplication	2	0	demo	retail store demo
 net.aljazeera.english	2	0	apps	
 oneplus.smarthome	2	0	apps	OnePlus smart home control
-org.droidtv.dms	2	0	apps	UPnP media server, started at boot; the DLNA renderer and USB player stay
 org.droidtv.nettvapp3463	2	0	background	Videociety
 org.droidtv.nettvapp3983	2	0	background	Rakuten TV
 org.droidtv.nettvapp5245	2	0	ads	TV SpieleCenter
 org.droidtv.oemtabprovider	2	0	background	"Philips" tab of the Google TV home screen (promos)
 ru.ivi.client	2	0	background	Ivi
 ru.sberdevices.gamepad.service	2	0	background	gamepad service stub
-ru.sberdevices.huaweicast	2	0	background	Huawei Cast Plus
 ru.sberdevices.music	2	0	apps	Zvuk
 ru.sberdevices.parentcontrol	2	0	apps	parental control
-ru.sberdevices.rcfupdater	2	0	background	remote control firmware updater; the paired remote keeps working
 ru.sberdevices.sberplay	2	0	apps	SberPlay games
 ru.sberdevices.starbrowser	2	0	apps	Salute browser
 ru.sberdevices.starkidsroom.prod	2	0	apps	kids room; installed itself during the session
@@ -1042,7 +898,6 @@ ca.bellmedia.cravetv	1	0	apps	Crave
 ca.cbc.mobile.android.cbcnewsandroidwebview	1	0	apps	
 cm.aptoidetv.pt.cvt_platform7	1	0	background	Preinstalled Aptoide TV build
 cn.com.wasu.main	1	0	apps	华数TV
-cn.cvte.tv.factory.autotest	1	0	tracking	
 cn.kgzn.asp.vstoresubclient	1	0	tracking	"vstore" app-store bridge (INTERNET, READ_PHONE_STATE)
 cn.tcl.odm.android.vstoresubclient	1	0	background	Zeasn / TCL store client
 cn.wps.moffice_i18n_TV	1	0	apps	WPS Office
@@ -1064,14 +919,11 @@ com.alibaba.ailabs.genievision	1	0	background
 com.alira.info	1	0	tracking	
 com.aliyun.uuid	1	0	tracking	
 com.allwinnertech.platinum.media	1	0	apps	
-com.amazon.aria	1	0	background	Alexa surfaces
 com.amazon.avod	1	0	apps	Prime Video (comment out if you watch Prime Video)
 com.amazon.client.metrics	1	0	tracking	
 com.amazon.device.crashmanager	1	0	tracking	
 com.amazon.device.logmanager	1	0	tracking	
 com.amazon.device.metrics	1	0	tracking	
-com.amazon.device.software.ota	1	1	tracking	re-enable to check for firmware updates
-com.amazon.device.software.ota.override	1	2	tracking	re-enable to check for firmware updates
 com.amazon.device.sync	1	0	background	
 com.amazon.device.sync.sdk.internal	1	0	background	
 com.amazon.diode	1	0	background	
@@ -1097,14 +949,12 @@ com.amazon.tcomm.client	1	0	background
 com.amazon.tifobserver	1	0	ads	TV input framework observer
 com.amazon.tv.csapp	1	0	ads	
 com.amazon.tv.legal.notices.overlay.localisation.common	1	0	background	
-com.amazon.tv.matter	1	0	background	Matter casting
 com.amazon.tv.oobe	1	0	background	
 com.amazon.tv.ooberesource	1	0	background	
 com.amazon.vizzini.ftvcds	1	0	background	
 com.amazon.webapps.nbc.telemundo	1	0	apps	
 com.amazon.whisperlink.core.android	1	0	tracking	
 com.amazon.whisperplay.contracts	1	0	tracking	
-com.aml.dial	1	0	apps	YouTube DIAL (cast) server
 com.analiti.fastest.android	1	0	background	analiti speed test
 com.android.calendar	1	1	apps	AOSP calendar
 com.android.calllogbackup	1	0	background	
@@ -1131,17 +981,14 @@ com.aospstudio.tvsearch	1	0	background	third-party search overlay
 com.apgsolutionsllc.APGSOLUTIONSLLC0007	1	0	background	white-label TV browser (Play, 2022), replaced by
 com.apkpure.aegon	1	0	apps	APKPure store
 com.app.webapplication	1	0	demo	Rendanheyi webview shell
-com.apple.airplay.amazon.airplay	1	0	apps	AirPlay receiver: keep if you cast from an iPhone or Mac
 com.apple.atve.amazon.appletv	1	0	apps	Apple TV app (AirPlay is separate and stays)
 com.apps.biz.ds	1	0	demo	MOKA digital signage service
 com.apps.biz.mt	1	0	demo	MOKA background telemetry service
 com.apps.mk.gameui	1	0	apps	
 com.apps.mk.sk	1	0	apps	
-com.apps.wwalexa	1	0	apps	Alexa
 com.arcelik.arserviceapp	1	0	ads	HotelService (hotel/B2B mode), boot receiver, INSTALL_PACKAGES
 com.arcelik.smartremotecompanion.grundig	1	0	apps	Grundig Smart Remote phone-app companion
 com.arcelik.smartremoteservice	1	0	apps	Arcelik mobile remote companion
-com.arcelik.tv.rctest	1	0	apps	Factory RC remote testing tool
 com.arcelik.tvcarehub	1	0	ads	TV Care Hub promo/help videos
 com.arris.android.stb.fti	1	0	background	
 com.arris.arus.usbinstaller	1	0	tracking	ARRIS USB installer; ADB sideloading works without it
@@ -1184,11 +1031,8 @@ com.commscope.report.companion.bell	1	0	tracking
 com.community.newroom	1	0	apps	Community Newroom
 com.coocaa.NewStoreSystem	1	0	background	
 com.coocaa.activecenter	1	0	apps	Activity / promotions center
-com.coocaa.factory	1	1	background	Coocaa factory test suite; lived with disabled without trouble
-com.coocaa.os.upgrade	1	0	apps	firmware/OTA updates
 com.coocaa.playtvskill	1	0	background	TV skill
 com.coocaa.sky.ccapi	1	0	apps	Coocaa payment centre; breaks Coocaa membership purchases
-com.coocaa.skycast.tool	1	0	apps	cast component updater; casting itself still works
 com.coocaa.sport	1	0	background	Coocaa Sports
 com.coocaa.theme.child	1	0	apps	Children's mode theme
 com.coocaa.theme_package_ccos_seven	1	0	background	Theme package
@@ -1197,16 +1041,11 @@ com.coocaa.theme_world_cup	1	0	background	preloaded world cup theme
 com.coocaa.tvpi	1	0	background	TV+ streaming (bundled UMeng push ad component)
 com.ctc	1	0	background	"MediaProcessorDemoActivity"
 com.curiosity.curiositystream.androidtv	1	0	apps	
-com.cvte.factory.at	1	0	background	
-com.cvte.factory.service	1	0	background	
 com.cvte.license.at	1	0	background	
-com.cvte.tcl.factory.at	1	0	tracking	
 com.cvte.tv.appstore	1	0	background	Proprietary app store
 com.cvte.tv.audiotest	1	0	tracking	
 com.cvte.tv.cvte_help	1	0	apps	CVTE help app
-com.cvte.tv.hisensefac	1	0	background	Hisense factory tool
 com.cvte.tv.hisenseproductregister	1	0	tracking	product registration (country select at setup)
-com.cvte.tv.hkcfac	1	0	background	HKC_FACTORY_AT
 com.cvte.tv.hotel	1	0	demo	HKC_AnTv
 com.cvte.tv.launcher.highend	1	0	launcher	
 com.cvte.tv.launcher.highend.skin	1	0	launcher	
@@ -1215,13 +1054,11 @@ com.cvte.tv.launcher.space.skin	1	0	launcher
 com.cvte.tv.media	1	0	background	Stock media center
 com.cvte.tv.player	1	0	background	Stock media player
 com.cvte.tv.remotedebug	1	0	background	ifpdos customer service with a screen-recorder service, runs in the background;
-com.cvte.tv.systemupgrade	1	0	apps	firmware updates; off by choice, re-enable to update
 com.cvte.tv.ucservice	1	0	background	CVTE UserCenter service
 com.cvte.tvclean	1	0	background	Background memory cleaner
 com.cvte.ui.help.unit2k17	1	0	tracking	user guide / help manual app
 com.cxinventor.file.explorer	1	0	apps	X-plore file manager
 com.dangbei.TVHomeLauncher	1	0	background	CN stock home (Dangbei)
-com.dangs.factorytest	1	0	apps	factory test, triggered when a USB stick is mounted
 com.dd.bugreport	1	0	ads	
 com.ddnational.prasarbharati	1	0	apps	
 com.define.shellservice	1	0	background	
@@ -1235,14 +1072,11 @@ com.disneyplus.ph	1	0	apps	Disney+
 com.doodle.turboracing3d	1	0	apps	
 com.droidlogic.appinstall	1	0	background	App installer service
 com.droidlogic.imageplayer	1	0	apps	
-com.droidlogic.mediacenter	1	0	apps	"Chromecast+", a DLNA renderer
-com.droidlogic.updater	1	0	background	OTA updater
 com.dsi.ant.plugins.antplus	1	0	background	ANT+ fitness sensors
 com.dsi.ant.service.socket	1	0	background	
 com.dstv.ad1	1	0	background	bundled third-party ad app
 com.dstvmobile.android	1	0	apps	
 com.dt.onetv.selfcare	1	0	apps	self-care app
-com.ecloud.eairplay	1	0	background	AirPlay receiver
 com.ecloud.eshare.server	1	0	background	EShare server
 com.ecosaver.daemon	1	0	background	
 com.epic.docubay	1	0	apps	DocuBay, partner preinstall
@@ -1251,12 +1085,8 @@ com.eros.mitv	1	0	apps
 com.eshare.tutorial	1	0	apps	screen-mirroring tutorial (mirroring itself stays)
 com.espn.gtv	1	0	apps	
 com.estrongs.android.pop	1	0	apps	
-com.example.a	1	0	apps	ProductTest
-com.example.copydatatotv	1	0	apps	factory test app, persistent
 com.example.testad	1	0	ads	
-com.express.fac.test	1	0	demo	Expressluck factory test; the factory menu itself is kept
 com.expressvpn.vpn	1	0	background	ExpressVPN
-com.factorytools.factorystability	1	0	tracking	factory stress tool with INSTALL_PACKAGES (disabled only, never opened)
 com.fancode.tv	1	0	apps	
 com.fb	1	0	background	
 com.fgl27.twitch	1	0	apps	Twitch client
@@ -1276,7 +1106,6 @@ com.funshion.publicity	1	0	tracking	欢视 promotional content
 com.gaana.fire_tv	1	0	apps	Gaana
 com.gameloft.android.GAND.GloftMTHP	1	0	apps	
 com.gameloft.android.GAND.GloftPOHP	1	0	apps	
-com.gaochuang.factory.at	1	0	background	
 com.gdch.wwtv.mediaplayer	1	0	apps	USB media player; needs TVINPUT_ALLOW=1, see header
 com.gitv.dvb.live	1	0	apps	宽带电视
 com.gitvjimi.video	1	0	apps	GITV / 极米视频内容
@@ -1293,7 +1122,6 @@ com.google.android.googlequicksearchbox	1	0	background
 com.google.android.instantapps.supervisor	1	0	tracking	
 com.google.android.printservice.recommendation	1	0	tracking	
 com.google.android.tv.axel	1	0	background	Google TV ambient art
-com.google.android.tv.dfuservice	1	0	apps	remote firmware updates and Find my remote
 com.google.android.tv.frameworkpackagestubs	1	0	background	
 com.google.android.tv.setup.customizationsample	1	0	apps	
 com.grundig.tv.channel	1	0	ads	"Grundig Channel": Hoppr FAST/ad tiles, home-screen program rows
@@ -1309,15 +1137,12 @@ com.haier.tv.kidsmode	1	0	apps
 com.haier.tv.mic.detect	1	0	apps	microphone detection
 com.haier.tv.speakingtest	1	0	demo	
 com.haier.tv.tmallasr	1	0	apps	Tmall Genie ASR
-com.haier.tv.voicemedia	1	0	apps	voice media search
 com.haier.uhome.messageboard	1	0	background	
 com.haier.uhome.push	1	0	background	
-com.haier.voicehelper	1	0	background	
 com.haier.yudee.tv	1	0	tracking	Haier share service
 com.haier.yushuo	1	0	demo	
 com.hbo.asia.androidtv	1	0	background	HBO GO (plain third-party app, Play Store reinstalls it)
 com.hbo_android_tv	1	0	apps	old HBO app, superseded by Max (com.wbd.stream, kept)
-com.heytap.ars.sink	1	0	apps	OnePlus "TV Mirror" screen sharing
 com.heytap.feedback	1	0	tracking	
 com.heytap.iot.castservice	1	0	background	
 com.heytap.rom.service	1	0	tracking	ROM log collector and uploader (ZipLogService, UpLoadLogReceiver); Android 11 firmware only
@@ -1333,42 +1158,30 @@ com.heytap.tv.remotecontrolinspect	1	0	tracking	Remote-control diagnostics app; 
 com.heytap.tv.userguide	1	0	apps	
 com.heytap.tv.videoplayer	1	0	apps	Video player (USB)
 com.hikeen.cleanmaster	1	0	background	
-com.hikeen.factoryautomation	1	0	background	Factory automation
-com.hikeen.factorymenu	1	0	background	Factory menu (MENU+1147 does NOT work on SMART2KTVSE)
 com.hikeen.guide	1	0	background	
 com.hikeen.hotelmenu	1	0	background	
 com.hikeen.middleware.server	1	0	background	Middleware server
 com.hikeen.setupwizard	1	0	background	
 com.hisense.aiot	1	0	background	smart home IoT service
 com.hisense.cloudfalcon	1	0	ads	C1: user app hosting com.hisense.service.ad's boot and network-change receivers
-com.hisense.horizontalassistantmenu	1	0	demo	assistant menu
 com.hisense.hotelmode	1	0	demo	
 com.hisense.locking	1	0	apps	lock service
 com.hisense.myapplication	1	0	apps	Hisense screensaver (DayDreamService), off by choice
 com.hisense.prism	1	0	tracking	analytics / ACR
 com.hisense.singlelisten	1	0	apps	SingleListen
 com.hisense.tv.customerlauncher	1	1	launcher	CustomerLauncher home-screen tweaks
-com.hisense.tv.dlna	1	0	background	DLNA media renderer
 com.hisense.tv.hisremotenowserver	1	0	apps	
 com.hisense.tv.smartsense	1	0	tracking	Smartsense analytics
 com.hisense.tv.smartservice	1	0	tracking	SmartsenseService background service
 com.hisense.tv.videochat	1	0	apps	preloaded video chat
-com.hisense.usbupgrade	1	0	demo	
-com.hisense.vidaaassistant	1	0	background	
-com.hisense.voicecontrol	1	0	background	
-com.hisilicon.dlna.dmp	1	0	background	DLNA media player
-com.hisilicon.dlna.dmr	1	0	background	DLNA media renderer
-com.hisilicon.dlna.dms	1	0	background	DLNA media server
 com.hitv.explore	1	0	apps	"File Manager" (HiTV, Play-installed 2020)
 com.hk.gingaplayer.huangs	1	0	demo	Ginga (Latin-America ISDB-T middleware), inert on an EU DVB set
 com.hkc.tv.hkc_help	1	0	background	HKC_Help
-com.homwee.dmt.upgrade	1	6	ads	second factory updater
 com.homwee.howtocast	1	0	tracking	
 com.hoppr.androidtv.thumper.prodtv	1	0	tracking	Hoppr ad and analytics engine, see header
 com.ht1.launcher	1	0	launcher	
 com.htc.clearmemory	1	0	tracking	memory cleaner
 com.htc.htclauncherhighenglishd08	1	0	launcher	stock Home; re-enable if the custom launcher is removed
-com.htc.htcotaupdate	1	0	tracking	OTA; re-enable to check for firmware updates
 com.huan.edu.lexue.frontend	1	0	ads	education preload
 com.huawei.appmarket	1	0	apps	Huawei AppGallery, installed in the user partition on this unit
 com.hulu.livingroomplus	1	0	apps	
@@ -1383,10 +1196,8 @@ com.hx.projectortest	1	0	background
 com.hx.usermanual	1	0	ads	
 com.hx.videotest	1	0	ads	
 com.hxdevicetest	1	0	background	
-com.hysd.vafocus	1	0	tracking	vendor projector control/voice helper; see note below
 com.icoolme.tv.weather	1	0	apps	Weather preload
 com.iflytek.mictest	1	0	demo	microphone test leftover
-com.iflytek.xiri	1	0	background	iFlytek voice
 com.iflytek.xiri.recorder.svc	1	0	background	iFlytek recorder
 com.iflytek.xiri.translate	1	0	background	iFlytek translate
 com.iflytek.xiri2.hal	1	0	background	iFlytek HAL
@@ -1416,16 +1227,13 @@ com.jiumao.screen.systemadplayer	1	0	tracking
 com.jm.jmlauncher	1	0	launcher	
 com.jmgo.overseas.atmosphere	1	0	apps	"Atmosphere" ambient scenes app
 com.july.ndtv	1	0	apps	
-com.kgzn.castscreen	1	0	apps	vendor screen share (RECORD_AUDIO, CAMERA, location)
 com.kgzn.castscreen.overlay	1	0	apps	its overlay helper
 com.kgzn.inforeport	1	0	tracking	vendor reporting service (INTERNET, boot receiver)
 com.kgzn.mslauncher	1	0	launcher	stock home; tools/disable.sh skips it until another launcher answers HOME
 com.kgzn.oobe	1	0	background	vendor out-of-box setup wizard
 com.kgzn.serialport	1	0	background	serial-port service holding INTERNET and LOCATION
-com.kgzn.tv.factory	1	0	background	vendor factory app
 com.kick.mobile	1	0	apps	Kick
 com.king.candycrushsaga	1	0	apps	
-com.konka.factory.at	1	0	background	
 com.konka.livewallpaper	1	0	background	
 com.kookong.tvplus	1	0	apps	TV plus / remote live content
 com.kugou.tv	1	0	ads	Kugou music preload
@@ -1443,14 +1251,9 @@ com.mediatek.MtkDemo	1	0	apps	MediaTek demo app; on one AU10 unit and the AU13 u
 com.mediatek.TimeMeasurementAgent	1	0	tracking	persistent: keeps running after boot even when disabled
 com.mediatek.backgrounddetection	1	0	background	
 com.mediatek.bootvideo	1	0	background	boot video
-com.mediatek.dmp.mediaplayer	1	0	apps	DLNA/USB "Digitalmedia Player"
 com.mediatek.loadingequalizer	1	0	background	boot loading animation
-com.mediatek.miracast	1	0	apps	Miracast screen-mirroring receiver
-com.mediatek.mtc.factory	1	0	background	GLOBAL_BUTTON and USB attach receivers; never launch it
 com.mediatek.partner.netflix	1	1	apps	Netflix button helper; Netflix itself is not preinstalled
-com.mediatek.tv.factory	1	1	background	MediaTek TV factory diagnostics; lived with disabled without trouble
 com.mediatek.tv.oneworld.tvcenter	1	0	background	
-com.mediatek.wfd	1	0	background	
 com.mipt.store	1	0	ads	Skyworth app store
 com.miui.misightservice	1	0	tracking	MiSight remote diagnostics and log upload
 com.mk.tv.booster	1	0	apps	TV Booster
@@ -1463,10 +1266,8 @@ com.nagra.ion.claroco	1	0	apps	Claro TV (operator app)
 com.nbaimd.gametime.nba2011	1	0	apps	NBA
 com.nbcuni.telemundostation.houston.firetv	1	0	apps	
 com.nearme.instant.platform.tv	1	0	ads	
-com.nero.swiftlink.mirror.tv	1	0	background	Nero SwiftLink mirroring
 com.nes.coreservice	1	0	background	uninstalls launchers and sideload tools at boot; polls the update status once a second
 com.nes.daemon	1	0	background	persistent: the system re-creates it, so suspending changes nothing visible
-com.nes.skywayclient	1	0	ads	NES Skyway: boot ads, silent installs; likely OTA too, re-enable for updates
 com.nes.tr069	1	0	tracking	Dialog TR-069 remote management and statistics
 com.netflix.dial	1	0	apps	
 com.netflix.partner.ncm	1	0	apps	
@@ -1483,7 +1284,6 @@ com.nvidia.osc	1	0	ads	in-game overlay
 com.nvidia.shield.nas	1	0	apps	SHIELD as network storage
 com.nvidia.shield.smbauth	1	0	apps	SMB share authentication
 com.nvidia.shield.smbserver	1	0	apps	"Transfer files over local network" SMB share
-com.oceanwing.m1testsample	1	0	background	Nebula factory test app
 com.omni.simplesetup	1	0	background	setup wizard
 com.onehundredpics.onehundredpicsquiz	1	0	apps	
 com.onemainstream.sonyliv.android	1	0	apps	
@@ -1513,13 +1313,11 @@ com.pptv.tvbuy	1	0	ads	shopping app
 com.pptv.tvsports.preinstall	1	0	background	PPTV sports preload
 com.privateinternetaccess.android	1	0	background	Private Internet Access
 com.qq.cleaning	1	0	background	cleaner
-com.realsil.ota	1	1	apps	firmware updater for Bluetooth remotes; this remote is infrared
 com.realtek.connecteddevices	1	0	background	
 com.realtek.connecteddevices.overlay	1	0	background	
 com.realtek.dtmb	1	0	apps	
 com.realtek.energymode	1	0	background	disabled on this set with no issue seen
 com.realtek.media.player	1	0	apps	Realtek's media player
-com.realtek.miracast	1	0	ads	Cast2Display (Miracast mirroring); Chromecast stays
 com.realtek.officeweb	1	0	background	OfficeWeb document viewer preload
 com.realtek.slices	1	1	tracking	
 com.realtek.tv.atsc	1	0	apps	
@@ -1530,7 +1328,6 @@ com.rjil.podlogservice	1	0	tracking
 com.rkgames.basisgame	1	0	background	game
 com.rma.speedtesttv	1	0	apps	Speedtest
 com.rockchip.devicetest	1	0	apps	
-com.rockchips.dlna	1	0	background	
 com.roku.web.trc	1	0	apps	The Roku Channel (second unit)
 com.rp.calculator	1	0	demo	
 com.rp.calendar	1	0	demo	
@@ -1538,8 +1335,6 @@ com.rp.instroduce	1	0	demo	vendor intro slides, run once and never again
 com.rp.launcher	1	0	launcher	
 com.rp.memoryclean	1	0	demo	"memory cleaner": kills apps in the background
 com.rp.uhd	1	0	demo	4K demo app; its service crash-loops (see the header)
-com.rp.writenumbertool	1	0	demo	factory serial-number writer, no use outside the line
-com.rtk.android.miracast	1	0	apps	screen mirroring
 com.rtk.engmenu	1	0	demo	
 com.rtk.partnerinterface	1	0	tracking	
 com.sand.aircasttv	1	0	apps	AirCast receiver
@@ -1558,7 +1353,6 @@ com.skyworth.blockchain	1	0	apps	Blockchain preload
 com.skyworth.device	1	0	ads	Device information and location reporting (SensorsData analytics)
 com.skyworth.emanual	1	0	demo	electronic manual
 com.skyworth.microphone	1	0	tracking	Karaoke / external microphone companion; com.loostone.tuning keeps system audio
-com.skyworthdigital.miracast	1	0	background	casting; nobody uses it here
 com.skyworthdigital.optimization	1	0	background	"optimiser" that only reposts ads
 com.skyworthdigital.ott.guide	1	0	ads	first-run guide, long since completed on this box
 com.skyworthdigital.remotedebug	1	0	background	vendor remote debugging; close ADB instead
@@ -1572,12 +1366,7 @@ com.sling	1	0	apps
 com.smart.tv.launcher	1	0	launcher	
 com.smartdevice.dailyshortcut	1	0	demo	
 com.smartdevice.firewall	1	0	tracking	Skyworth background service with camera, mic, contacts and account permissions; not running
-com.smartdevice.tvworkwithalexa	1	0	tracking	second unit: Alexa voice companion
 com.softwinner.awlivetv	1	0	apps	Live TV tuner UI; this model has no tuner
-com.softwinner.provision	1	0	apps	provisioning app; re-enable before a factory reset
-com.softwinner.settingssetup	1	0	apps	provisioning receiver; re-enable before a factory reset
-com.softwinner.tv.factorymenu	1	0	background	
-com.softwinner.update	1	0	apps	Allwinner OTA; re-enable to check for firmware updates
 com.sony.dtv.accessibility.tutorial	1	0	ads	
 com.sony.dtv.adminpassword	1	0	demo	
 com.sony.dtv.atscbrowserservice	1	0	apps	
@@ -1620,16 +1409,13 @@ com.sony.snei.np.android.account	1	0	tracking	Sony Network Entertainment account
 com.spotify.music	1	0	apps	Spotify
 com.stark.store	1	0	apps	Stark app store; Google Play replaces it
 com.stellamore.guide	1	0	background	STMGuide setup wizard
-com.stellamore.tvfactory	1	0	background	STMFactory
 com.stremio.one	1	0	apps	
 com.suntv.sunnxt.mitv	1	0	apps	
 com.system.memory.tool	1	0	background	
 com.talents.huanclientauth	1	0	background	Huan client authentication
 com.tataelxsi.icx	1	0	apps	iCX device management + telemetry (Firebase, Kinesis)
-com.tcl.FactoryMode	1	0	tracking	
 com.tcl.common.shortcutmenu	1	0	tracking	its own shortcut menu overlay
 com.tcl.externaldevice.update	1	0	apps	USB accessory updater
-com.tcl.factory.view	1	0	demo	factory test/demo shortcut
 com.tcl.initsetup	1	0	background	TCL first-run setup incl. SambaTV ACR hooks; re-enable before rescanning channels
 com.tcl.pvr.pvrplayer	1	0	background	
 com.tcl.samba	1	0	background	SMB file-sharing server
@@ -1647,7 +1433,6 @@ com.tellybean.kahuna.client	1	0	apps	Tellybean video calls
 com.tencent.qqmusicjimisdk	1	0	background	QQ Music SDK used by the music apps
 com.tianci.ipc	1	0	ads	Tianci IPC helper
 com.tivo.sageservice	1	0	background	TiVo service, no use outside the US
-com.tm.replica	1	0	apps	"Replica" iPhone screen mirroring
 com.tongji.cesu	1	0	tracking	statistics agent
 com.tpv.app.recommendation	1	0	tracking	TPV recommendation rows
 com.tpv.asc.aiot	1	0	background	智能连接 / smart home hub; system/app/smarthome
@@ -1668,28 +1453,20 @@ com.verizon.tv.ams	1	0	tracking	Verizon app/screen/power event recorder + Crashl
 com.verizon.tv.launcher	1	0	launcher	Verizon home with sponsored Trending/Store tabs; also hosts the remote pairing screen
 com.vgtrk.smotrim	1	0	apps	Smotrim
 com.viaplay.android	1	0	apps	Viaplay
-com.videostrong.factorytest	1	0	background	BoxFactoryTest_Prebuilt; never opened, see PROMPT.md
 com.vodafone.vodafoneplay	1	0	apps	Vodafone Play
 com.vs.customdream	1	0	background	
-com.vs.phone.remote.search.assistants	1	0	background	"VsVoiceAssistants" - voice search backend
 com.vstv.diagnosis	1	0	tracking	"Diagnosis" - vendor telemetry/self-test app
-com.vstv.factory	1	0	tracking	"Factory Menu" - service-menu UI
-com.vstv.factory.test	1	0	tracking	VsFactoryTest - panel/burn-in test routines
-com.vstv.tv.assistant	1	0	background	"TvAssistant" - remote microphone / voice assistant
 com.vt.ambiencelife	1	0	apps	ambience / wallpaper gimmick
 com.vt.ambiencephoto	1	0	background	
 com.vt.eula	1	1	demo	EULA screen
 com.vt.mic.service	1	0	background	microphone background service
 com.vt.tv.ai_sense	1	0	apps	Vtp_AiCamera, Hisense's USB AI camera. The hengshan list warns
-com.vt.tv.airplaykeycheck	1	0	apps	
 com.vt.tv.interactive	1	0	background	
 com.vt.tv.smartsense.ui	1	0	tracking	Smartsense companion UI
 com.vt.tv.usbota	1	0	background	
 com.wasu.wasutvcs	1	0	apps	华数TV, preloaded
-com.waxrain.airplaydmr_OW	1	0	apps	AirPlay / DLNA receiver (Chromecast built-in stays)
 com.wbd.hbomax	1	0	apps	
 com.whale.screensaver	1	0	background	
-com.whaletv.aivoice	1	0	background	AI voice assistant
 com.whaletv.launcher	1	0	launcher	Original Whale TV launcher
 com.whaletv.logger	1	0	background	WhaleLogger
 com.whaletv.web.app_runtime	1	0	background	Web app runtime
@@ -1698,13 +1475,9 @@ com.witsoftware.ir.vodafonetv	1	0	background	Vodafone TV; runs headless, no icon
 com.wrcplus.release	1	0	apps	
 com.xformgames.gokartgoair	1	0	apps	
 com.xgimi.activitypage	1	0	tracking	H5 web page host used by help/account/store pages
-com.xgimi.filemanager	1	0	apps	file manager, DLNA/Samba servers, Baidu bridge
 com.xgimi.karaokesdk	1	0	background	karaoke SDK (microphone/pay/MV)
 com.xgimi.newappmarket	1	0	apps	XGIMI app store; Dangbei Market stays installed
-com.xgimi.ota.accessories	1	0	apps	firmware updates for remote, speaker, curtain
 com.xgimi.screensaver	1	0	apps	XGIMI Atmosphere screensaver / ambient scenes
-com.xgimi.upgrade	1	0	apps	XGIMI firmware updater; re-enable to receive updates
-com.xgimi.yg.minitvfactory	1	0	demo	second factory menu build
 com.xiaomi.account	1	0	ads	Mi account; needed only for Xiaomi's paid content
 com.xiaomi.account.auth	1	0	ads	
 com.xiaomi.aitranslate	1	0	apps	AI subtitle translation, ~117 MB resident
@@ -1729,7 +1502,6 @@ com.youview.dtv.bbc	1	0	apps
 com.yunos.adoplayer.service	1	0	tracking	the "Yun Huabao" ad screensaver content
 com.yunos.osupdate	1	0	background	
 com.yunos.ottauthclient	1	0	tracking	
-com.yunos.tv.airplayserver	1	0	background	AirPlay receiver; Chromecast/Miracast unaffected by this line alone
 com.yunos.tv.alitvasr	1	0	background	
 com.yunos.tv.bluray	1	0	apps	
 com.yunos.tv.offline_downloader	1	0	apps	
@@ -1741,7 +1513,6 @@ com.zdf.android.mediathek	1	0	apps	ZDF Mediathek (preinstalled for Germany)
 com.zeasn.deviceportal.asdprovider.hikeen	1	0	tracking	
 com.zeasn.deviceportal.asdprovider.ktc	1	0	tracking	Zeasn ad/store ecosystem provider (boot receiver)
 com.zeasn.deviceportal.asdprovider.skyworth_hisi352	1	0	apps	ad/portal service for the Whale launcher
-com.zeasn.deviceportal.asdprovider.xym_hisi351	1	0	background	device portal/OTA (ASDMainService -> smarttv.zeasn.tv)
 com.zeasn.hotelmodelservice	1	0	background	Hotel mode (not needed for home use)
 com.zeasn.rca.toptech	1	0	background	Zeasn launcher with promo rows
 com.zeasn.whaleos.settings	1	0	background	Whale OS settings overlay
@@ -1790,7 +1561,6 @@ jp.co.sharp.av.android.asia.epoplauncher	1	0	launcher	Sharp retail e-POP store-d
 jp.co.sharp.av.android.chranking	1	0	ads	AQUOS 番組ランキング content service
 jp.co.sharp.av.android.cocoroguide	1	0	apps	COCORO ID account / guide
 jp.co.sharp.av.android.cocorovision	1	0	ads	COCORO VISION AI recommendations (Firebase, screen/key event reports)
-jp.co.sharp.av.android.dlna.homenetwork	1	0	apps	DLNA home-network browser (recorder/NAS playback)
 jp.co.sharp.av.android.emanual	1	0	demo	Sharp e-manual
 jp.co.sharp.av.android.emanual_a	1	0	demo	Sharp e-manual (variant a)
 jp.co.sharp.av.android.emanual_b	1	0	demo	Sharp e-manual (variant b)
@@ -1804,7 +1574,6 @@ jp.or.nhk.nhkworld.tv	1	0	apps
 jp.paravi.androidtv	1	0	apps	Paravi
 jp.sony.mybravia	1	0	ads	"My BRAVIAからのおすすめ" promo row on the stock home (Japan)
 jp.unext.cocorovideo	1	0	apps	U-NEXT for COCORO VIDEO (the regular U-NEXT app stays)
-kgzn.factorymenu.ui	1	0	background	factory menu
 limehd.ru.ctv	1	0	apps	
 limehd.ru.ctvshka	1	0	apps	
 limehd.ru.lise	1	0	apps	
@@ -1870,7 +1639,6 @@ ru.sberdevices.startube	1	0	apps	Sber's own "YouTube" wrapper; installed itself 
 ru.tv1.android.tv	1	0	apps	Channel One
 ru.vk.store.tv	1	0	background	
 timvision.setup_wizard	1	0	tracking	TIM setup wizard
-tpv.factorymenu.ui	1	0	background	
 tv.formuler.helpcenter	1	0	background	
 tv.formuler.service.networkstorage.real	1	0	background	
 tv.formuler.siptv.leanbacklauncher.real	1	0	launcher	
