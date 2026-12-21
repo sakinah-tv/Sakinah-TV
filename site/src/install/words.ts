@@ -35,6 +35,7 @@ export const WORDS = {
     hours: 'الشاشة مع ساعات اليوم',
     hour: ['الفجر', 'الظهر', 'المغرب', 'الليل الخافت'],
     installTitle: 'التثبيت',
+    installNote: 'سكينة تي في تطبيق مستقل وغير متاح على Google Play. جرّبناه على تلفاز TCL بنظام Google TV وأندرويد 12؛ وقد يختلف عمله على الأجهزة الأخرى. ويمكنك العودة إلى الشاشة الرئيسية السابقة في أي وقت.',
     phone: {
       tag: 'الأسهل', title: 'من هاتفك', need: 'هاتف أندرويد على شبكة الواي فاي نفسها، ونحو عشر دقائق.',
       steps: ['نزّل تطبيق الهاتف وافتحه. سيسألك أندرويد عن السماح بالتثبيت من هذا المصدر، فاسمح به.',
@@ -92,6 +93,7 @@ export const WORDS = {
     hours: 'The screen through the day',
     hour: ['Dawn', 'Noon', 'Sunset', 'Dim night'],
     installTitle: 'Install',
+    installNote: 'Sakinah TV is an independent app, not listed on Google Play. We’ve tested it on a TCL Google TV running Android 12; other models may behave differently. You can switch back to your previous home screen at any time.',
     phone: {
       tag: 'Easiest', title: 'From your phone', need: 'An Android phone on the same Wi-Fi, and about ten minutes.',
       steps: ['Download the phone app and open it. Android asks whether to allow installs from this source: allow it.',

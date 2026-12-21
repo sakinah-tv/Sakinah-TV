@@ -9,6 +9,7 @@ TVs and phones find a release by these exact names, so a release without them br
 |---|---|
 | `sakinah-tv.apk` | The TV's own updater (`Updates.java`), the phone app (`Setup.java`), the page, the README, the Downloader code |
 | `sakinah-tv-phone.apk` | The page and the README |
+| Screenshots from `docs/screenshots/` | The page and its social previews |
 
 They all ask for `releases/latest`, which is the newest release that is neither a draft nor a pre-release.
 
@@ -56,9 +57,10 @@ to uninstall and lose their settings.
 6. **Test on the TV**, installed over the previous release as people will have it: Home and every screen in both languages,
    `--es test reminder|call|banner|radio|ramadan|greeting`, the remote's buttons from inside another app, holding Volume, and
    a restart. `adb logcat -b crash -d` shows nothing new, above all nothing `IN SYSTEM PROCESS`.
-7. **Commit and push** `main`, then publish:
+7. **Refresh the screenshots from the release build**, then commit and push `main`, and publish. The site reads its screenshots
+   from the latest release, so include every file in `docs/screenshots/` as a release asset:
    ```bash
-   gh release create vX.Y sakinah-tv.apk sakinah-tv-phone.apk --repo sakinah-tv/Sakinah-TV \
+   gh release create vX.Y sakinah-tv.apk sakinah-tv-phone.apk docs/screenshots/* --repo sakinah-tv/Sakinah-TV \
      --target main --title "Sakinah TV X.Y · سكينة تي في" --notes-file notes.md
    ```
    `notes.md`: the CHANGELOG section with a line in Arabic, how to install (a link to the page), the two SHA-256 sums, and the
