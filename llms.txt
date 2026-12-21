@@ -23,7 +23,7 @@
 
 ## Languages
 - The TV launcher and the Android phone installer: Arabic (default, right-to-left), English, Spanish and French. The TV can follow its own language or use the one chosen in Settings.
-- The install page: Arabic and English.
+- The install page: Arabic, English, French and Spanish.
 
 ## Device Compatibility
 - **Supported**: Android TV and Google TV running Android 8.0 (Oreo, API 26) or newer — including TCL Google TV, Xiaomi Mi TV / TV Box / TV Stick, Chromecast with Google TV, Google TV Streamer, Sony Bravia, Hisense, Philips, Toshiba, Super General, and Nvidia Shield.
@@ -36,6 +36,8 @@
 ## Links
 - Arabic Install Page: https://sakinah-tv.github.io/Sakinah-TV/
 - English Install Page: https://sakinah-tv.github.io/Sakinah-TV/en/
+- French Install Page (page d’installation en français): https://sakinah-tv.github.io/Sakinah-TV/fr/
+- Spanish Install Page (página de instalación en español): https://sakinah-tv.github.io/Sakinah-TV/es/
 - Short URL: https://sakinah-tv.github.io
 - Downloads & Documentation: https://github.com/sakinah-tv/Sakinah-TV
 - Latest Release (v1.1): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.1
