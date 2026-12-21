@@ -158,6 +158,7 @@ No accounts, no analytics, no ads. It goes online for these things only:
 | Quran | `backup.qurango.net` (around the clock) and `cdn.mp3quran.net` (by surah) | While you play it |
 | Weather | `api.open-meteo.com`, with the chosen city's coordinates rounded to two decimals and nothing about you or the TV | At most once an hour, only with Home on screen. Off in Settings → Look & language |
 | Updates | `github.com`: the latest release's number, and its APK if you choose to install it | Once a week, or when you ask. Off in Settings → Updates |
+| Help | WhatsApp, on your phone: the TV shows a code to scan, and the phone app opens the chat with the message written | Only when you ask. You read the message and send it yourself; it names the TV, the phone, the step and the error, not your network's addresses |
 
 Like any website, each of these sees the internet address the request comes from. Everything is HTTPS except the Cairo
 stream ([network security config](app/src/main/res/xml/network_security.xml)). Your settings, the adhkar you read and how
@@ -165,7 +166,7 @@ often you open each app stay on the TV.
 
 | Permission | Why |
 |---|---|
-| `INTERNET`, `WAKE_LOCK` | The four things above; sound goes on with the screen off |
+| `INTERNET`, `WAKE_LOCK` | Radio, Quran, weather and updates, as above; sound goes on with the screen off |
 | Accessibility service | Optional. The adhan and reminders over other apps, the remote's buttons, and noticing which app opens (to sort them and to stop the radio) |
 | `RECORD_AUDIO` | Optional. The level bars read Sakinah TV's own sound through Android's Visualizer. It never records the room |
 | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_WIFI_STATE` | Optional. Android asks for location before it tells an app the Wi-Fi name. Prayer times use the city you choose |
