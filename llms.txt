@@ -1,13 +1,14 @@
-# Sakinah TV (سكينة تي في) — v1.4
+# Sakinah TV (سكينة تي في) — v1.5
 
 > Free, ad-free Islamic home screen launcher for Android TV and Google TV (Android 8.0+). Combines a calm minimalist TV launcher with 100% offline prayer times (273 cities in 45 countries, 13 calculation methods), automatic Adhan/Azan call over any running app (16 adhan recordings), Qibla compass, 114 Quran surahs (13 reciters), live Quran radio stations (including Cairo 98.2 FM) with screen-off playback, and morning/evening Adhkar from Hisn al-Muslim. In Arabic, English, Spanish, French, Indonesian and Turkish.
 
 ## Latest Release
-- **Latest version**: v1.4 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.4))
-- If you like, a gentle reminder to take a break every half hour of watching, and an offer to turn the TV off after 2 hours: Settings, Reminders
-- The prayer reminder over other apps covers less of the screen and is easier to read
-- The adhan is called for Isha in summer too, where it begins after midnight
-- Weather on Home keeps the choice you make in Settings
+- **Latest version**: v1.5 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.5))
+- TV time today on Home: the total, the watching, and the Quran and radio, with the last 7 days. It comes with screen breaks: Settings, Reminders
+- Bedtime, if you choose one: at a set time or after Isha, the TV asks whether to turn off: Settings, Reminders
+- Adjusting the times is now inside Settings, Prayer times
+- On TCL TVs, the remote’s Netflix and Prime Video buttons open their apps
+- Prayer settings saved on the phone no longer change the adhan sounds chosen on the TV
 - **TV APK direct download**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv.apk (Downloader app code: `1952786`)
 - **Android phone app APK (installs it from a phone)**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv-phone.apk
 
@@ -23,6 +24,8 @@
 - **Quran & Live Quran Radio**: All 114 surahs by 13 reciters (Mishary Alafasy, Abdul Basit Abdul Samad, Mohamed Siddiq Al-Minshawi, Saad Al-Ghamdi, Saud Al-Shuraim, Ahmad Al-Ajmi, Yasser Al-Dosari, Nasser Al-Qatami, Ali Al-Hudhaifi, Muhammad Ayyub, Ali Jaber, Mohammad Rashad Al-Shareef, Ahmad Al-Nufais) with auto-advance and resume; 7 live broadcast Quran radios (Holy Quran Radio (Cairo · 98.2 FM), Holy Quran Radio (Qatar), Holy Quran Radio 2 (Qatar), Holy Quran Radio (Oman · Muscat), Holy Quran Radio (Jordan), Holy Quran Radio (Saudi Arabia), Nida Al-Islam Radio (Saudi Arabia)) plus 24/7 reciter streams. Repeat a surah, set a sleep timer (30 minutes to 3 hours, or the end of the surah), or start by itself when the TV turns on. Automatically pauses for the adhan and supports screen-off listening (including TCL Audio Only).
 - **Morning & Evening Adhkar & Islamic Occasions**: Authentic adhkar from Hisn al-Muslim with checked hadith sources and tap counters; Friday (Surat al-Kahf), Ramadan (iftar & suhoor countdowns), Last Ten Nights, Eid al-Fitr, Eid al-Adha, Arafah, Ashura, Hijri New Year, and optional Mawlid themes; 14 daily Muslim-world landmark windows; dim Night Mode.
 - **Screen Breaks (optional)**: A gentle reminder every 30, 45 or 60 minutes of watching, and an offer to turn the TV off after 1, 2 or 3 hours. Quran, radio and the screensaver do not count, and prayers are kept clear.
+- **Bedtime (optional)**: At a chosen time (21:00 to 1:00) or 30 minutes to 2 hours after Isha, the TV asks whether to turn off, and does after five minutes without an answer. A TV that is off does not call the adhan. Needs Android 9.
+- **TV Time Today**: With screen breaks on, Home shows how long the TV was watched today; its panel shows the total, the watching, the Quran and radio, and the last 7 days. No apps and no people are noted, and it stays on the TV.
 - **Weather**: Current conditions and what is coming (rain, snow, storms, fog, wind), at each of the next five prayers and on the next three days.
 - **Apps**: Sorted by use; hold OK to pin an app to Home or hide it.
 - **Phone app**: Installs and sets up the TV from an Android phone, and later changes the city, language and Home apps, cleans up unused stock apps, or updates the TV.
@@ -37,7 +40,8 @@
 
 ## Privacy & Architecture
 - Plain Java + Android Views, single calculation dependency (`adhan-java`), smooth on 1.8 GB RAM TVs (no blur, video backgrounds, or heavy frameworks).
-- Zero accounts, zero ads, zero analytics or telemetry. Network is used only when playing Quran/radio streams, fetching hourly city-level weather from Open-Meteo (optional), or checking GitHub Releases once a week for updates (optional).
+- The TV and phone apps: zero accounts, zero ads, zero analytics or telemetry. Network is used only when playing Quran/radio streams, fetching hourly city-level weather from Open-Meteo (optional), or checking GitHub Releases once a week for updates (optional).
+- The install page counts visits and clicks on its buttons with GoatCounter, without cookies.
 
 ## Links
 - Arabic Install Page: https://sakinah-tv.github.io/Sakinah-TV/
@@ -48,7 +52,7 @@
 - Turkish Install Page (Türkçe kurulum sayfası): https://sakinah-tv.github.io/Sakinah-TV/tr/
 - Short URL: https://sakinah-tv.github.io
 - Downloads & Documentation: https://github.com/sakinah-tv/Sakinah-TV
-- Latest Release (v1.4): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.4
+- Latest Release (v1.5): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.5
 - Support / Donate: https://ko-fi.com/gedoosman
 - Help on WhatsApp: https://wa.me/GedoAM
 - Built on Afnon: https://github.com/egyjs/afnon-android-tv-launcher
