@@ -1,14 +1,10 @@
-# Sakinah TV (سكينة تي في) — v1.5
+# Sakinah TV (سكينة تي في) — v1.5.1
 
 > Free, ad-free Islamic home screen launcher for Android TV and Google TV (Android 8.0+). Combines a calm minimalist TV launcher with 100% offline prayer times (273 cities in 45 countries, 13 calculation methods), automatic Adhan/Azan call over any running app (16 adhan recordings), Qibla compass, 114 Quran surahs (13 reciters), live Quran radio stations (including Cairo 98.2 FM) with screen-off playback, and morning/evening Adhkar from Hisn al-Muslim. In Arabic, English, Spanish, French, Indonesian and Turkish.
 
 ## Latest Release
-- **Latest version**: v1.5 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.5))
-- TV time today on Home: the total, the watching, and the Quran and radio, with the last 7 days. It comes with screen breaks: Settings, Reminders
-- Bedtime, if you choose one: at a set time or after Isha, the TV asks whether to turn off: Settings, Reminders
-- Adjusting the times is now inside Settings, Prayer times
-- On TCL TVs, the remote’s Netflix and Prime Video buttons open their apps
-- Prayer settings saved on the phone no longer change the adhan sounds chosen on the TV
+- **Latest version**: v1.5.1 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.5.1))
+- After an update from Settings, Home comes back by itself while the alerts service is on
 - **TV APK direct download**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv.apk (Downloader app code: `1952786`)
 - **Android phone app APK (installs it from a phone)**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv-phone.apk
 
@@ -54,7 +50,7 @@
 - Turkish Install Page (Türkçe kurulum sayfası): https://sakinah-tv.github.io/Sakinah-TV/tr/
 - Short URL: https://sakinah-tv.github.io
 - Downloads & Documentation: https://github.com/sakinah-tv/Sakinah-TV
-- Latest Release (v1.5): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.5
+- Latest Release (v1.5.1): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.5.1
 - Support / Donate: https://ko-fi.com/gedoosman
 - Help on WhatsApp: https://wa.me/GedoAM
 - Built on Afnon: https://github.com/egyjs/afnon-android-tv-launcher
