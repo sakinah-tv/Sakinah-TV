@@ -51,7 +51,8 @@ The pictures are drawn by the app's own code; the apps and the weather in them a
 
 ## Install
 
-You need an Android TV or Google TV with Android 8 or later. Samsung and LG TVs don't run Android.
+You need an Android TV or Google TV with Android 8 or later. Samsung and LG TVs don't run Android, and some brands (TCL,
+Xiaomi, Hisense, Philips, Toshiba) sell TVs with other systems too: [how to check yours](https://sakinah-tv.github.io/Sakinah-TV/en/#tvs).
 
 ### From your phone (the easiest)
 
@@ -299,7 +300,7 @@ tools/setup-steps.txt what the app needs after installing: one list for install.
 
 ### التثبيت من الهاتف (الأسهل)
 
-تحتاج هاتف أندرويد على شبكة الواي فاي نفسها، وتلفاز أندرويد أو Google TV بإصدار أندرويد 8 أو أحدث.
+تحتاج هاتف أندرويد على شبكة الواي فاي نفسها، وتلفاز أندرويد أو Google TV بإصدار أندرويد 8 أو أحدث. لا يعمل على تلفزيونات سامسونج ولا LG، وبعض الشركات (TCL وXiaomi وHisense وPhilips وToshiba) تبيع أيضًا تلفزيونات بأنظمة أخرى: [تحقّق من تلفازك](https://sakinah-tv.github.io/Sakinah-TV/#tvs).
 
 1. نزّل [تطبيق الهاتف](https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv-phone.apk)
    وثبّته. سيسألك أندرويد عن السماح بالتثبيت من المتصفح، فاسمح به.
