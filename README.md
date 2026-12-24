@@ -126,7 +126,11 @@ can get a shell through it.
   silences everything.
 - **Reminders.** 5 to 30 minutes before a prayer: a card on Home, or a pill at the top of the screen over another app; spoken, with a soft chime, or silent. In Ramadan, an earlier one for suhoor if you want it.
 - **Screen breaks.** If you say yes to them: every half hour of watching, a small reminder of how long it has been, with a soft sound you can turn off, and after
-  two hours an offer to turn the TV off. Quran, radio and the screensaver don't count.
+  two hours an offer to turn the TV off. Quran, radio and the screensaver don't count. From a prayer's reminder until ten minutes after the prayer, both wait.
+- **Bedtime.** If you choose one, by the clock or up to two hours after Isha: the TV asks whether to turn off, and does after five minutes without an answer. Any
+  button keeps it on for the night. It waits for the Quran, the radio and a prayer that is near. A TV that is off does not call the adhan. Needs Android 9.
+- **TV time today.** With the screen breaks, Home says how long the TV was watched today; OK shows the total, the watching, the Quran and radio, the week and after which prayers. No apps, no
+  goals, no warnings, and it stays on the TV.
 - **Qibla.** From your city, and once you say which way the TV faces, from your seat: *"Qibla is behind you"*.
 - **Morning and evening adhkar.** From Hisn al-Muslim, each with its source. Home offers them from Fajr to Dhuhr and from
   Asr to Isha, and they continue where you stopped.
@@ -149,22 +153,25 @@ can get a shell through it.
 | I want to… | Do this |
 |---|---|
 | Change the city, the method or the Asr school | Settings → **Prayer times** |
-| Move a time by a few minutes | Settings → **Adjust the times** |
+| Move a time by a few minutes | Settings → Prayer times → **Adjust the times** |
 | Silence everything, or change the voice | Settings → **Adhan & sound** |
 | Change what one prayer does | Today's prayers → OK on it |
 | Hear a surah, or change the station | Hold **OK** on **Quran** or **Radio** |
 | Start the radio or the Quran when the TV turns on | Settings → **Quran & radio** → **When the TV turns on** |
 | Change the language or follow the TV’s language | Settings → **Look & language** → **Language** |
+| Have the TV turn off at night | Settings → **Reminders** → **Bedtime** |
+| Show or hide today's TV time | Settings → **Reminders** → **Screen breaks** → **TV time on Home** |
 | Turn off the weather or the occasions, keep one country | Settings → **Look & language** |
 | Pin an app to Home, or hide it | All apps → hold **OK** on it. Hidden ones come back from **Hidden** there, or Settings → **This TV** → **Hidden apps** |
 | Uninstall an app | All apps → hold **OK** on it (only apps you installed) |
 | Install an update | Open the update notice on Home or go to Settings → **Updates**. Choose **Install the update**. If the TV asks for confirmation, use the remote to approve the Sakinah TV update. |
 | Turn off the weekly update check | Settings → **Updates** |
-| Go back to the old home screen | In the phone app's clean-up step, **Turn the old home screen back on**; or `bash tools/restore.sh`, then restart the TV |
+| Go back to the old home screen | In the phone app's clean-up step, **Turn the old home screen back on**; or `bash tools/restore.sh` from a computer, which also uninstalls Sakinah TV, then restart the TV |
 
 ## Privacy
 
-No accounts, no analytics, no ads. It goes online for these things only:
+The app has no accounts, no analytics and no ads. (The [install page](https://sakinah-tv.github.io/Sakinah-TV/) counts visits and clicks on its
+buttons with [GoatCounter](https://www.goatcounter.com), without cookies.) The app goes online for these things only:
 
 | What | Where | When |
 |---|---|---|
@@ -175,13 +182,13 @@ No accounts, no analytics, no ads. It goes online for these things only:
 | Help | WhatsApp, on your phone: the TV shows a code to scan, and the phone app opens the chat with the message written | Only when you ask. You read the message and send it yourself; it names the TV, the phone, the step and the error, not your network's addresses |
 
 Like any website, each of these sees the internet address the request comes from. Everything is HTTPS except the Cairo
-stream ([network security config](app/src/main/res/xml/network_security.xml)). Your settings, the adhkar you read and how
-often you open each app stay on the TV.
+stream ([network security config](app/src/main/res/xml/network_security.xml)). Your settings, the adhkar you read, how
+often you open each app and, if you use it, the TV time of the last seven days stay on the TV.
 
 | Permission | Why |
 |---|---|
 | `INTERNET`, `WAKE_LOCK` | Radio, Quran, weather and updates, as above; sound goes on with the screen off |
-| Accessibility service | Optional. The adhan and reminders over other apps, turning the TV off when you choose it, the remote's buttons, and noticing which app opens (to sort them and to stop the radio) |
+| Accessibility service | Optional. The adhan and reminders over other apps, the remote's buttons, and noticing which app opens (to sort them and to stop the radio). With screen breaks on, also counting TV time and reminding you to rest. If you choose it, turning the TV off after long watching or at bedtime |
 | `RECORD_AUDIO` | Optional. The level bars read Sakinah TV's own sound through Android's Visualizer. It never records the room |
 | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_WIFI_STATE` | Optional. Android asks for location before it tells an app the Wi-Fi name. Prayer times use the city you choose |
 | `WRITE_SECURE_SETTINGS` | Only granted by the phone app or `install.sh`. Holds off the sleep timer while sound plays, turns its own service back on after a force-stop, and on TCL sets the remote's buttons |
@@ -321,7 +328,7 @@ tools/setup-steps.txt what the app needs after installing: one list for install.
 - **القرآن سورة سورة** بأصوات اثني عشر قارئًا، وتلاوة على مدار الساعة، **وإذاعات القرآن** من القاهرة وغيرها، ولو كانت الشاشة
   مطفأة. تتوقف للأذان ثم تُستأنف.
 - **الجمعة ورمضان والعيدان** ومناسبات أخرى، ويمكن إيقافها كلها أو المولد وحده.
-- **خصوصيتك**: لا حسابات ولا إحصاءات. يتصل بالإنترنت للإذاعة والقرآن حين تشغّلهما، وللطقس بإحداثيات المدينة المختارة فقط،
+- **خصوصيتك**: التطبيق بلا حسابات ولا إحصاءات (صفحة التثبيت وحدها تعدّ الزيارات والضغطات، بلا cookies). يتصل بالإنترنت للإذاعة والقرآن حين تشغّلهما، وللطقس بإحداثيات المدينة المختارة فقط،
   وللبحث عن تحديث مرة في الأسبوع، ويمكن إيقاف الأخيرين.
 
 </div>
