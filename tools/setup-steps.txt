@@ -20,7 +20,8 @@
 ?|d=$(dumpsys package tv.sakinah.home); echo "$d" | grep -q 'RECORD_AUDIO: granted=true' && echo "$d" | grep -q 'WRITE_SECURE_SETTINGS: granted=true'
 1|Remote buttons and the call to prayer|أزرار جهاز التحكم والأذان|s=$(settings get secure enabled_accessibility_services); case "$s" in *tv.sakinah.home/tv.afnon.home.RemoteKeys*) ;; ''|null) s=tv.sakinah.home/tv.afnon.home.RemoteKeys ;; *) s="$s:tv.sakinah.home/tv.afnon.home.RemoteKeys" ;; esac; settings put secure enabled_accessibility_services "$s" && settings put secure accessibility_enabled 1
 ?|settings get secure enabled_accessibility_services | grep -q 'tv.sakinah.home/tv.afnon.home.RemoteKeys' && [ "$(settings get secure accessibility_enabled)" = 1 ]
-0|Sakinah TV screensaver|شاشة توقف سكينة تي في|settings put secure screensaver_components tv.sakinah.home/tv.afnon.home.AfnonDream
+# The screensaver it had is noted in afnon-dream.txt, for tools/restore.sh.
+0|Sakinah TV screensaver|شاشة توقف سكينة تي في|o=$(settings get secure screensaver_components); case "$o" in ''|null|*tv.sakinah.home/*) ;; *) echo "$o" > /data/local/tmp/afnon-dream.txt ;; esac; settings put secure screensaver_components tv.sakinah.home/tv.afnon.home.AfnonDream
 ?|settings get secure screensaver_components | grep -q 'tv.sakinah.home/tv.afnon.home.AfnonDream'
 0|Starts by itself after a restart|يعمل وحده بعد إعادة التشغيل|appops set tv.sakinah.home APP_AUTO_START allow 2>/dev/null; appops set tv.sakinah.home APP_ASSOC_START allow 2>/dev/null; true
 ?|o=$(appops get tv.sakinah.home APP_AUTO_START 2>&1); case "$o" in *allow*) true ;; *) false ;; esac
