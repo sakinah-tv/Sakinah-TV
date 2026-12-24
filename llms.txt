@@ -35,8 +35,10 @@
 - The install page: Arabic, English, French, Spanish, Indonesian and Turkish.
 
 ## Device Compatibility
-- **Supported**: Android TV and Google TV running Android 8.0 (Oreo, API 26) or newer — including TCL Google TV, Xiaomi Mi TV / TV Box / TV Stick, Chromecast with Google TV, Google TV Streamer, Sony Bravia, Hisense, Philips, Toshiba, Super General, and Nvidia Shield.
-- **Unsupported native OS**: Samsung Tizen and LG webOS built-in OSes (works on any Samsung or LG television if an inexpensive Android TV / Google TV HDMI stick or box is plugged in).
+- **Supported**: Android TV and Google TV running Android 8.0 (Oreo, API 26) or newer, such as Chromecast with Google TV, Google TV Streamer, Xiaomi TV Box / Stick, Nvidia Shield and Sony TVs with Android TV or Google TV. Tested by its makers on a TCL with Google TV.
+- **Depends on the model**: TCL, Xiaomi, Hisense, Philips and Toshiba sell TVs with different systems. It runs on those with Google TV or Android TV, not on VIDAA, Titan OS, Roku or Fire TV. To check: the TV has the Google Play Store, and Settings → System → About shows Android TV 8 or higher.
+- **Not supported**: Samsung (Tizen), LG (webOS), Roku, Amazon Fire TV, Apple TV, and older Chromecasts without a remote. On such a TV it works once an Android TV / Google TV stick or box is plugged into HDMI.
+- **The list to send to someone asking**: https://sakinah-tv.github.io/Sakinah-TV/en/#tvs
 
 ## Privacy & Architecture
 - Plain Java + Android Views, single calculation dependency (`adhan-java`), smooth on 1.8 GB RAM TVs (no blur, video backgrounds, or heavy frameworks).
