@@ -166,7 +166,7 @@ can get a shell through it.
 | Uninstall an app | All apps → hold **OK** on it (only apps you installed) |
 | Install an update | Open the update notice on Home or go to Settings → **Updates**. Choose **Install the update**. If the TV asks for confirmation, use the remote to approve the Sakinah TV update. |
 | Turn off the weekly update check | Settings → **Updates** |
-| Go back to the old home screen | In the phone app's clean-up step, **Turn the old home screen back on**; or `bash tools/restore.sh` from a computer, which also uninstalls Sakinah TV, then restart the TV |
+| Go back to the old home screen | In the phone app's clean-up step, **Turn the old home screen back on**; or `bash tools/restore.sh` from a computer, which also uninstalls Sakinah TV once the old home screen is up, then restart the TV |
 
 ## Privacy
 
