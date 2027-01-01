@@ -37,7 +37,7 @@ taking its improvements ([how](docs/from-afnon.md)).
 | ![The call to prayer](docs/screenshots/call-en.webp) | ![Morning adhkar](docs/screenshots/adhkar-en.webp) |
 | **The call.** It comes up over whatever is playing, with the adhan. | **Morning and evening adhkar.** One to a page, with its source and its count. |
 | ![The prayer reminder over a film](docs/screenshots/reminder-en.webp) | ![The break reminder over a film](docs/screenshots/breaks-en.webp) |
-| **Before a prayer.** A small reminder over other apps, 5 to 30 minutes ahead. | **Screen breaks.** If you like, one every half hour of watching. |
+| **Before a prayer.** A small reminder over other apps, 5 to 30 minutes ahead. | **Screen breaks.** A silent reminder every hour of watching. |
 | ![The Quran panel](docs/screenshots/quran-en.webp) | ![Settings](docs/screenshots/settings-en.webp) |
 | **Quran and radio.** OK plays and stops; holding OK offers a surah, another reciter, a sleep timer, or the screen off. | **Settings on the TV.** Everything with the arrows and OK. |
 | ![The weather panel](docs/screenshots/weather-en.webp) | ![All apps](docs/screenshots/apps-en.webp) |
@@ -45,7 +45,7 @@ taking its improvements ([how](docs/from-afnon.md)).
 | ![Ramadan](docs/screenshots/ramadan-en.webp) | ![Eid greeting](docs/screenshots/eid-en.webp) |
 | **Ramadan.** Lanterns, iftar and suhoor. | **The two Eids** open with a greeting, once. |
 | ![Screensaver](docs/screenshots/screensaver-en.webp) | ![Night mode](docs/screenshots/night-en.webp) |
-| **Screensaver.** The day's landmark, dim, with the clock and the next prayer. | **Night mode.** About a third of the light, for a dark room. |
+| **Screensaver.** The day's landmark, dim, with the clock and the next prayer. | **Night mode.** From Isha to Fajr automatically, or always on or off. |
 
 The pictures are drawn by the app's own code; the apps and the weather in them are examples.
 
@@ -127,13 +127,12 @@ can get a shell through it.
 - **The adhan.** 16 voices, and one of its own for Fajr. Each prayer can have the full adhan, only a spoken
   «حان الآن موعد صلاة …», or silence. A muted TV stays quiet unless you choose how loud the adhan may be. One switch
   silences everything.
-- **Reminders.** 5 to 30 minutes before a prayer: a card on Home, or a pill at the top of the screen over another app; spoken, with a soft chime, or silent. In Ramadan, an earlier one for suhoor if you want it.
-- **Screen breaks.** If you say yes to them: every half hour of watching, a small reminder of how long it has been, with a soft sound you can turn off, and after
-  two hours an offer to turn the TV off. Quran, radio and the screensaver don't count. From a prayer's reminder until ten minutes after the prayer, both wait.
+- **Reminders.** 5 to 30 minutes before a prayer: a card on Home, or a pill at the top of the screen over another app; spoken, with a soft chime, or silent. In Ramadan the additional Suhoor reminder defaults to 45 minutes before Fajr and follows your reminder sound settings.
+- **Screen breaks.** With the reminders service enabled, a silent reminder after each hour of watching and, on supported TVs with Android 9 or later, an offer to turn off after two hours. Ignoring the offer keeps the TV on unless you explicitly enable automatic shutdown. Quran, radio and the screensaver don't count.
 - **Bedtime.** If you choose one, by the clock or up to two hours after Isha: the TV asks whether to turn off, and does after five minutes without an answer. Any
   button keeps it on for the night. It waits for the Quran, the radio and a prayer that is near. A TV that is off does not call the adhan. Needs Android 9.
-- **TV time today.** With the screen breaks, Home says how long the TV was watched today; OK shows the total, the watching, the Quran and radio, the week and after which prayers. No apps, no
-  goals, no warnings, and it stays on the TV.
+- **TV time today.** With the reminders service enabled, Home shows viewing time by default. Watching and listening are counted separately for seven days on this TV, independently of the break timers. Turn off **TV time on Home** to stop counting and erase the totals.
+- **Night mode.** After choosing a city, the display dims from Isha to Fajr. Use **Home & language** to choose Auto, On or Off. The Home shortcut sets a manual choice.
 - **Qibla.** A picture of your room, with a prayer rug lying the way to lay yours: *"Qibla is behind you"*. Point the phone at the TV once, and it knows which way it faces. The phone app also has a Qibla of its own that turns as you turn.
 - **Morning and evening adhkar.** From Hisn al-Muslim, each with its source. Home offers them from Fajr to Dhuhr and from
   Asr to Isha, and they continue where you stopped. They can be read aloud: when the TV is turned on at their time, Home asks once. The short version draws from
@@ -191,15 +190,14 @@ buttons with [GoatCounter](https://www.goatcounter.com), without cookies.) The a
 
 Like any website, each of these sees the internet address the request comes from. Everything is HTTPS except the Cairo
 stream ([network security config](app/src/main/res/xml/network_security.xml)). Your settings, the adhkar you read, how
-often you open each app and, if you use it, the TV time of the last seven days stay on the TV. So do the few dates the suggestions on Home go by (late nights, long
-watching, a prayer that began while the TV was muted, the Quran or radio started by hand): two weeks of them, and none while the suggestions are off.
+often you open each app and the TV time of the last seven days stay on the TV. So do the few dates the suggestions on Home go by (late nights, a prayer that began while the TV was muted, the Quran or radio started by hand): two weeks of them, and none while the suggestions are off.
 
 The reason for the app's last crash stays on the TV too. Settings → Help & updates → Problem report shows it beside what the TV is, for you to photograph; it names no city or network, and nothing sends it.
 
 | Permission | Why |
 |---|---|
 | `INTERNET`, `WAKE_LOCK` | Radio, Quran, weather and updates, as above; sound goes on with the screen off |
-| Accessibility service | Optional. Without it the adhan and reminders come only while Sakinah TV is open. The adhan and reminders over other apps, the remote's buttons, and noticing which app opens (to sort them and to stop the radio). With screen breaks on, also counting TV time and reminding you to rest. For the suggestions on Home, noting late nights and long watching for two weeks. If you choose it, turning the TV off after long watching or at bedtime |
+| Accessibility service | Optional. Without it the adhan and reminders come only while Sakinah TV is open. The adhan and reminders over other apps, the remote's buttons, and noticing which app opens (to sort them and to stop the radio). Local TV time and break reminders are on by default and can be disabled separately. For the suggestions on Home, noting late nights for two weeks. If you choose it, turning the TV off after long watching or at bedtime |
 | `RECORD_AUDIO` | Optional. The level bars read Sakinah TV's own sound through Android's Visualizer. It never records the room |
 | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_WIFI_STATE` | Optional. Android asks for location before it tells an app the Wi-Fi name. Prayer times use the city you choose |
 | `WRITE_SECURE_SETTINGS` | Only granted by the phone app or `install.sh`. Holds off the sleep timer while sound plays, turns its own service back on after a force-stop, and on TCL sets the remote's buttons |
@@ -335,6 +333,8 @@ tools/setup-steps.txt what the app needs after installing: one list for install.
   الدقائق والتاريخ الهجري. التاريخ ووضع رمضان على تقويم أم القرى، فإن اختلفت الرؤية في بلدك فاضبط التعديل.
 - **الأذان** بـ١٦ صوتًا، وصوت خاص للفجر. لكل صلاة ما تختاره: الأذان كاملًا، أو «حان الآن موعد صلاة …» فقط، أو الصمت. وإن
   كان التلفاز صامتًا بقي صامتًا إلا إن اخترت غير ذلك.
+- **الوضع الليلي** تلقائيًا من العشاء إلى الفجر، وفي رمضان تذكير بالسحور قبل الفجر بـ٤٥ دقيقة.
+- **مع خدمة التنبيهات** تذكير صامت بعد ساعة من المشاهدة وعرض للإطفاء بعد ساعتين على الأجهزة المدعومة. يبقى وقت المشاهدة والاستماع على التلفاز لأسبوع. لإيقاف الحساب ومحو الأوقات، افتح «هذا التلفاز» ثم «استراحة من الشاشة».
 - **القبلة** من مدينتك، ومن مكان جلوسك بعد أن تحدد اتجاه التلفاز مرة واحدة.
 - **أذكار الصباح والمساء** من حصن المسلم، كل ذكر بمصدره وعدده. تستغرق النسخة المختصرة نحو ٦ دقائق صباحًا ودقيقتين مساءً، وتشمل النسخة الكاملة تكرار «سبحان الله وبحمده» مئة مرة.
 - **القرآن سورة سورة** بأصوات اثني عشر قارئًا، وتلاوة على مدار الساعة، **وإذاعات القرآن** من القاهرة وغيرها، ولو كانت الشاشة
