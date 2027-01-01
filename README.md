@@ -111,7 +111,7 @@ can get a shell through it.
 ## What it does
 
 - **Prayer times, fully offline.** Calculated on the TV with
-  [adhan-java](https://github.com/batoulapps/adhan-java). It ships with 965 cities in 45 countries across
+  [adhan-java](https://github.com/batoulapps/adhan-java). It ships with 1185 cities in 51 countries across
   the Arab world, Asia, Europe, the Americas, Africa and Oceania, picked by region, then country, then city. Each
   city starts on the method and Asr school its mosques use; you can still choose the calculation method (Egyptian,
   Umm al-Qura, MWL, Karachi, Oman's Ministry of Awqaf, Morocco's Ministry of Habous, Turkey's Diyanet and more), the Asr school
@@ -120,7 +120,9 @@ can get a shell through it.
   of it (see `Method.OMAN_AWQAF`). Morocco's start on the Ministry of Habous's rules, recovered from its
   [timetables](https://habous.gov.ma) (see `Habous`); Morocco has kept GMT all year since 20 September 2026, so a TV
   with older time-zone data needs a GMT+0 zone until its firmware updates. Turkey's thirty cities start on
-  [Diyanet's](https://namazvakitleri.diyanet.gov.tr) times, within two minutes of its 2026 tables. The Hijri date and Ramadan mode always
+  [Diyanet's](https://namazvakitleri.diyanet.gov.tr) times, within two minutes of its 2026 tables. Algeria, Tunisia, Libya, Portugal and Sweden
+  each start on their own authority's or main mosque's times, fitted to what it publishes.
+  For Sudan no official table was found: it starts on the Egyptian method. The Hijri date and Ramadan mode always
   use the Umm al-Qura calendar, so where local moon sighting differs (the United States, for one) set the offset.
 - **The adhan.** 16 voices, and one of its own for Fajr. Each prayer can have the full adhan, only a spoken
   «حان الآن موعد صلاة …», or silence. A muted TV stays quiet unless you choose how loud the adhan may be. One switch
@@ -329,7 +331,7 @@ tools/setup-steps.txt what the app needs after installing: one list for install.
 
 ### ما فيه
 
-- **مواقيت بلا إنترنت** لـ٩٦٥ مدينة في ٤٥ دولة، كل مدينة على طريقة مساجدها، مع اختيار طريقة الحساب ومذهب العصر وتعديل
+- **مواقيت بلا إنترنت** لـ١١٨٥ مدينة في ٥١ دولة، كل مدينة على طريقة مساجدها، مع اختيار طريقة الحساب ومذهب العصر وتعديل
   الدقائق والتاريخ الهجري. التاريخ ووضع رمضان على تقويم أم القرى، فإن اختلفت الرؤية في بلدك فاضبط التعديل.
 - **الأذان** بـ١٦ صوتًا، وصوت خاص للفجر. لكل صلاة ما تختاره: الأذان كاملًا، أو «حان الآن موعد صلاة …» فقط، أو الصمت. وإن
   كان التلفاز صامتًا بقي صامتًا إلا إن اخترت غير ذلك.
