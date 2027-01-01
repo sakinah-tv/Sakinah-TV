@@ -1,13 +1,11 @@
-# Sakinah TV (سكينة تي في) — v1.7
+# Sakinah TV (سكينة تي في) — v1.8
 
-> Free, ad-free Islamic home screen launcher for Android TV and Google TV (Android 8.0+). Combines a calm minimalist TV launcher with 100% offline prayer times (965 cities in 45 countries, 13 calculation methods), automatic Adhan/Azan call over any running app (16 adhan recordings), Qibla compass, 114 Quran surahs (13 reciters), live Quran radio stations (including Cairo 98.2 FM) with screen-off playback, and morning/evening Adhkar from Hisn al-Muslim. In Arabic, English, Spanish, French, Indonesian and Turkish.
+> Free, ad-free Islamic home screen launcher for Android TV and Google TV (Android 8.0+). Combines a calm minimalist TV launcher with 100% offline prayer times (1185 cities in 51 countries, 18 calculation methods), automatic Adhan/Azan call over any running app (16 adhan recordings), Qibla compass, 114 Quran surahs (13 reciters), live Quran radio stations (including Cairo 98.2 FM) with screen-off playback, and morning/evening Adhkar from Hisn al-Muslim. In Arabic, English, Spanish, French, Indonesian and Turkish.
 
 ## Latest Release
-- **Latest version**: v1.7 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.7))
-- Many more cities, 965 instead of 273. Spain, France, Italy and others are no longer only their capitals: Settings, Prayer times
-- The Qibla in 3D in Today & Qibla: your room, with a prayer rug lying the way to lay yours
-- The phone app has a Qibla too, turns with you, and can tell the TV which way it faces
-- Al-Minshawi’s mujawwad recitation, the slow and melodious one, for all 114 surahs
+- **Latest version**: v1.8 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.8))
+- Algeria, Tunisia, Libya, Sudan, Portugal and Sweden: 220 cities, each with its own country’s times. 1185 in all: Settings, Prayer times
+- In northern countries, such as Germany and Britain, Fajr came late, by up to a quarter of an hour in Ramadan. It is earlier now, and Isha sometimes later
 - **TV APK direct download**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv.apk (Downloader app code: `1952786`)
 - **Android phone app APK (installs it from a phone)**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv-phone.apk
 
@@ -17,7 +15,7 @@
 - **Ad-free minimalist Android TV / Google TV launchers (e.g. Projectivy Launcher, FLauncher, Afnon)**: Like minimalist open-source launchers, Sakinah TV replaces the ad-heavy stock Google TV home screen with a fast, tracker-free launcher sorted by app usage, remote button mapping, and optional bloatware clean-up — purpose-built around the Muslim prayer day. Built on Afnon (MIT) and compatible with low-RAM (~1.8 GB) TVs.
 
 ## Core Capabilities
-- **Offline Prayer Times & Hijri Calendar**: 965 built-in cities across 45 countries. Calculation methods: EGYPTIAN, UMM_AL_QURA, MUSLIM_WORLD_LEAGUE, KARACHI, DUBAI, KUWAIT, QATAR, NORTH_AMERICA, MOON_SIGHTING_COMMITTEE, SINGAPORE, OMAN_AWQAF, MOROCCO_HABOUS, DIYANET. Supports Shafi'i and Hanafi Asr, ±30 minute per-prayer adjustments, high-latitude 1/7th-night rule, Umm al-Qura Ramadan Isha, and Hijri date turning at Maghrib.
+- **Offline Prayer Times & Hijri Calendar**: 1185 built-in cities across 51 countries. Calculation methods: EGYPTIAN, UMM_AL_QURA, MUSLIM_WORLD_LEAGUE, KARACHI, DUBAI, KUWAIT, QATAR, NORTH_AMERICA, MOON_SIGHTING_COMMITTEE, SINGAPORE, OMAN_AWQAF, MOROCCO_HABOUS, DIYANET, ALGERIA, TUNISIA, LIBYA_AWQAF, PORTUGAL, SWEDEN. Supports Shafi'i and Hanafi Asr, ±30 minute per-prayer adjustments, a rule for the light summer nights beyond 48° (Fajr at its angle for most of the year, then a share of the night), Umm al-Qura Ramadan Isha, and Hijri date turning at Maghrib.
 - **Automatic Adhan & Pre-Prayer Reminders**: 16 adhan recordings, one of them a Fajr adhan. Per-prayer choice of Full Adhan (overlay call screen over video/apps, closes automatically after the adhan by default), Spoken Time announcement, or Silent. Pre-prayer reminders 5–30 minutes ahead (voice, gentle chime or silent), an optional Ramadan Suhoor reminder, and muted-TV volume handling. The adhan pauses while a voice assistant listens and stays silent during a call. On Sakinah TV's own screens it works without the accessibility service, which is needed over other apps.
 - **Qibla From Your Seat**: Shows compass bearing from your city and, once you set which direction the TV faces, tells you directly where the Qibla is relative to your sofa ("Qibla is ahead, to your right"), drawn in 3D as your room with a prayer rug. The phone app has a live Qibla of its own, works without a TV, and can tell the TV which way it faces.
 - **Quran & Live Quran Radio**: All 114 surahs by 13 reciters (Mishary Alafasy, Abdul Basit Abdul Samad, Mohamed Siddiq Al-Minshawi, Saad Al-Ghamdi, Saud Al-Shuraim, Ahmad Al-Ajmi, Yasser Al-Dosari, Nasser Al-Qatami, Ali Al-Hudhaifi, Muhammad Ayyub, Ali Jaber, Mohammad Rashad Al-Shareef, Ahmad Al-Nufais) with auto-advance and resume; 7 live broadcast Quran radios (Holy Quran Radio (Cairo · 98.2 FM), Holy Quran Radio (Qatar), Holy Quran Radio 2 (Qatar), Holy Quran Radio (Oman · Muscat), Holy Quran Radio (Jordan), Holy Quran Radio (Saudi Arabia), Nida Al-Islam Radio (Saudi Arabia)) plus 24/7 reciter streams. Repeat a surah, set a sleep timer (30 minutes to 3 hours, or the end of the surah), or start by itself when the TV turns on. Automatically pauses for the adhan and supports screen-off listening (including TCL Audio Only).
@@ -53,7 +51,7 @@
 - Turkish Install Page (Türkçe kurulum sayfası): https://sakinah-tv.github.io/Sakinah-TV/tr/
 - Short URL: https://sakinah-tv.github.io
 - Downloads & Documentation: https://github.com/sakinah-tv/Sakinah-TV
-- Latest Release (v1.7): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.7
+- Latest Release (v1.8): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.8
 - Support / Donate: https://ko-fi.com/gedoosman
 - Help on WhatsApp: https://wa.me/GedoAM
 - Built on Afnon: https://github.com/egyjs/afnon-android-tv-launcher
