@@ -136,8 +136,8 @@ can get a shell through it.
   goals, no warnings, and it stays on the TV.
 - **Qibla.** A picture of your room, with a prayer rug lying the way to lay yours: *"Qibla is behind you"*. Point the phone at the TV once, and it knows which way it faces. The phone app also has a Qibla of its own that turns as you turn.
 - **Morning and evening adhkar.** From Hisn al-Muslim, each with its source. Home offers them from Fajr to Dhuhr and from
-  Asr to Isha, and they continue where you stopped. They can be read aloud: when the TV is turned on at their time, Home asks once. There is
-  a short version with only what al-Bukhari or Muslim narrated.
+  Asr to Isha, and they continue where you stopped. They can be read aloud: when the TV is turned on at their time, Home asks once. The short version draws from
+  al-Bukhari and Muslim and takes about 6 minutes in the morning and 2 in the evening. Choose Full for all 100 repetitions of سبحان الله وبحمده.
 - **Quran by surah.** Any surah by thirteen reciters, going on to the next or repeating the same one, and back to where you stopped. Or a reciter's
   channel around the clock.
 - **Radio.** إذاعة القرآن الكريم from Cairo first, and Quran stations from Qatar, Oman, Jordan and Saudi Arabia.
@@ -336,7 +336,7 @@ tools/setup-steps.txt what the app needs after installing: one list for install.
 - **الأذان** بـ١٦ صوتًا، وصوت خاص للفجر. لكل صلاة ما تختاره: الأذان كاملًا، أو «حان الآن موعد صلاة …» فقط، أو الصمت. وإن
   كان التلفاز صامتًا بقي صامتًا إلا إن اخترت غير ذلك.
 - **القبلة** من مدينتك، ومن مكان جلوسك بعد أن تحدد اتجاه التلفاز مرة واحدة.
-- **أذكار الصباح والمساء** من حصن المسلم، كل ذكر بمصدره وعدده.
+- **أذكار الصباح والمساء** من حصن المسلم، كل ذكر بمصدره وعدده. تستغرق النسخة المختصرة نحو ٦ دقائق صباحًا ودقيقتين مساءً، وتشمل النسخة الكاملة تكرار «سبحان الله وبحمده» مئة مرة.
 - **القرآن سورة سورة** بأصوات اثني عشر قارئًا، وتلاوة على مدار الساعة، **وإذاعات القرآن** من القاهرة وغيرها، ولو كانت الشاشة
   مطفأة. تتوقف للأذان ثم تُستأنف.
 - **الجمعة ورمضان والعيدان** ومناسبات أخرى، ويمكن إيقافها كلها أو المولد وحده.
