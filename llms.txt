@@ -1,11 +1,10 @@
-# Sakinah TV (سكينة تي في) — v1.9
+# Sakinah TV (سكينة تي في) — v1.9.2
 
 > Free, ad-free Islamic home screen launcher for Android TV and Google TV (Android 8.0+). Combines a calm minimalist TV launcher with 100% offline prayer times (1185 cities in 51 countries, 18 calculation methods), automatic Adhan/Azan call over any running app (16 adhan recordings), Qibla compass, 114 Quran surahs (13 reciters), live Quran radio stations (including Cairo 98.2 FM) with screen-off playback, and morning/evening Adhkar from Hisn al-Muslim. In Arabic, English, Spanish, French, Indonesian and Turkish.
 
 ## Latest Release
-- **Latest version**: v1.9 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.9))
-- Night mode follows Isha and Fajr. During Ramadan, a Suhoor reminder comes 45 minutes before Fajr
-- With alerts, a silent break reminder after an hour and an offer to turn off after two. To stop and erase the week’s local viewing totals, open This TV → Screen breaks
+- **Latest version**: v1.9.2 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.9.2))
+- The Settings button now works on more TCL remotes and opens Sakinah TV’s settings. The TV’s own are under This TV
 - **TV APK direct download**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv.apk (Downloader app code: `1952786`)
 - **Android phone app APK (installs it from a phone)**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv-phone.apk
 
@@ -35,7 +34,7 @@
 - **Supported**: Android TV and Google TV running Android 8.0 (Oreo, API 26) or newer, such as Chromecast with Google TV, Google TV Streamer, Xiaomi TV Box / Stick, Nvidia Shield and Sony TVs with Android TV or Google TV. Tested by its makers on a TCL with Google TV.
 - **Depends on the model**: TCL, Xiaomi, Hisense, Philips and Toshiba sell TVs with different systems. It runs on those with Google TV or Android TV, not on VIDAA, Titan OS, Roku or Fire TV. To check: the TV has the Google Play Store, and Settings → System → About shows Android TV 8 or higher.
 - **Not supported**: Samsung (Tizen), LG (webOS), Roku, Amazon Fire TV, Apple TV, and older Chromecasts without a remote. On such a TV it works once an Android TV / Google TV stick or box is plugged into HDMI.
-- **The list to send to someone asking**: https://sakinah-tv.github.io/Sakinah-TV/en/#tvs
+- **The list to send to someone asking**: https://sakinahtv.gharzsys.com/en/#tvs
 
 ## Privacy & Architecture
 - Plain Java + Android Views, single calculation dependency (`adhan-java`), smooth on 1.8 GB RAM TVs (no blur, video backgrounds, or heavy frameworks).
@@ -43,15 +42,14 @@
 - The install page counts visits and clicks on its buttons with GoatCounter, without cookies.
 
 ## Links
-- Arabic Install Page: https://sakinah-tv.github.io/Sakinah-TV/
-- English Install Page: https://sakinah-tv.github.io/Sakinah-TV/en/
-- French Install Page (page d’installation en français): https://sakinah-tv.github.io/Sakinah-TV/fr/
-- Spanish Install Page (página de instalación en español): https://sakinah-tv.github.io/Sakinah-TV/es/
-- Indonesian Install Page (halaman pemasangan dalam bahasa Indonesia): https://sakinah-tv.github.io/Sakinah-TV/id/
-- Turkish Install Page (Türkçe kurulum sayfası): https://sakinah-tv.github.io/Sakinah-TV/tr/
-- Short URL: https://sakinah-tv.github.io
+- Arabic Install Page: https://sakinahtv.gharzsys.com/
+- English Install Page: https://sakinahtv.gharzsys.com/en/
+- French Install Page (page d’installation en français): https://sakinahtv.gharzsys.com/fr/
+- Spanish Install Page (página de instalación en español): https://sakinahtv.gharzsys.com/es/
+- Indonesian Install Page (halaman pemasangan dalam bahasa Indonesia): https://sakinahtv.gharzsys.com/id/
+- Turkish Install Page (Türkçe kurulum sayfası): https://sakinahtv.gharzsys.com/tr/
 - Downloads & Documentation: https://github.com/sakinah-tv/Sakinah-TV
-- Latest Release (v1.9): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.9
+- Latest Release (v1.9.2): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.9.2
 - Support / Donate: https://ko-fi.com/gedoosman
 - Help on WhatsApp: https://wa.me/GedoAM
 - Built on Afnon: https://github.com/egyjs/afnon-android-tv-launcher
