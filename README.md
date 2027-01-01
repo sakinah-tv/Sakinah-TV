@@ -78,6 +78,7 @@ that apps from outside its stores are registered with Google too
    - **Prayer city.** Until you choose one, the times are those of the city that fits the TV's time zone, and nothing sounds.
    - **Home button.** Choose Sakinah TV in Android's prompt. Some TVs, Google TV among them, keep their own home screen;
      the phone app and `tools/install.sh` can change that.
+     Where a TV provider's home screen opens first (Orange Spain's box), the reminders service below answers the Home button and opens Sakinah TV.
    - **Adhan and reminders.** Without this the adhan is heard only while Sakinah TV is open. After an install from the phone or a computer, one press on **Turn on** does it. Otherwise it shows the way in pictures and opens Accessibility (the TV warns that the service can collect what you type, as Android does for every such service; Sakinah TV does not read it): switch on **Sakinah TV reminders and remote buttons** if you
      agree, or let the phone app do it: the page with the steps has its code. Then you see what will be heard next, and can hear the adhan at once.
 
@@ -151,7 +152,7 @@ can get a shell through it.
   is often muted at prayer time. One at a time, days apart, without a sound; a no is kept, and one switch stops them all.
 - **A country a day.** Fourteen landmarks, from Marrakesh to Aceh, in the window and the screensaver. Or keep one.
 - **Apps by use.** The ones you open most come first. The count stays on the TV and fades by half every two weeks. Hold OK on one to pin it to Home or hide it.
-- **The remote.** App buttons, Settings and Input work with Sakinah TV, and can be pointed at other apps from the phone app.
+- **The remote.** App buttons, Settings and Input work with Sakinah TV. One that does nothing, or opens the wrong thing, is set in Settings → **This TV** → **Remote buttons**: press it and choose.
 - **Light.** Plain Java and Android Views. No blur, video or shadows; smooth on a TV with 1.8 GB of memory.
 
 ### Where to change things
@@ -229,7 +230,7 @@ Some of this is TCL-specific. Each piece fails quietly on other brands:
 - **Audio Only** (screen off while listening) asks TCL Settings to show its own countdown dialog
   (`com.tcl.settings.SHOW_WINDOW`, `Type=AudioOnly`). Elsewhere Sakinah TV falls back to a black,
   dimmed screen.
-- TCL remotes send Settings as `KEYCODE_NOTIFICATION` and the browser key as code `4159`.
+- TCL remotes send Settings as `KEYCODE_NOTIFICATION` or code `4077`, and the browser key as code `4159`.
 - The remote buttons go through TCL's own button remapping (`TclKeys.java`), so the accessibility
   service doesn't filter keys and holding Volume keeps changing it. Elsewhere the service filters keys itself.
 - `install.sh` grants TCL's `APP_AUTO_START` so the remote buttons service survives a reboot.
