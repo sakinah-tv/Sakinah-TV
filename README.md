@@ -78,10 +78,10 @@ that apps from outside its stores are registered with Google too
    - **Prayer city.** Until you choose one, the times are those of the city that fits the TV's time zone, and nothing sounds.
    - **Home button.** Choose Sakinah TV in Android's prompt. Some TVs, Google TV among them, keep their own home screen;
      the phone app and `tools/install.sh` can change that.
-   - **Reminders and remote buttons.** After an install from the phone or a computer, one press on **Turn on** does it. Otherwise it opens Accessibility: switch on **Sakinah TV reminders and remote buttons** if you
-     agree; the adhan and the reminders come from this service.
+   - **Adhan and reminders.** Without this the adhan is heard only while Sakinah TV is open. After an install from the phone or a computer, one press on **Turn on** does it. Otherwise it shows the way in pictures and opens Accessibility (the TV warns that the service can collect what you type, as Android does for every such service; Sakinah TV does not read it): switch on **Sakinah TV reminders and remote buttons** if you
+     agree, or let the phone app do it: the page with the steps has its code. Then you see what will be heard next, and can hear the adhan at once.
 
-Come back to these through **Settings → This TV → Quick setup**. If Android greys out the service, see
+Come back to these through **Settings → Help & updates → Is everything ready?**, which shows what works and what is left. While something is left, Settings also says so under its menu. If Android greys out the service, see
 [its guidance on restricted settings](https://support.google.com/android/answer/12623953).
 
 ### If Afnon is already on the TV
@@ -111,7 +111,7 @@ can get a shell through it.
 ## What it does
 
 - **Prayer times, fully offline.** Calculated on the TV with
-  [adhan-java](https://github.com/batoulapps/adhan-java). It ships with 273 cities in 45 countries across
+  [adhan-java](https://github.com/batoulapps/adhan-java). It ships with 965 cities in 45 countries across
   the Arab world, Asia, Europe, the Americas, Africa and Oceania, picked by region, then country, then city. Each
   city starts on the method and Asr school its mosques use; you can still choose the calculation method (Egyptian,
   Umm al-Qura, MWL, Karachi, Oman's Ministry of Awqaf, Morocco's Ministry of Habous, Turkey's Diyanet and more), the Asr school
@@ -132,9 +132,10 @@ can get a shell through it.
   button keeps it on for the night. It waits for the Quran, the radio and a prayer that is near. A TV that is off does not call the adhan. Needs Android 9.
 - **TV time today.** With the screen breaks, Home says how long the TV was watched today; OK shows the total, the watching, the Quran and radio, the week and after which prayers. No apps, no
   goals, no warnings, and it stays on the TV.
-- **Qibla.** From your city, and once you say which way the TV faces, from your seat: *"Qibla is behind you"*.
+- **Qibla.** A picture of your room, with a prayer rug lying the way to lay yours: *"Qibla is behind you"*. Point the phone at the TV once, and it knows which way it faces. The phone app also has a Qibla of its own that turns as you turn.
 - **Morning and evening adhkar.** From Hisn al-Muslim, each with its source. Home offers them from Fajr to Dhuhr and from
-  Asr to Isha, and they continue where you stopped.
+  Asr to Isha, and they continue where you stopped. They can be read aloud: when the TV is turned on at their time, Home asks once. There is
+  a short version with only what al-Bukhari or Muslim narrated.
 - **Quran by surah.** Any surah by thirteen reciters, going on to the next or repeating the same one, and back to where you stopped. Or a reciter's
   channel around the clock.
 - **Radio.** إذاعة القرآن الكريم from Cairo first, and Quran stations from Qatar, Oman, Jordan and Saudi Arabia.
@@ -144,6 +145,9 @@ can get a shell through it.
 - **Friday, Ramadan and the occasions.** Al-Kahf on Friday; iftar and suhoor; the last ten nights, the two Eids, the Hijri
   new year and the Mawlid in their own colours. Arafah and Ashura bring one line about the fast. Settings turns off all of
   them, or only the Mawlid. They follow your Hijri adjustment.
+- **Suggestions when they help.** Settings few people look for are offered on Home when their moment comes: suhoor's reminder as Ramadan nears, the celebrations before
+  Ramadan and the Eids if they were turned off, whether the month began the same day where you live, a bedtime after several late nights, a soft adhan if the TV
+  is often muted at prayer time. One at a time, days apart, without a sound; a no is kept, and one switch stops them all.
 - **A country a day.** Fourteen landmarks, from Marrakesh to Aceh, in the window and the screensaver. Or keep one.
 - **Apps by use.** The ones you open most come first. The count stays on the TV and fades by half every two weeks. Hold OK on one to pin it to Home or hide it.
 - **The remote.** App buttons, Settings and Input work with Sakinah TV, and can be pointed at other apps from the phone app.
@@ -153,20 +157,21 @@ can get a shell through it.
 
 | I want to… | Do this |
 |---|---|
-| Change the city, the method or the Asr school | Settings → **Prayer times** |
+| Change the city or the method; the Asr school or the Hijri date | Settings → **Prayer times**; the last two under **More** there |
 | Move a time by a few minutes | Settings → Prayer times → **Adjust the times** |
-| Silence everything, or change the voice | Settings → **Adhan & sound** |
+| Silence everything, or change the voice | Settings → **Adhan & reminders** |
 | Change what one prayer does | Today's prayers → OK on it |
 | Hear a surah, or change the station | Hold **OK** on **Quran** or **Radio** |
-| Start the radio or the Quran when the TV turns on | Settings → **Quran & radio** → **When the TV turns on** |
-| Change the language or follow the TV’s language | Settings → **Look & language** → **Language** |
-| Have the TV turn off at night | Settings → **Reminders** → **Bedtime** |
-| Show or hide today's TV time | Settings → **Reminders** → **Screen breaks** → **TV time on Home** |
-| Turn off the weather or the occasions, keep one country | Settings → **Look & language** |
-| Pin an app to Home, or hide it | All apps → hold **OK** on it. Hidden ones come back from **Hidden** there, or Settings → **This TV** → **Hidden apps** |
+| Start the radio or the Quran when the TV turns on | Settings → **Quran & adhkar** → **When the TV turns on** |
+| Change the language or follow the TV’s language | Settings → **Home & language** → **Language** |
+| Have the TV turn off at night | Settings → **This TV** → **Bedtime** |
+| Show or hide today's TV time | Settings → **This TV** → **Screen breaks** → **TV time on Home** |
+| Turn off the weather or the occasions, keep one country | Settings → **Home & language**; the occasions under **More** there |
+| Get no more suggestions on Home | Settings → **Home & language** → **More** → **Suggestions on Home** |
+| Pin an app to Home, or hide it | All apps → hold **OK** on it. Hidden ones come back from **Hidden** there, or Settings → **Home & language** → **More** → **Hidden apps** |
 | Uninstall an app | All apps → hold **OK** on it (only apps you installed) |
-| Install an update | Open the update notice on Home or go to Settings → **Updates**. Choose **Install the update**. If the TV asks for confirmation, use the remote to approve the Sakinah TV update. |
-| Turn off the weekly update check | Settings → **Updates** |
+| Install an update | Open the update notice on Home or go to Settings → **Help & updates** → **Updates and what’s new**. Choose **Install the update**. If the TV asks for confirmation, use the remote to approve the Sakinah TV update. |
+| Turn off the weekly update check | Settings → **Help & updates** → **Updates and what’s new** |
 | Go back to the old home screen | In the phone app's clean-up step, **Turn the old home screen back on**; or `bash tools/restore.sh` from a computer, which also uninstalls Sakinah TV once the old home screen is up, then restart the TV |
 
 ## Privacy
@@ -176,20 +181,23 @@ buttons with [GoatCounter](https://www.goatcounter.com), without cookies.) The a
 
 | What | Where | When |
 |---|---|---|
-| Radio | The chosen station's own stream: `stream.radiojar.com` (Cairo), `quran-radio.org`, `streaming.zaytonatube.com`, `live.kwikmotion.com`, `jrtv-live.ercdn.net`, `partwota.cdn.mgmlcdn.com` | While you play it, or as the TV turns on if you chose that |
+| Radio | The chosen station's own stream: `stream.radiojar.com` (Cairo), `live.kwikmotion.com`, `jrtv-live.ercdn.net`, `partwota.cdn.mgmlcdn.com` | While you play it, or as the TV turns on if you chose that |
 | Quran | `backup.qurango.net` (around the clock) and `cdn.mp3quran.net` (by surah) | The same |
-| Weather | `api.open-meteo.com`, with the chosen city's coordinates rounded to two decimals and nothing about you or the TV; it answers with now, the next 36 hours and five days | At most once an hour, only with Home on screen and only once you have chosen a city. Off in Settings → Look & language |
-| Updates | `github.com`: the latest release's number, and its APK if you choose to install it | Once a week, or when you ask. Off in Settings → Updates. The phone app looks once each time you open it |
+| Weather | `api.open-meteo.com`, with the chosen city's coordinates rounded to two decimals and nothing about you or the TV; it answers with now, the next 36 hours and five days | At most once an hour, only with Home on screen and only once you have chosen a city. Off in Settings → Home & language |
+| Updates | `github.com`: the latest release's number, and its APK if you choose to install it | Once a week, or when you ask. Off in Settings → Help & updates. The phone app looks once each time you open it |
 | Help | WhatsApp, on your phone: the TV shows a code to scan, and the phone app opens the chat with the message written | Only when you ask. You read the message and send it yourself; it names the TV, the phone, the step and the error, not your network's addresses |
 
 Like any website, each of these sees the internet address the request comes from. Everything is HTTPS except the Cairo
 stream ([network security config](app/src/main/res/xml/network_security.xml)). Your settings, the adhkar you read, how
-often you open each app and, if you use it, the TV time of the last seven days stay on the TV.
+often you open each app and, if you use it, the TV time of the last seven days stay on the TV. So do the few dates the suggestions on Home go by (late nights, long
+watching, a prayer that began while the TV was muted, the Quran or radio started by hand): two weeks of them, and none while the suggestions are off.
+
+The reason for the app's last crash stays on the TV too. Settings → Help & updates → Problem report shows it beside what the TV is, for you to photograph; it names no city or network, and nothing sends it.
 
 | Permission | Why |
 |---|---|
 | `INTERNET`, `WAKE_LOCK` | Radio, Quran, weather and updates, as above; sound goes on with the screen off |
-| Accessibility service | Optional. The adhan and reminders over other apps, the remote's buttons, and noticing which app opens (to sort them and to stop the radio). With screen breaks on, also counting TV time and reminding you to rest. If you choose it, turning the TV off after long watching or at bedtime |
+| Accessibility service | Optional. Without it the adhan and reminders come only while Sakinah TV is open. The adhan and reminders over other apps, the remote's buttons, and noticing which app opens (to sort them and to stop the radio). With screen breaks on, also counting TV time and reminding you to rest. For the suggestions on Home, noting late nights and long watching for two weeks. If you choose it, turning the TV off after long watching or at bedtime |
 | `RECORD_AUDIO` | Optional. The level bars read Sakinah TV's own sound through Android's Visualizer. It never records the room |
 | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_WIFI_STATE` | Optional. Android asks for location before it tells an app the Wi-Fi name. Prayer times use the city you choose |
 | `WRITE_SECURE_SETTINGS` | Only granted by the phone app or `install.sh`. Holds off the sleep timer while sound plays, turns its own service back on after a force-stop, and on TCL sets the remote's buttons |
@@ -265,8 +273,9 @@ launcher off behind its safety switch). Notes:
 app/src/main/java/tv/afnon/home/   the TV app (the package name stays Afnon's, so its fixes merge)
   Brand               Its name, repo and links, in one place
   MainActivity        Home: the grid of cards, its panels, the reminder card, the focus map
-  PrayerDayActivity   Today's prayers, the Qibla, the direction of the room
-  AdhkarActivity      Morning and evening adhkar (assets/adhkar.txt)
+  PrayerDayActivity   Today's prayers, the Qibla (Room draws it, for the phone app too), the direction of the room
+  AdhkarActivity      Morning and evening adhkar (assets/adhkar.txt), read aloud by AdhkarVoice
+  AdhkarAsk           When Home asks whether to play them (AdhkarPill)
   AllAppsActivity, SettingsActivity, SetupActivity
   NowActivity         The call to prayer
   AfnonDream          The screensaver
@@ -313,14 +322,14 @@ tools/setup-steps.txt what the app needs after installing: one list for install.
 1. ثبّت **Downloader** من متجر التلفاز واكتب فيه الرمز **1952786**، أو انقل الملف على ذاكرة USB وافتحه بمدير
    الملفات، ثم اختر «تثبيت».
 2. افتح سكينة تي في واختر مدينتك. وإلى أن تختارها تظهر مواقيت المدينة الموافقة لمنطقة التلفاز الزمنية، ولا يصدر أي صوت.
-3. اختره للشاشة الرئيسية، ثم فعّل «تنبيهات سكينة تي في وأزرار التحكّم» من تسهيل الاستخدام ليأتيك الأذان والتنبيهات.
+3. اختره للشاشة الرئيسية، ثم فعّل «تنبيهات سكينة تي في وأزرار التحكّم» من تسهيل الاستخدام ليأتيك الأذان والتنبيهات فوق كل التطبيقات. وبدونها يُسمع الأذان وسكينة تي في مفتوحة فقط.
 
-يمكنك تخطّي أي خطوة والعودة إليها من الإعدادات ← هذا التلفاز ← الإعداد السريع. وإن كان تطبيق أفنون على التلفاز فأبقِ
+يمكنك تخطّي أي خطوة والعودة إليها من الإعدادات ← هذا التلفاز ← «هل كل شيء جاهز؟». وإن كان تطبيق أفنون على التلفاز فأبقِ
 أحدهما فقط مفعّلًا، وإلا سمعت الأذان مرتين.
 
 ### ما فيه
 
-- **مواقيت بلا إنترنت** لـ٢٤٥ مدينة في ٤٥ دولة، كل مدينة على طريقة مساجدها، مع اختيار طريقة الحساب ومذهب العصر وتعديل
+- **مواقيت بلا إنترنت** لـ٩٦٥ مدينة في ٤٥ دولة، كل مدينة على طريقة مساجدها، مع اختيار طريقة الحساب ومذهب العصر وتعديل
   الدقائق والتاريخ الهجري. التاريخ ووضع رمضان على تقويم أم القرى، فإن اختلفت الرؤية في بلدك فاضبط التعديل.
 - **الأذان** بـ١٦ صوتًا، وصوت خاص للفجر. لكل صلاة ما تختاره: الأذان كاملًا، أو «حان الآن موعد صلاة …» فقط، أو الصمت. وإن
   كان التلفاز صامتًا بقي صامتًا إلا إن اخترت غير ذلك.
