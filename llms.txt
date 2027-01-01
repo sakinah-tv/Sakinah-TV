@@ -1,10 +1,11 @@
-# Sakinah TV (سكينة تي في) — v1.9.2
+# Sakinah TV (سكينة تي في) — v1.10
 
 > Free, ad-free Islamic home screen launcher for Android TV and Google TV (Android 8.0+). Combines a calm minimalist TV launcher with 100% offline prayer times (1185 cities in 51 countries, 18 calculation methods), automatic Adhan/Azan call over any running app (16 adhan recordings), Qibla compass, 114 Quran surahs (13 reciters), live Quran radio stations (including Cairo 98.2 FM) with screen-off playback, and morning/evening Adhkar from Hisn al-Muslim. In Arabic, English, Spanish, French, Indonesian and Turkish.
 
 ## Latest Release
-- **Latest version**: v1.9.2 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.9.2))
-- The Settings button now works on more TCL remotes and opens Sakinah TV’s settings. The TV’s own are under This TV
+- **Latest version**: v1.10 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.10))
+- A remote button does nothing? Press it and choose what it opens: Settings, This TV, Remote buttons
+- You can also change what the known buttons open, or leave them to the TV
 - **TV APK direct download**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv.apk (Downloader app code: `1952786`)
 - **Android phone app APK (installs it from a phone)**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv-phone.apk
 
@@ -49,7 +50,7 @@
 - Indonesian Install Page (halaman pemasangan dalam bahasa Indonesia): https://sakinahtv.gharzsys.com/id/
 - Turkish Install Page (Türkçe kurulum sayfası): https://sakinahtv.gharzsys.com/tr/
 - Downloads & Documentation: https://github.com/sakinah-tv/Sakinah-TV
-- Latest Release (v1.9.2): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.9.2
+- Latest Release (v1.10): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.10
 - Support / Donate: https://ko-fi.com/gedoosman
 - Help on WhatsApp: https://wa.me/GedoAM
 - Built on Afnon: https://github.com/egyjs/afnon-android-tv-launcher
