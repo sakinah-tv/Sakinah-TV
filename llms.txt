@@ -1,10 +1,11 @@
-# Sakinah TV (سكينة تي في) — v1.8.1
+# Sakinah TV (سكينة تي في) — v1.9
 
 > Free, ad-free Islamic home screen launcher for Android TV and Google TV (Android 8.0+). Combines a calm minimalist TV launcher with 100% offline prayer times (1185 cities in 51 countries, 18 calculation methods), automatic Adhan/Azan call over any running app (16 adhan recordings), Qibla compass, 114 Quran surahs (13 reciters), live Quran radio stations (including Cairo 98.2 FM) with screen-off playback, and morning/evening Adhkar from Hisn al-Muslim. In Arabic, English, Spanish, French, Indonesian and Turkish.
 
 ## Latest Release
-- **Latest version**: v1.8.1 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.8.1))
-- Short adhkar now take about 6 minutes in the morning and 2 in the evening. The full version keeps all 100 repetitions of Subhan Allah wa bihamdih
+- **Latest version**: v1.9 ([Release notes & APKs](https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.9))
+- Night mode follows Isha and Fajr. During Ramadan, a Suhoor reminder comes 45 minutes before Fajr
+- With alerts, a silent break reminder after an hour and an offer to turn off after two. To stop and erase the week’s local viewing totals, open This TV → Screen breaks
 - **TV APK direct download**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv.apk (Downloader app code: `1952786`)
 - **Android phone app APK (installs it from a phone)**: https://github.com/sakinah-tv/Sakinah-TV/releases/latest/download/sakinah-tv-phone.apk
 
@@ -50,7 +51,7 @@
 - Turkish Install Page (Türkçe kurulum sayfası): https://sakinah-tv.github.io/Sakinah-TV/tr/
 - Short URL: https://sakinah-tv.github.io
 - Downloads & Documentation: https://github.com/sakinah-tv/Sakinah-TV
-- Latest Release (v1.8.1): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.8.1
+- Latest Release (v1.9): https://github.com/sakinah-tv/Sakinah-TV/releases/tag/v1.9
 - Support / Donate: https://ko-fi.com/gedoosman
 - Help on WhatsApp: https://wa.me/GedoAM
 - Built on Afnon: https://github.com/egyjs/afnon-android-tv-launcher
